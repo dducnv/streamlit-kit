@@ -93,7 +93,19 @@ Khi `project_overview.md` vẫn là mẫu trống:
 
 ---
 
-## 6. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
+## 6. TOOL SẼ CHẠY TRÊN COOLIFY NỘI BỘ (DOCKER)
+
+Tool được deploy bằng `Dockerfile` có sẵn (hướng dẫn cho người dùng: `DEPLOY-COOLIFY.md`). Viết code sao cho chạy được cả trên máy lẫn trong container:
+- **Không** tạo Dockerfile / docker-compose / nixpacks khác; không đổi lệnh chạy và cổng trong `Dockerfile`.
+- Cần phần mềm hệ thống (vd `ffmpeg`): thêm vào dòng `apt-get install` trong `Dockerfile` **và** cài trên máy theo `environment_setup.md`.
+- File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên Coolify thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
+- Nhiều người dùng chung 1 tool trên Coolify: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
+- Key mới: ngoài `config/.env.example`, nhắc người dùng thêm key đó vào **Environment Variables** trên Coolify.
+- Người dùng muốn deploy: hướng dẫn theo `DEPLOY-COOLIFY.md`. Commit / push lên Git chỉ làm khi người dùng đồng ý.
+
+---
+
+## 7. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
 
 1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt. Script chỉ mở từng màn hình, không bấm nút — luồng chính (gọi service) cần tự chạy thử thêm.
 2. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có.

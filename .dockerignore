@@ -1,0 +1,23 @@
+# Không đưa vào image: môi trường máy cá nhân, key thật, file kết quả, file đăng nhập
+.venv/
+venv/
+.git/
+.claude/
+.agents/
+**/__pycache__
+**/*.py[cod]
+.env
+.env.*
+config/.env
+!config/.env.example
+.streamlit/secrets.toml
+outputs/*
+!outputs/.gitkeep
+**/*.log
+*service_account*.json
+*service-account*.json
+credentials*.json
+client_secret*.json
+token.json
+*.pem
+*.key

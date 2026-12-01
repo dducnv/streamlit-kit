@@ -7,7 +7,9 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── AGENTS.md                   --> Quy tắc chính cho AI (Cursor, Codex, ... đọc file này)
 ├── CLAUDE.md                   --> Trỏ tới AGENTS.md (cho Claude Code)
 ├── app.py                      --> Điểm khởi chạy: cấu hình trang + danh sách PAGES. Không viết tính năng ở đây
-├── run.bat / run.sh            --> Người dùng nháy đúp để cài môi trường & mở app
+├── run.bat / run.sh            --> Người dùng nháy đúp để cài môi trường & mở app trên máy
+├── Dockerfile, .dockerignore   --> Coolify build & chạy tool (cổng $PORT|8501, health /_stcore/health)
+├── DEPLOY-COOLIFY.md           --> Hướng dẫn deploy cho người dùng
 ├── requirements.txt            --> Thư viện, luôn kèm khoảng phiên bản
 ├── config/
 │   ├── settings.py             --> get_config() đọc key; output_dir() lấy thư mục lưu file

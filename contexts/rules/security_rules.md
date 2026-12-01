@@ -21,5 +21,6 @@ File này quy định các tiêu chuẩn bảo mật cho dự án Streamlit. M�
 - **Không tắt kiểm tra SSL** (`verify=False`). Gặp lỗi chứng chỉ trên mạng công ty: xem `contexts/rules/environment_setup.md`.
 
 ## 4. Khi Deploy Cho Nhiều Người Dùng
-- Nếu đưa tool lên một link chung (Streamlit Community Cloud...) mà key nằm trong Secrets, ai có link cũng tiêu tiền API của bạn. Phải có lớp đăng nhập (`st.login`) hoặc mật khẩu trước khi chia sẻ link.
+- Tool deploy trên Coolify nội bộ: key đặt trong **Environment Variables** của ứng dụng (đọc qua `get_config`), không đưa `config/.env` lên Git.
+- Ai có link cũng tiêu được tiền API → bật **HTTP Basic Authentication** của Coolify (General → Security → Authentication) trước khi chia sẻ link. Xem `DEPLOY-COOLIFY.md`.
 

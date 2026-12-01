@@ -38,6 +38,10 @@ Mở thư mục `ten-du-an` bằng Claude Code / Cursor / Codex, rồi mô tả 
 
 Mở `config\.env` bằng Notepad, điền key AI yêu cầu (vd `OPENAI_API_KEY=...`), lưu lại rồi tải lại trang.
 
+## Bước 5. Đưa tool lên Coolify cho cả team dùng
+
+Làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md).
+
 ---
 
 **Gặp lỗi?** Copy thông báo lỗi gửi cho AI kèm câu:

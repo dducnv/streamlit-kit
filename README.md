@@ -4,7 +4,7 @@ Khung dự án để **Marketer / Content Creator không biết code** tự xây
 
 **Mỗi tool = một bản sao (clone) riêng của khung này.**
 
-> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 4 bước, 5 phút.
+> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 5 bước.
 
 ---
 
@@ -79,7 +79,7 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 - Điền key vào **`config/.env`** (mở bằng Notepad). File này **không** được đưa lên Git.
 - Không dán key vào code hay gửi key trong khung chat công khai.
 - Nếu đưa tool lên một link chung cho nhiều người dùng: phải có đăng nhập/mật khẩu, nếu không ai có link cũng dùng được key (và tiêu tiền) của bạn. Xem `contexts/rules/security_rules.md`.
-- Deploy lên Streamlit Community Cloud: vào **Settings → Secrets** của app, dán nội dung `config/.env` (cú pháp TOML).
+- Deploy lên **Coolify nội bộ**: làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md) — key điền ở Environment Variables, bật HTTP Basic Authentication.
 
 ---
 
@@ -87,7 +87,8 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 
 ```
 tool-cua-ban/
-├── run.bat / run.sh        # Nháy đúp để chạy
+├── run.bat / run.sh        # Nháy đúp để chạy trên máy
+├── Dockerfile              # Để Coolify build & chạy tool (không cần sửa)
 ├── AGENTS.md / CLAUDE.md   # Quy tắc cho AI
 ├── app.py                  # Khai báo các màn hình (PAGES)
 ├── config/                 # settings.py, .env.example, .env (key thật, không lên Git)

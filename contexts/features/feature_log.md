@@ -16,6 +16,6 @@ Mẫu một mục:
 
 ## [2026-12-01] Khung tool trống (Starter Kit)
 
-- Mục tiêu: Khung một-tool-mỗi-clone, chạy 1-click trên Windows/macOS, AI tự thiết lập môi trường.
+- Mục tiêu: Khung một-tool-mỗi-clone, chạy 1-click trên Windows/macOS, AI tự thiết lập môi trường, deploy lên Coolify nội bộ bằng `Dockerfile`.
 - File chính: `app.py` (PAGES), `src/pages/home.py`, `config/settings.py`, `src/utils/state_manager.py`, `src/utils/ui.py`, `scripts/bootstrap.py`, `scripts/check.py`.
 - Session state: chưa có.

@@ -1,0 +1,70 @@
+# ĐƯA TOOL LÊN COOLIFY (NỘI BỘ)
+
+Tool đã có sẵn `Dockerfile` — **không cần viết thêm cấu hình nào**. Chỉ cần điền đúng vài ô trên Coolify.
+
+## Bước 1. Đưa code tool lên Git
+
+Tạo một repo **trống, private** cho tool (vd `tool-tao-video`), rồi trong thư mục tool chạy:
+```bash
+git add .
+git commit -m "Tool tao video"
+git branch -M main
+git remote add origin <link-repo-cua-tool>
+git push -u origin main
+```
+> Không quen lệnh? Nhờ AI: *"Đẩy tool này lên repo <link> giúp tôi."*
+> `config/.env` (chứa key thật) đã được chặn, không bị đẩy lên Git.
+
+## Bước 2. Tạo ứng dụng trên Coolify
+
+**+ New → Application** → chọn nguồn Git đã kết nối → chọn repo của tool, branch `main`, rồi điền:
+
+| Ô trên Coolify | Giá trị |
+|---|---|
+| Build pack | **Dockerfile** |
+| Base Directory | `/` |
+| Dockerfile Location | `/Dockerfile` |
+| Ports Exposes | `8501` |
+
+Không cần bật **Healthcheck** trên Coolify — `Dockerfile` đã có sẵn.
+
+## Bước 3. Điền API key
+
+Vào **Environment Variables → Developer view**, dán các key mà tool cần (lấy từ `config/.env` trên máy bạn), mỗi key kèm dòng `# coolify: buildtime=false` phía trên:
+```
+# coolify: buildtime=false
+APP_TITLE=Tool Tạo Video
+# coolify: buildtime=false
+OPENAI_API_KEY=sk-...
+```
+`buildtime=false` = key chỉ dùng lúc chạy → sau này đổi key chỉ cần bấm **Restart**, không phải build lại.
+
+## Bước 4. (Nếu tool lưu file: video, ảnh, CSV...) Giữ file khi deploy lại
+
+**Persistent Storage → Add → Volume Mount**, **Destination Path**: `/app/outputs`
+
+Không làm bước này thì file trong `outputs/` sẽ mất mỗi lần deploy lại.
+
+## Bước 5. (Khuyên dùng) Đặt mật khẩu cho tool
+
+**General → Security → Authentication** → chọn **HTTP Basic Authentication** → điền Username, Password → Save.
+Không đặt thì ai biết link cũng dùng được tool (và tiêu tiền API của bạn).
+
+## Bước 6. Deploy
+
+Bấm **Deploy**, chờ build xong rồi mở link Coolify cấp.
+Từ lần sau: sửa tool → `git push` lên `main` → Coolify tự deploy lại (nếu nguồn Git đã bật Auto deploy).
+
+---
+
+## Gặp lỗi
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Build lỗi `No module named ...` / `Could not find a version` | Thư viện chưa có hoặc sai trong `requirements.txt` → nhờ AI sửa, push lại |
+| Mở link báo `No available server` / 404 | App chưa chạy lên được → xem tab **Logs**, copy lỗi gửi cho AI |
+| Trang trắng, chỉ hiện "Please wait..." | Kết nối WebSocket bị chặn → báo người quản trị Coolify kiểm tra proxy |
+| Tool báo thiếu key | Kiểm tra lại **Environment Variables** (đúng tên key), rồi **Restart** |
+| Lỗi khi lưu file / mất file sau deploy | Làm lại Bước 4 |
+
+**Quản trị viên (1 lần):** kết nối Coolify với nơi chứa repo (GitHub App / GitLab / Gitea trong **Sources**) để các bạn chọn được repo private và tự deploy khi push.
