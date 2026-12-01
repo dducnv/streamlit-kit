@@ -1,0 +1,4 @@
+# Giữ đúng kiểu xuống dòng: .bat trên Windows bắt buộc CRLF, .sh bắt buộc LF
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf

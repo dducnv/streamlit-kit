@@ -1,85 +1,57 @@
 #!/usr/bin/env bash
+# Khoi dong tool tren macOS / Linux:  ./run.sh   (hoac: bash run.sh)
+set -u
+cd "$(dirname "$0")"
 
-# =======================================================
-# SCRIPT TỰ ĐỘNG CHẠY APP STREAMLIT (DÀNH CHO MACOS / LINUX)
-# Người dùng chỉ cần nhấp đúp hoặc gõ: ./run.sh
-# =======================================================
+VENV_PY=".venv/bin/python"
+STAMP=".venv/requirements.installed"
 
-echo "🚀 Đang kiểm tra môi trường chạy ứng dụng Streamlit..."
-
-# 1. Kiểm tra Python và tự động cài đặt nếu chưa có
-if ! command -v python3 &> /dev/null; then
-    echo "Chưa tìm thấy Python 3 trên máy tính!"
-    echo "Đang cố gắng tự động cài đặt Python 3..."
-    
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        # macOS
-        if ! command -v brew &> /dev/null; then
-            echo "🍺 Chưa cài đặt Homebrew. Đang tiến hành cài đặt Homebrew (có thể yêu cầu mật khẩu)..."
-            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-            
-            # Đưa brew vào PATH ngay lập tức (dành cho Apple Silicon và Intel)
-            if [ -x /opt/homebrew/bin/brew ]; then
-                eval "$(/opt/homebrew/bin/brew shellenv)"
-            elif [ -x /usr/local/bin/brew ]; then
-                eval "$(/usr/local/bin/brew shellenv)"
-            fi
+find_python() {
+    for cmd in python3.12 python3.13 python3.11 python3.10 python3; do
+        if command -v "$cmd" >/dev/null 2>&1 && \
+           "$cmd" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then
+            echo "$cmd"; return 0
         fi
+    done
+    return 1
+}
 
-        if command -v brew &> /dev/null; then
-            echo "Đang cài đặt Python 3 bằng Homebrew..."
-            brew install python3
-        else
-            echo "Cài đặt Homebrew thất bại. Vui lòng tải Python từ: https://www.python.org/downloads/"
+# 0. .venv cu bi hong thi tao lai
+if [ -x "$VENV_PY" ] && ! "$VENV_PY" -c 'import sys' >/dev/null 2>&1; then
+    echo "[INFO] Moi truong .venv bi hong, dang tao lai..."
+    rm -rf .venv
+fi
+
+# 1. Tim Python >= 3.10 va tao .venv
+if [ ! -x "$VENV_PY" ]; then
+    PY_CMD="$(find_python)"
+    if [ -z "$PY_CMD" ]; then
+        echo "[!] Khong tim thay Python 3.10 tro len."
+        if [[ "$OSTYPE" == darwin* ]] && command -v brew >/dev/null 2>&1; then
+            read -r -p "Tu dong cai Python 3.12 bang Homebrew? [y/N] " ans
+            [[ "$ans" =~ ^[Yy]$ ]] && brew install python@3.12
+            PY_CMD="$(find_python)"
+        fi
+        if [ -z "$PY_CMD" ]; then
+            echo "Vui long cai Python 3.12 tai https://www.python.org/downloads/ roi chay lai ./run.sh"
             exit 1
         fi
-    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        # Linux
-        if command -v apt-get &> /dev/null; then
-            echo "🐧 Đang cài đặt bằng apt-get (có thể sẽ yêu cầu mật khẩu sudo)..."
-            sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip
-        elif command -v yum &> /dev/null; then
-            echo "🐧 Đang cài đặt bằng yum (có thể sẽ yêu cầu mật khẩu sudo)..."
-            sudo yum install -y python3
-        elif command -v dnf &> /dev/null; then
-            echo "🐧 Đang cài đặt bằng dnf (có thể sẽ yêu cầu mật khẩu sudo)..."
-            sudo dnf install -y python3
-        elif command -v pacman &> /dev/null; then
-            echo "🐧 Đang cài đặt bằng pacman (có thể sẽ yêu cầu mật khẩu sudo)..."
-            sudo pacman -S --noconfirm python
-        else
-            echo "❌ Không tìm thấy trình quản lý gói phổ biến. Vui lòng tự cài Python."
-            exit 1
-        fi
-    else
-        echo "❌ Hệ điều hành không hỗ trợ tự động cài đặt. Vui lòng tải Python từ: https://www.python.org/downloads/"
-        exit 1
     fi
-    
-    # Kiểm tra lại sau khi cài đặt
-    if ! command -v python3 &> /dev/null; then
-        echo "❌ Cài đặt tự động thất bại. Vui lòng tự cài đặt bằng tay."
-        exit 1
-    else
-        echo "✅ Đã cài đặt Python 3 thành công!"
-    fi
+    echo "[1/3] Tao moi truong ao .venv bang $PY_CMD ..."
+    "$PY_CMD" -m venv .venv || { echo "[LOI] Khong tao duoc .venv"; exit 1; }
 fi
 
-# 2. Tự động tạo venv nếu chưa có
-if [ ! -d ".venv" ]; then
-    echo "📦 Đang khởi tạo môi trường ảo (.venv)..."
-    python3 -m venv .venv
+# 2. Chi cai lai thu vien khi requirements.txt thay doi
+if ! cmp -s requirements.txt "$STAMP"; then
+    echo "[2/3] Cai dat thu vien ..."
+    "$VENV_PY" -m pip install --upgrade pip --disable-pip-version-check -q
+    "$VENV_PY" -m pip install -r requirements.txt --disable-pip-version-check \
+        || { echo "[LOI] Cai thu vien that bai. Gui thong bao loi phia tren cho AI de sua."; exit 1; }
+    cp requirements.txt "$STAMP"
 fi
 
-# 3. Kích hoạt venv
-source .venv/bin/activate
+"$VENV_PY" scripts/bootstrap.py
 
-# 4. Tự động cài đặt thư viện nếu chưa cài
-if [ -f "requirements.txt" ]; then
-    echo "📥 Đang kiểm tra & cài đặt thư viện..."
-    pip install -q -r requirements.txt
-fi
-
-# 5. Chạy ứng dụng Streamlit
-echo "✨ Đang mở ứng dụng Streamlit trên trình duyệt..."
-streamlit run app.py
+# 3. Chay app
+echo "[3/3] Dang mo ung dung tren trinh duyet. Bam Ctrl+C de tat app."
+exec "$VENV_PY" -m streamlit run app.py

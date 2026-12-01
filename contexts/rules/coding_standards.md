@@ -15,22 +15,27 @@ File này quy định chuẩn viết code và chuẩn thiết kế giao diện S
   - Dùng `st.pills` cho các lựa chọn lọc nhanh.
   - Dùng `st.container(border=True)` để nhóm các thẻ thông tin dạng Card sạch sẽ.
 - **Phân bổ Typography & Size rõ ràng**:
-  - `st.title()`: Chỉ dùng duy nhất 1 lần ở đầu trang chính.
+  - `st.title()`: Mỗi màn hình đúng 1 lần, thông qua `page_header(...)` — không gọi `st.title()` trực tiếp.
   - `st.subheader()`: Dùng cho tiêu đề các khối/chức năng chính.
   - `st.caption()`: Dùng cho mô tả phụ, nguồn dữ liệu hoặc chú thích nhỏ.
   - Sử dụng khoảng cách (spacing) đồng nhất với `st.divider()` và `st.columns()` để giao diện có bố cục mạch lạc, chuyên nghiệp.
+- **Đầu mỗi màn hình** gọi `page_header(title, icon, description)` trong `src/utils/ui.py`.
+- **Không dùng `use_container_width`** (đã bị bỏ) — dùng `width="stretch"`.
 - **Dùng Widget Native Chuẩn UI**:
   - Thẻ số liệu KPI: Dùng `st.metric(label=..., value=..., delta=...)`.
   - Bảng dữ liệu: Dùng `st.dataframe()` với cấu hình cột rõ ràng.
   - Biểu đồ: Dùng `st.line_chart` hoặc `st.bar_chart` với tham số `x` và `y` được chỉ định rõ ràng.
 
 ## 2. Tiết Kiệm Token & Cấu Trúc File
-- **Kích thước File ngắn gọn**: Mỗi file `.py` chỉ chứa tối đa 150 dòng code. Nếu quá dài, hãy tự động tách nhỏ thành module trong `src/components/` hoặc `src/services/`.
+- **Kích thước file ngắn gọn**: Mỗi file `.py` tối đa ~150 dòng. Dài hơn thì tách sang `src/components/` hoặc `src/services/`.
 - **Tách biệt UI và Logic**:
-  - Giao diện Streamlit -> Đặt tại `src/components/`.
-  - Logic tính toán, gọi API, xử lý dữ liệu -> Đặt tại `src/services/`.
-  - Quản lý State -> Đặt tại `src/utils/state_manager.py`.
+  - Màn hình Streamlit -> `src/pages/` (đăng ký trong `PAGES` ở `app.py`); khối UI dùng lại -> `src/components/`.
+  - Logic tính toán, gọi API, xử lý dữ liệu -> `src/services/` (không import streamlit).
+  - Session state -> khai báo mặc định trong `DEFAULTS` ở `src/utils/state_manager.py`.
+- `app.py` chỉ chứa cấu hình trang và danh sách `PAGES`.
+- Bắt chước mẫu: `src/pages/example_utm.py` + `src/services/example_utm_service.py`.
 
-## 3. Kiểm Tra Lỗi & Quản Lý Session State An Toàn
-- **Tự kiểm tra cú pháp**: AI phải kiểm tra cú pháp code bằng `py_compile` trước khi bàn giao cho người dùng.
-- **Session State safe-check**: Tất cả các biến `st.session_state` PHẢI được khởi tạo giá trị mặc định tại `src/utils/state_manager.py` trước khi ứng dụng render để phòng tránh lỗi `KeyError`.
+## 3. Kiểm Tra Lỗi & Session State An Toàn
+- **Tự kiểm tra**: Chạy `scripts/check.py` bằng Python của `.venv` (kiểm tra cú pháp + chạy thử từng màn hình) trước khi bàn giao. Chỉ `py_compile` là chưa đủ.
+- **Session state**: Mọi key phải có giá trị mặc định trong `DEFAULTS` (`src/utils/state_manager.py`) để tránh `KeyError`. Đặt tên có tiền tố theo màn hình, ví dụ `video_job_id`.
+- **Key của widget**: Đặt tiền tố theo màn hình (ví dụ `key="video_prompt"`) để không trùng giữa các màn hình.

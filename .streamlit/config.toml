@@ -1,7 +1,10 @@
 [server]
-# Tự động reload ứng dụng ngay khi bất kỳ file code nào trong src/ hoặc root được lưu
+# Tự tải lại trang khi lưu code
 runOnSave = true
-headless = true
+# false = tự mở trình duyệt khi chạy run.bat / run.sh
+headless = false
+# Dung lượng tối đa mỗi file tải lên (MB). Tool video có thể tăng lên, ví dụ 1000
+maxUploadSize = 200
 
 [browser]
 gatherUsageStats = false

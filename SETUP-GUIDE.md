@@ -1,0 +1,46 @@
+# HƯỚNG DẪN NHANH — TẠO TOOL MỚI
+
+Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu), ví dụ `tool-tao-video`.
+
+## Bước 1. Tải khung về (chỉ làm 1 lần cho mỗi tool)
+
+**Windows** — mở **PowerShell**, dán từng dòng:
+```powershell
+mkdir C:\Projects -Force; cd C:\Projects
+git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
+cd ten-du-an
+Remove-Item -Recurse -Force .git; git init
+```
+
+**macOS** — mở **Terminal**:
+```bash
+git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
+cd ten-du-an
+rm -rf .git && git init
+```
+
+> Báo lỗi `git is not recognized`? Cài Git: `winget install -e --id Git.Git`, đóng PowerShell, mở lại rồi làm lại Bước 1.
+> Hoặc trên GitHub bấm **Code → Download ZIP**, giải nén vào `C:\Projects\` và đổi tên thư mục.
+
+## Bước 2. Chạy tool
+
+- **Windows:** vào `C:\Projects\ten-du-an`, nháy đúp **`run.bat`**
+- **macOS:** trong Terminal gõ `./run.sh`
+
+Lần đầu mất vài phút (tự cài Python và thư viện). Xong sẽ tự mở trình duyệt.
+
+## Bước 3. Xây tool bằng AI
+
+Mở thư mục `ten-du-an` bằng Claude Code / Cursor / Codex, rồi mô tả tool, ví dụ:
+> *"Làm tool tạo video ngắn: tôi nhập kịch bản, chọn giọng đọc, tool tạo video và cho tôi tải file MP4."*
+
+## Bước 4. Điền API key (nếu tool cần)
+
+Mở `config\.env` bằng Notepad, điền key AI yêu cầu (vd `OPENAI_API_KEY=...`), lưu lại rồi tải lại trang.
+
+---
+
+**Gặp lỗi?** Copy thông báo lỗi gửi cho AI kèm câu:
+> *"Đọc contexts/rules/environment_setup.md và sửa lỗi này giúp tôi."*
+
+**Lưu ý:** đừng để thư mục trong OneDrive / Desktop. Đừng gửi file `config\.env` cho ai.

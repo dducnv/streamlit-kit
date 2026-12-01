@@ -22,3 +22,12 @@ ENV/
 # OS specific files
 .DS_Store
 Thumbs.db
+
+# File do tool sinh ra (video, ảnh, CSV...) — không đưa lên Git
+outputs/*
+!outputs/.gitkeep
+
+# Skill do scripts/bootstrap.py chép từ thư viện Streamlit (tự sinh lại khi chạy run.bat / run.sh)
+.claude/skills/developing-with-streamlit/
+.agents/skills/developing-with-streamlit/
+.claude/settings.local.json

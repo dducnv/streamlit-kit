@@ -7,13 +7,19 @@ File này quy định các tiêu chuẩn bảo mật cho dự án Streamlit. M�
 - **File `.env`**: Tất cả biến môi trường phải đặt trong file `config/.env` (hoặc `.env` ở root). File này ĐÃ ĐƯỢC THÊM VÀO `.gitignore` và không bao giờ commit lên Git.
 - **File mẫu `.env.example`**: Luôn duy trì file `config/.env.example` chứa tên các biến môi trường mà không chứa giá trị thực (chỉ chứa placeholder như `YOUR_API_KEY_HERE`).
 - **Streamlit Secrets (`.streamlit/secrets.toml`)**: Khi deploy lên Streamlit Community Cloud, sử dụng `st.secrets` để đọc các cấu hình này.
-- **Xác thực API URL**: Khi người dùng cung cấp đường dẫn API URL (REST API, Supabase Edge Functions...), AI bắt buộc phải chủ động xác nhận phương thức xác thực (Bearer Token, Supabase Anon Key, Custom Headers) trước khi phát triển service.
+- **Đọc key qua `get_config("TEN_KEY")`** trong `config/settings.py`. Khi thiếu key, màn hình gọi `missing_config_warning("TEN_KEY")` rồi `st.stop()`.
+- **Xác thực API**: Đọc tài liệu API để biết cách xác thực (Bearer Token, API key header...). Chỉ hỏi người dùng khi tài liệu không nói rõ.
+- Không in API key ra giao diện, log hay thông báo lỗi.
 
 ## 2. Kiểm tra dữ liệu đầu vào (Input Validation)
 - Mọi dữ liệu do người dùng nhập qua `st.text_input`, `st.file_uploader` hoặc `st.text_area` đều phải được kiểm tra (sanitized/validated) trước khi xử lý hoặc gửi tới external API.
 - Khi upload file trong `st.file_uploader`, chỉ cho phép các extension hợp lệ (ví dụ: `['csv', 'json', 'xlsx']`).
 
-## 4. Xử Lý HTTP Request & SSL Safety
+## 3. Xử Lý HTTP Request & SSL Safety
 - **Ưu tiên thư viện `requests`**: Khi gọi các external HTTP/HTTPS API, AI phải ưu tiên sử dụng thư viện `requests` (đã nạp trong `requirements.txt`) thay vì `urllib.request` để tránh lỗi chứng chỉ SSL (`SSL: CERTIFICATE_VERIFY_FAILED`) thường gặp trên hệ điều hành macOS.
-- **Xử lý timeout & headers**: Tất cả các request đều phải thiết lập `timeout` (ví dụ: `timeout=10`) và truyền Header `Content-Type: application/json` và `Authorization: Bearer <TOKEN>` khi có xác thực.
+- **Xử lý timeout & headers**: Tất cả các request đều phải thiết lập `timeout` (ví dụ: `timeout=30`; tác vụ tạo video có thể lâu hơn) và truyền header xác thực theo tài liệu API.
+- **Không tắt kiểm tra SSL** (`verify=False`). Gặp lỗi chứng chỉ trên mạng công ty: xem `contexts/rules/environment_setup.md`.
+
+## 4. Khi Deploy Cho Nhiều Người Dùng
+- Nếu đưa tool lên một link chung (Streamlit Community Cloud...) mà key nằm trong Secrets, ai có link cũng tiêu tiền API của bạn. Phải có lớp đăng nhập (`st.login`) hoặc mật khẩu trước khi chia sẻ link.
 

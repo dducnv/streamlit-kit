@@ -10,4 +10,5 @@ Thư mục này dùng để lưu trữ dữ liệu tĩnh hoặc dữ liệu ứn
 
 ## 2. Lưu ý quan trọng khi dùng Data trong Streamlit
 - Nếu dữ liệu chứa thông tin cá nhân khách hàng (PII) hoặc dữ liệu nhạy cảm, vui lòng thêm tên file vào `.gitignore` để không đẩy lên GitHub.
-- Mọi thao tác đọc/ghi file trong folder `data/` NÊN được xử lý thông qua module `src/services/data_service.py` để giữ cho giao diện UI luôn sạch sẽ và tách biệt.
+- Mọi thao tác đọc/ghi file trong folder `data/` NÊN đặt trong `src/services/` để giao diện luôn sạch sẽ và tách biệt.
+- File do tool **sinh ra** (video, ảnh, CSV kết quả) lưu vào `outputs/` qua `output_dir()` trong `config/settings.py`, không lưu vào `data/`.

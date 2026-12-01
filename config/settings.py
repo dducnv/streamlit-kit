@@ -1,44 +1,38 @@
+"""Đọc cấu hình & API key. Thứ tự ưu tiên: st.secrets -> config/.env -> .env ở gốc -> giá trị mặc định."""
 import os
 from pathlib import Path
-from dotenv import load_dotenv
+
 import streamlit as st
+from dotenv import load_dotenv
 
-# Đường dẫn tới thư mục gốc dự án
 BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+OUTPUTS_DIR = BASE_DIR / "outputs"
 
-# Ưu tiên tìm file .env trong folder config/ hoặc root
-env_path_config = BASE_DIR / "config" / ".env"
-env_path_root = BASE_DIR / ".env"
-
-if env_path_config.exists():
-    load_dotenv(dotenv_path=env_path_config)
-elif env_path_root.exists():
-    load_dotenv(dotenv_path=env_path_root)
-else:
-    load_dotenv()
+for _env in (BASE_DIR / "config" / ".env", BASE_DIR / ".env"):
+    if _env.exists():
+        load_dotenv(dotenv_path=_env)
+        break
 
 
 def get_config(key: str, default: str = "") -> str:
-    """
-    Hàm đọc giá trị cấu hình an toàn:
-    1. Ưu tiên đọc từ Streamlit Secrets (dùng trên Streamlit Cloud).
-    2. Đọc từ biến môi trường OS / file .env.
-    3. Trả về giá trị mặc định nếu không tìm thấy.
-    """
+    """Đọc 1 biến cấu hình. Không bao giờ hardcode key trong code — luôn gọi hàm này."""
     try:
-        if hasattr(st, "secrets") and key in st.secrets:
+        if key in st.secrets:
             return str(st.secrets[key])
     except Exception:
-        pass
-    
+        pass  # Chưa có secrets.toml -> đọc từ .env
     return os.getenv(key, default)
 
 
-# Các hằng số cấu hình mặc định của ứng dụng
-APP_TITLE = get_config("APP_TITLE", "Streamlit Starter Kit")
-APP_ICON = get_config("APP_ICON", "🚀")
-ENVIRONMENT = get_config("ENVIRONMENT", "development")
-DEBUG_MODE = get_config("DEBUG_MODE", "True").lower() in ("true", "1", "yes")
+def output_dir(subfolder: str = "") -> Path:
+    """Thư mục lưu file do tool sinh ra (video, ảnh, CSV...). Tự tạo nếu chưa có."""
+    path = OUTPUTS_DIR / subfolder if subfolder else OUTPUTS_DIR
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
-# Thu mục lưu trữ Data
-DATA_DIR = BASE_DIR / "data"
+
+APP_TITLE = get_config("APP_TITLE", "Marketing Tool")
+APP_ICON = get_config("APP_ICON", ":material/apps:")
+ENVIRONMENT = get_config("ENVIRONMENT", "development")
+DEBUG_MODE = get_config("DEBUG_MODE", "false").lower() in ("true", "1", "yes")

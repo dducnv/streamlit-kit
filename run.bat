@@ -1,35 +1,92 @@
 @echo off
-title Running Streamlit App...
-echo =======================================================
-echo Streamlit Auto Launcher for Windows
-echo =======================================================
+setlocal EnableExtensions
+cd /d "%~dp0"
+title Streamlit Tool
+echo ==========================================================
+echo   KHOI DONG TOOL STREAMLIT (Windows)
+echo   Lan dau chay se mat vai phut de cai dat. Cac lan sau rat nhanh.
+echo ==========================================================
 
-:: 1. Kiem tra Python
-where python >nul 2>nul
-if %errorlevel% neq 0 (
-    echo [ERROR] Python not found on your system!
-    echo Please download and install Python from: https://www.python.org/downloads/
-    echo IMPORTANT: Make sure to check "Add python.exe to PATH" during installation.
-    pause
-    exit /b 1
-)
+echo %CD% | find /i "OneDrive" >nul
+if not errorlevel 1 echo [CANH BAO] Thu muc dang nam trong OneDrive - de chay on dinh nen chuyen ra C:\Projects\
 
-:: 2. Tu dong tao .venv neu chua co
-if not exist ".venv" (
-    echo [INFO] Creating virtual environment .venv...
-    python -m venv .venv
-)
+set "VENV_PY=.venv\Scripts\python.exe"
+set "PY312=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+set "STAMP=.venv\requirements.installed"
 
-:: 3. Kich hoat .venv
-call .venv\Scripts\activate.bat
+rem ---- 0. .venv cu bi hong (vd: da go Python cu) thi tao lai ----
+if not exist "%VENV_PY%" goto :find_python
+"%VENV_PY%" -c "import sys" >nul 2>nul
+if not errorlevel 1 goto :install
+echo [INFO] Moi truong .venv bi hong, dang tao lai...
+rmdir /s /q .venv
 
-:: 4. Cai dat thu vien
-if exist "requirements.txt" (
-    echo [INFO] Installing required packages...
-    pip install -q -r requirements.txt
-)
+:find_python
+rem ---- 1. Tim Python >= 3.10 (uu tien 3.12) ----
+set "PY_CMD="
+call :try_python "py -3.12"
+if not defined PY_CMD call :try_python "py -3"
+if not defined PY_CMD call :try_python "python"
+if not defined PY_CMD if exist "%PY312%" set PY_CMD="%PY312%"
+if defined PY_CMD goto :make_venv
 
-:: 5. Chai Streamlit
-echo [SUCCESS] Starting Streamlit App...
-streamlit run app.py
+echo.
+echo [!] Khong tim thay Python 3.10 tro len tren may.
+where winget >nul 2>nul
+if errorlevel 1 goto :python_manual
+choice /C YN /M "Tu dong cai Python 3.12 bang winget? (Y = co, N = khong)"
+if errorlevel 2 goto :python_manual
+winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
+if exist "%PY312%" set PY_CMD="%PY312%"
+if defined PY_CMD goto :make_venv
+
+:python_manual
+echo.
+echo Vui long tu cai Python 3.12 tai: https://www.python.org/downloads/
+echo Khi cai NHO tich chon "Add python.exe to PATH", sau do chay lai run.bat
 pause
+exit /b 1
+
+:make_venv
+echo [1/3] Tao moi truong ao .venv ...
+%PY_CMD% -m venv .venv
+if errorlevel 1 goto :fail_venv
+
+:install
+rem ---- 2. Chi cai lai thu vien khi requirements.txt thay doi ----
+if exist "%STAMP%" fc /b requirements.txt "%STAMP%" >nul 2>nul && goto :bootstrap
+echo [2/3] Cai dat thu vien ...
+"%VENV_PY%" -m pip install --upgrade pip --disable-pip-version-check -q
+"%VENV_PY%" -m pip install -r requirements.txt --disable-pip-version-check
+if errorlevel 1 goto :fail_pip
+copy /y requirements.txt "%STAMP%" >nul
+
+:bootstrap
+"%VENV_PY%" scripts\bootstrap.py
+
+rem ---- 3. Chay app ----
+echo [3/3] Dang mo ung dung tren trinh duyet. Dong cua so nay de tat app.
+"%VENV_PY%" -m streamlit run app.py
+if errorlevel 1 goto :fail_run
+exit /b 0
+
+:try_python
+%~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+if not errorlevel 1 set "PY_CMD=%~1"
+exit /b 0
+
+:fail_venv
+echo [LOI] Khong tao duoc .venv. Hay nho AI: "doc contexts/rules/environment_setup.md va sua loi run.bat"
+pause
+exit /b 1
+
+:fail_pip
+echo [LOI] Cai thu vien that bai (thuong do mang / proxy cong ty / antivirus).
+echo Hay copy thong bao loi phia tren gui cho AI kem cau: "doc contexts/rules/environment_setup.md va sua loi"
+pause
+exit /b 1
+
+:fail_run
+echo [LOI] Ung dung dung dot ngot. Copy thong bao loi phia tren gui cho AI de sua.
+pause
+exit /b 1

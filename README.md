@@ -1,116 +1,114 @@
-# 🚀 STREAMLIT STARTER KIT DÀNH CHO MARKETER & VIBE CODING
+# STREAMLIT STARTER KIT — KHUNG TẠO TOOL CHO MARKETER
 
-Khung dự án **Streamlit Modular Standard** tối ưu hóa đặc biệt cho **Marketers, Content Creators, Founders và người không chuyên về lập trình (Low-code / No-code)** xây dựng Web App nhanh chóng bằng AI Vibe Coding (Antigravity, Cursor, Claude Code, ChatGPT) mà **KHÔNG CẦN VIẾT HTML, CSS HOẶC JAVASCRIPT**.
+Khung dự án để **Marketer / Content Creator không biết code** tự xây công cụ web (tool tạo video, viết caption, báo cáo...) bằng cách **nói chuyện với AI** (Claude Code, Cursor, Codex, Antigravity...). AI viết code, cài môi trường và sửa lỗi; bạn chỉ mô tả ý tưởng.
 
----
+**Mỗi tool = một bản sao (clone) riêng của khung này.**
 
-## ✨ CÁC ĐIỂM NỔI BẬT CỦA STARTER KIT (TÍCH HỢP MÔ HÌNH CCPM)
-
-1. **Thuần Streamlit (100% Pure Streamlit)**: Toàn bộ giao diện, nút bấm, bảng dữ liệu, biểu đồ được tạo lập hoàn toàn bằng Python/Streamlit widget native.
-2. **Mô Hình CCPM Dual-Persona (Project Manager + Technical Developer)**: AI đóng vai trò PM hỗ trợ phỏng vấn khởi tạo dự án và ghi nhận spec, sau đó đóng vai Dev tự động tạo mã nguồn gọn gàng.
-3. **Tiết Kiệm Token & Phòng Bỏ Quên Context (Context Evaporation Prevention)**: Cấu trúc chia nhỏ module (< 150 dòng/file) và hệ thống lưu trữ context động trong `contexts/features/` giúp AI nắm 100% ngữ cảnh dù trò chuyện bao lâu.
-4. **Chạy 1-Click & Tự Động Reload Tức Thì**: Hỗ trợ `run.sh` / `run.bat` và module `watchdog` tự làm mới trang web ngay khi lưu code.
-5. **Chuẩn Bảo Mật Cấu Hình (`config/`)**: Tự động load biến môi trường an toàn từ `.env` bằng `python-dotenv` hoặc `st.secrets` mà không lo lộ API Keys.
-6. **Thiết Kế UI Chuyên Nghiệp (Executive Professional UI)**: Hạn chế lạm dụng emoji rườm rà, phân bổ typography & font size chuẩn mực, mạch lạc theo tiêu chuẩn thiết kế giao diện doanh nghiệp cao cấp.
+> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 4 bước, 5 phút.
 
 ---
 
-## 📂 CẤU TRÚC DỰ ÁN CHUẨN PYTHONIC
+## 1. TẠO TOOL MỚI TỪ KHUNG NÀY
 
-```
-streamlit-structure/
-├── .agents/
-│   └── AGENTS.md                  # Quy tắc Vibe Coding cho AI Agent
-├── contexts/                      # Bộ nhớ ngữ cảnh (Context Memory) cho AI
-│   ├── rules/                     # Quy chuẩn cố định (Bảo mật, Coding standards, Architecture)
-│   │   ├── security_rules.md
-│   │   ├── coding_standards.md
-│   │   └── architecture_map.md
-│   └── features/                  # Nhật ký tính năng động (Cập nhật sau mỗi đợt code)
-│       ├── project_overview.md    # Mục đích dự án & Đối tượng mục tiêu
-│       └── feature_log.md         # Nhật ký tính năng & State Schema đã xây dựng
-├── data/                          # Lưu trữ dữ liệu Local (CSV, JSON, SQLite)
-│   ├── README.md
-│   └── sample_data.json
-├── config/                        # Cấu hình môi trường & `.env`
-│   ├── README.md
-│   ├── .env.example
-│   └── settings.py
-├── src/                           # Mã nguồn chính (Tách biệt UI và Logic)
-│   ├── components/                # Reusable Streamlit UI Widgets
-│   │   ├── header.py              # Header, Banner & Sidebar Navigation
-│   │   └── widgets.py             # Metrics Cards, Form nhập liệu, Data Table
-│   ├── services/                  # Business Logic & Đọc/Ghi dữ liệu
-│   │   └── data_service.py        # Logic đọc/ghi file từ folder data/
-│   └── utils/                     # Helpers & State Management
-│       └── state_manager.py       # Quản lý st.session_state tập trung
-├── app.py                         # Entry point tinh gọn (<40 dòng code)
-├── .gitignore                     # Bảo vệ thông tin nhạy cảm (.env, venv)
-├── requirements.txt               # Các thư viện Python cần thiết
-└── README.md                      # File hướng dẫn này
+Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu, ví dụ `tool-tao-video`).
+Các lệnh dưới đây tải khung về **thư mục mới mang tên đó**, rồi **cắt liên kết với repo gốc**: tool của bạn có lịch sử Git riêng, không đẩy nhầm lên repo khung.
+
+**Windows — PowerShell** (bấm phím Windows, gõ `PowerShell`, Enter):
+```powershell
+mkdir C:\Projects -Force; cd C:\Projects
+git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
+cd ten-du-an
+Remove-Item -Recurse -Force .git
+git init
 ```
 
----
+**Windows — cmd (Command Prompt):**
+```bat
+mkdir C:\Projects 2>nul & cd /d C:\Projects
+git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
+cd ten-du-an
+rmdir /s /q .git
+git init
+```
 
-## ⚡ CHẠY ỨNG DỤNG BẰNG 1-CLICK (KHÔNG CẦN GÕ LỆNH TERMINAL)
-
-Dành cho người không chuyên kỹ thuật: **Bạn không cần gõ bất kỳ câu lệnh phức tạp nào!**
-
-### 🍏 Đối với MacOS / Linux:
-Mở Terminal tại thư mục dự án và gõ duy nhất 1 dòng:
+**macOS / Linux:**
 ```bash
-./run.sh
+git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
+cd ten-du-an
+rm -rf .git
+git init
 ```
-*(Script sẽ tự động cài venv, cài thư viện và bật ứng dụng trên trình duyệt giúp bạn).*
 
-### 🪟 Đối với Windows:
-Nhấp đúp chuột vào file **`run.bat`** (hoặc gõ `run.bat` trong CMD/PowerShell).
+Ghi chú:
+- `--depth 1`: chỉ tải bản mới nhất, nhanh hơn. Xoá `.git` rồi `git init` = bắt đầu Git mới hoàn toàn của riêng bạn.
+- Muốn đưa tool lên GitHub riêng: tạo repo trống trên GitHub, rồi `git remote add origin <link-repo-cua-ban>`.
+- Máy chưa có Git? Vào trang repo trên GitHub, bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. Cách này cũng không dính gì tới repo gốc.
+- **Windows:** đặt thư mục ở đường dẫn ngắn, **không nằm trong OneDrive** (như `C:\Projects\ten-du-an\` ở trên). Desktop và Documents thường bị OneDrive đồng bộ, dễ làm lỗi cài đặt.
+- Không muốn gõ lệnh? Nhờ AI: *"Clone https://github.com/dducnv/streamlit-structure.git vào C:\Projects\ten-du-an, xoá thư mục .git rồi git init lại."*
 
----
+## 2. CHẠY TOOL (1-CLICK)
 
-## 🛠️ HƯỚNG DẪN CHI TIẾT (DÀNH CHO ĐỒNG BỘ NẾU CẦN KIỂM TRA)
+| Máy | Cách chạy |
+|---|---|
+| **Windows** | Nháy đúp **`run.bat`** |
+| **macOS / Linux** | Mở Terminal tại thư mục, gõ `./run.sh` |
 
-### Bước 0: Kiểm tra & Cài đặt Python (Dành cho người mới)
+Lần đầu mất vài phút để cài đặt; các lần sau mở gần như ngay. Script tự động:
+- Tìm Python 3.10+ trên máy. Chưa có thì **hỏi bạn** có muốn cài Python 3.12 tự động không (Windows dùng `winget`).
+- Tạo môi trường riêng `.venv` và cài thư viện (chỉ cài lại khi `requirements.txt` thay đổi).
+- Tạo file cấu hình `config/.env` và mở tool trên trình duyệt.
 
-1. **Kiểm tra xem máy tính đã cài Python chưa**:
-   - Nếu chưa có Python: Tải tại [python.org/downloads](https://www.python.org/downloads/).
-   - ⚠️ **LƯU Ý VỚI WINDOWS**: Nhớ tích chọn **`Add python.exe to PATH`** khi cài đặt.
+Gặp lỗi? Copy thông báo lỗi trong cửa sổ đen gửi cho AI kèm câu:
+> *"Đọc contexts/rules/environment_setup.md và sửa lỗi này giúp tôi."*
 
----
+## 3. XÂY TOOL BẰNG AI
 
-## 🤖 QUY TRÌNH ZERO-CODE DÀNH CHO MARKETER & CONTENT CREATOR (AI LÀM TẤT CẢ)
+Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn làm. AI tự đọc quy tắc trong `AGENTS.md`.
 
-Với Starter Kit này, **bạn KHÔNG CẦN biết viết code hay chỉnh sửa file thủ công**. AI Assistant sẽ tự động đóng vai trò là một Senior Developer chịu trách nhiệm toàn bộ mặt kỹ thuật.
+**Mẫu prompt khởi tạo:**
+> *"Tôi muốn làm tool tạo video ngắn: tôi nhập kịch bản và chọn giọng đọc, tool gọi API tạo video rồi cho tôi tải file MP4 về."*
 
-### 💡 Bạn chỉ cần nói với AI ý tưởng theo ngôn ngữ tự nhiên:
+**Mẫu prompt chỉnh sửa:**
+> *"Thêm nút xuất file Excel và bộ lọc theo khoảng ngày ở thanh bên."*
 
-> 🌟 **Cơ chế Ghi Đè Context & Xử Lý API Tự Động (Auto-Probing & Replacement)**:
-> - File `contexts/features/project_overview.md` ban đầu là **Khung Mẫu Trống (Template)**. Khi bạn đưa prompt, AI sẽ **tự động GHI ĐÈ THAY THẾ (OVERWRITE)** bằng thông tin dự án thực tế của bạn.
-> - **Đối với API URL**: AI sẽ **không bắt bạn trả lời câu hỏi lằng nhằng**. AI tự thử nghiệm kết nối API và viết ngay Service thông minh hỗ trợ cả chế độ Public & Auth Key (cho phép cấu hình qua `config/.env` hoặc Sidebar), giúp bạn xem ngay kết quả trên ứng dụng!
+**Mẫu prompt sửa lỗi:**
+> *"Bấm nút Tạo video thì báo lỗi, kiểm tra và sửa giúp tôi."*
 
-#### 1. Mẫu Prompt Thêm Tính Năng Mới:
-> *"Tôi muốn vẽ một biểu đồ doanh thu kết nối với API OpenAI để tự động đọc xu hướng. Hãy tự làm tất cả giúp tôi nhé!"*
+Tool mới có sẵn trang **"Ví dụ: Tạo link UTM"** để bạn xem thử một tool hoàn chỉnh. AI sẽ ẩn trang này khi bắt đầu làm tool của bạn.
 
-#### 2. Mẫu Prompt Thiết Kế UI Đẹp Chuẩn Doanh Nghiệp (Streamlit Executive Style):
-> *"Hãy làm lại giao diện trang này theo chuẩn Executive UI: dùng icon `:material/analytics:` và `:material/bar_chart:`, dùng `st.segmented_control` thay cho radio button, dùng `st.container(border=True)` đóng khung thẻ KPI sạch sẽ, không dùng emoji màu lộn xộn."*
+## 4. API KEY & BẢO MẬT
 
-#### 3. Mẫu Prompt Chỉnh Sửa / Nâng Cấp:
-> *"Hãy thêm nút xuất file Excel cho báo cáo chiến dịch và bổ sung bộ lọc khoảng thời gian tại Sidebar."*
-
-#### 4. Mẫu Prompt Sửa Lỗi (Nếu có):
-> *"Ứng dụng báo lỗi khi tôi bấm nút Lưu dữ liệu, hãy kiểm tra và sửa lại giúp tôi."*
-
----
-
-### ⚙️ Cách AI Tự Động Xử Lý Ngầm (Bạn không cần can thiệp):
-1. **Đọc Context**: AI tự động nạp thông tin quy tắc từ `contexts/rules/` và lịch sử từ `contexts/features/feature_log.md`.
-2. **Tự Tạo/Sửa File**: AI tự phân tách UI vào `src/components/`, logic vào `src/services/`, quản lý state tại `src/utils/state_manager.py`.
-3. **Tự Kiểm Tra Lỗi**: AI tự động compile code để đảm bảo ứng dụng chạy mượt không bị gãy.
-4. **Tự Cập Nhật Nhật Ký**: AI tự động lưu lại tóm tắt tính năng mới vào `contexts/features/feature_log.md` để các lượt chat sau ngày càng thông minh hơn mà tốn rất ít token.
+- Điền key vào **`config/.env`** (mở bằng Notepad). File này **không** được đưa lên Git.
+- Không dán key vào code hay gửi key trong khung chat công khai.
+- Nếu đưa tool lên một link chung cho nhiều người dùng: phải có đăng nhập/mật khẩu, nếu không ai có link cũng dùng được key (và tiêu tiền) của bạn. Xem `contexts/rules/security_rules.md`.
+- Deploy lên Streamlit Community Cloud: vào **Settings → Secrets** của app, dán nội dung `config/.env` (cú pháp TOML).
 
 ---
 
-## 🔒 BẢO MẬT & DEPLOY LÊN STREAMLIT COMMUNITY CLOUD
+## CẤU TRÚC THƯ MỤC
 
-- File `.env` chứa bí mật (API Key) đã được tự động bỏ qua không commit lên Git.
-- Khi đưa ứng dụng lên **Streamlit Community Cloud**, bạn vào mục **Settings -> Secrets** của App và dán nội dung từ file `.env` vào. Hệ thống `config/settings.py` sẽ tự động đọc từ `st.secrets` trên Cloud.
+```
+tool-cua-ban/
+├── run.bat / run.sh        # Nháy đúp để chạy
+├── AGENTS.md / CLAUDE.md   # Quy tắc cho AI
+├── app.py                  # Khai báo các màn hình (PAGES)
+├── config/                 # settings.py, .env.example, .env (key thật, không lên Git)
+├── src/
+│   ├── pages/              # Mỗi file = 1 màn hình của tool
+│   ├── components/         # Khối giao diện dùng lại
+│   ├── services/           # Gọi API, xử lý dữ liệu
+│   └── utils/              # Session state, khối UI chung
+├── scripts/                # bootstrap.py (chuẩn bị máy), check.py (AI tự kiểm tra)
+├── contexts/               # Bộ nhớ cho AI: quy tắc + nhật ký tính năng
+├── data/                   # Dữ liệu tĩnh / mẫu
+└── outputs/                # File tool sinh ra (video, ảnh, CSV) — không lên Git
+```
+
+Chi tiết cho AI: `contexts/rules/architecture_map.md`.
+
+## DÀNH CHO NGƯỜI BẢO TRÌ KHUNG
+
+- Yêu cầu Python ≥ 3.10 (khuyên 3.12), Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
+- `scripts/bootstrap.py` chép skill đó vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
+- `scripts/check.py` kiểm tra cú pháp và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
+- `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).

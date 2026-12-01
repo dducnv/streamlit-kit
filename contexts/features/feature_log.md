@@ -1,18 +1,22 @@
-# NHẬT KÝ TÍNH NĂNG DỰ ÁN (DYNAMIC FEATURE LOG)
+# NHẬT KÝ TÍNH NĂNG (FEATURE LOG)
 
-File này lưu trữ thông tin tóm tắt của tất cả các tính năng đã được xây dựng trong ứng dụng.
-**Mỗi lần AI hỗ trợ viết xong 1 tính năng hoặc chỉnh sửa code, AI SẼ TỰ ĐỘNG THÊM MỘT MỤC MỚI VÀO ĐÂY.**
+Mỗi lần AI viết xong hoặc sửa một tính năng, AI THÊM MỘT MỤC MỚI vào cuối file này.
+Dùng đường dẫn tương đối (vd `src/pages/home.py`), không dùng đường dẫn tuyệt đối của máy.
+
+Mẫu một mục:
+```
+## [YYYY-MM-DD] Tên tính năng
+- Mục tiêu: ...
+- File đã tạo/sửa: ...
+- Session state mới: `ten_key` (kiểu, ý nghĩa)
+- Cấu hình cần có: `TEN_KEY` trong config/.env (nếu có)
+```
 
 ---
 
-## [2026-07-30] Khởi Tạo Khung Dự Án Trống Tối Giản (Minimal Blank Starter Kit)
+## [2026-12-01] Khung tool trống (Starter Kit)
 
-- **Mục tiêu**: Khởi tạo khung dự án Streamlit tối giản tuyệt đối (Blank Starter Kit), sẵn sàng tự động tạo các UI Component và Service khi nhận prompt từ người dùng.
-- **Các file cơ bản**:
-  - [app.py](file:///Users/ducnv/Documents/Projects/streamlit-structure/app.py): Entry point điều hướng chính (8 dòng code siêu sạch).
-  - [config/settings.py](file:///Users/ducnv/Documents/Projects/streamlit-structure/config/settings.py): Cấu hình môi trường & nạp biến `.env`.
-  - [src/utils/state_manager.py](file:///Users/ducnv/Documents/Projects/streamlit-structure/src/utils/state_manager.py): Khởi tạo và quản lý `st.session_state` an toàn.
-  - [src/components/](file:///Users/ducnv/Documents/Projects/streamlit-structure/src/components): Thư mục UI Component (Ban đầu trống, AI tự tạo file UI khi prompt).
-  - [src/services/](file:///Users/ducnv/Documents/Projects/streamlit-structure/src/services): Thư mục Business Logic & API (Ban đầu trống, AI tự tạo file logic khi prompt).
-- **Session State Schema**:
-  - `st.session_state.initialized`: Boolean (Trạng thái khởi tạo mặc định).
+- Mục tiêu: Khung một-tool-mỗi-clone, chạy 1-click trên Windows/macOS, AI tự thiết lập môi trường.
+- File chính: `app.py` (PAGES), `src/pages/home.py`, `config/settings.py`, `src/utils/state_manager.py`, `src/utils/ui.py`, `scripts/bootstrap.py`, `scripts/check.py`.
+- Trang ví dụ: `src/pages/example_utm.py` + `src/services/example_utm_service.py` (tạo link UTM) — gỡ khỏi menu khi bắt đầu tool thật.
+- Session state: `example_utm_result` (DataFrame | None, kết quả tạo link hàng loạt của trang ví dụ).
