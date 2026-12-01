@@ -4,8 +4,9 @@ Người dùng không biết code và đa số dùng **Windows**. AI tự thiế
 Yêu cầu: **Python 3.10 trở lên, khuyên dùng 3.12**. Mọi thư viện nằm trong `.venv/` của thư mục dự án.
 
 Quy ước trong file này:
-- `PY` = Python của `.venv`: Windows `.venv\Scripts\python.exe`, macOS/Linux `.venv/bin/python`.
-- Các lệnh Windows dưới đây chạy được trong cả PowerShell và cmd (trừ chỗ ghi rõ).
+- `PY` = Python của `.venv`: Windows `.venv/Scripts/python.exe`, macOS/Linux `.venv/bin/python`.
+- Lệnh Windows dưới đây viết bằng dấu `/` — chạy được trong **Git Bash** (shell mặc định của Claude Code trên Windows) và **PowerShell**.
+  Riêng **cmd** phải đổi sang dấu `\` (vd `.venv\Scripts\python.exe scripts\check.py`).
 
 ---
 
@@ -13,8 +14,8 @@ Quy ước trong file này:
 
 ```
 # Windows
-.venv\Scripts\python.exe --version
-.venv\Scripts\python.exe scripts\check.py
+.venv/Scripts/python.exe --version
+.venv/Scripts/python.exe scripts/check.py
 
 # macOS / Linux
 .venv/bin/python --version
@@ -40,7 +41,8 @@ Cả hai chạy được → môi trường ổn, không cần làm gì thêm. L
    ```
    Sau khi cài, terminal hiện tại chưa nhận PATH mới → gọi thẳng:
    `"%LOCALAPPDATA%\Programs\Python\Python312\python.exe"` (cmd) hoặc
-   `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"` (PowerShell).
+   `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"` (PowerShell) hoặc
+   `"$LOCALAPPDATA/Programs/Python/Python312/python.exe"` (Git Bash).
    Không có `winget` → hướng dẫn người dùng tải tại https://www.python.org/downloads/ và **tích "Add python.exe to PATH"**.
 
 3. **Tạo môi trường ảo:**
@@ -50,18 +52,19 @@ Cả hai chạy được → môi trường ổn, không cần làm gì thêm. L
 
 4. **Cài thư viện + chuẩn bị máy:**
    ```
-   .venv\Scripts\python.exe -m pip install --upgrade pip
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
-   .venv\Scripts\python.exe scripts\bootstrap.py
+   .venv/Scripts/python.exe -m pip install --upgrade pip
+   .venv/Scripts/python.exe -m pip install -r requirements.txt
+   .venv/Scripts/python.exe scripts/bootstrap.py
    ```
    `bootstrap.py` tạo `config/.env`, thư mục `outputs/`, chép skill Streamlit cho AI, và tắt câu hỏi email của Streamlit.
 
-5. **Kiểm tra:** `.venv\Scripts\python.exe scripts\check.py`
+5. **Kiểm tra:** `.venv/Scripts/python.exe scripts/check.py`
 
 6. **Mở app:** bảo người dùng nháy đúp `run.bat`.
    Nếu AI cần tự chạy server để thử: chạy nền
-   `.venv\Scripts\python.exe -m streamlit run app.py --server.headless true`
-   và **tắt đúng tiến trình đó** khi xong.
+   `.venv/Scripts/python.exe -m streamlit run app.py --server.headless true`
+   và **tắt đúng tiến trình đó** khi xong (dùng chức năng dừng tác vụ nền của công cụ AI; hoặc tìm PID bằng
+   `netstat -ano | findstr :8501` rồi `taskkill /PID <pid> /F`). Thường không cần: `check.py` là đủ.
 
 > `run.bat` làm tự động toàn bộ các bước trên (kể cả hỏi cài Python bằng winget, tự tạo lại `.venv` khi bị hỏng, chỉ cài lại thư viện khi `requirements.txt` thay đổi). Người dùng chỉ cần nháy đúp nó.
 
@@ -82,10 +85,10 @@ Chưa có Python: macOS dùng `brew install python@3.12` (hỏi người dùng t
 | # | Thông báo / Hiện tượng | Nguyên nhân | Cách sửa |
 |---|---|---|---|
 | 1 | `Python was not found; run without arguments to install from the Microsoft Store` hoặc gõ `python` thì mở Store | Lệnh `python` là lối tắt giả của Windows | Dùng `py` thay `python`. Chưa có Python thì cài như mục 2. Có thể tắt lối tắt: Settings → Apps → Advanced app settings → App execution aliases → tắt `python.exe`, `python3.exe` |
-| 2 | `running scripts is disabled on this system` (khi chạy `Activate.ps1`) | PowerShell chặn script | **Không activate.** Gọi thẳng `.venv\Scripts\python.exe`. Không đổi Execution Policy của máy |
-| 3 | `'streamlit' is not recognized` / `'pip' is not recognized` | Gọi lệnh trần ngoài venv | Dùng `.venv\Scripts\python.exe -m streamlit ...` / `-m pip ...` |
+| 2 | `running scripts is disabled on this system` (khi chạy `Activate.ps1`) | PowerShell chặn script | **Không activate.** Gọi thẳng `.venv/Scripts/python.exe`. Không đổi Execution Policy của máy |
+| 3 | `'streamlit' is not recognized` / `'pip' is not recognized` | Gọi lệnh trần ngoài venv | Dùng `.venv/Scripts/python.exe -m streamlit ...` / `-m pip ...` |
 | 4 | `No module named ...` | Thư viện chưa cài vào `.venv` | Thêm vào `requirements.txt` (có khoảng phiên bản) rồi `-m pip install -r requirements.txt` |
-| 5 | `SSL: CERTIFICATE_VERIFY_FAILED` khi `pip install` hoặc gọi API | Mạng công ty kiểm tra SSL / proxy | Hỏi người dùng. Thử `.venv\Scripts\python.exe -m pip install pip-system-certs` (dùng chứng chỉ của Windows). Có proxy: thêm `--proxy http://host:port`. Không tắt kiểm tra SSL trong code |
+| 5 | `SSL: CERTIFICATE_VERIFY_FAILED` khi `pip install` hoặc gọi API | Mạng công ty kiểm tra SSL / proxy | Hỏi người dùng. Thử `.venv/Scripts/python.exe -m pip install pip-system-certs` (dùng chứng chỉ của Windows). Có proxy: thêm `--proxy http://host:port`. Không tắt kiểm tra SSL trong code |
 | 6 | `ProxyError`, `Read timed out` khi cài | Mạng chậm / proxy | Chạy lại; thêm `--timeout 120`; hỏi IT địa chỉ proxy |
 | 7 | `error: Microsoft Visual C++ 14.0 or greater is required` | Thư viện không có bản dựng sẵn cho Python đang dùng | Dùng Python 3.12; chọn phiên bản thư viện có bản dựng sẵn (wheel). Không bắt người dùng cài Build Tools trừ khi bắt buộc |
 | 8 | `OSError` đường dẫn quá dài / `FileNotFoundError` trong `.venv` | Thư mục dự án nằm quá sâu | Chuyển dự án ra `C:\Projects\<ten-tool>\`, xoá `.venv`, chạy lại `run.bat` |

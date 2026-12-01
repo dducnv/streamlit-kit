@@ -1,31 +1,57 @@
 """Chuẩn bị máy sau khi cài thư viện. run.bat / run.sh tự gọi; AI cũng có thể chạy tay:
 
-    Windows:  .venv\\Scripts\\python.exe scripts\\bootstrap.py
+    Windows:  .venv/Scripts/python.exe scripts/bootstrap.py   (cmd: dùng dấu \\)
     macOS:    .venv/bin/python scripts/bootstrap.py
 
 Việc làm (an toàn khi chạy lại nhiều lần):
-1. Tạo config/.env từ config/.env.example nếu chưa có.
+1. Tạo config/.env từ config/.env.example; nếu đã có thì THÊM các key mới (có trong file mẫu mà .env chưa có).
 2. Tạo thư mục outputs/.
 3. Chép skill "developing-with-streamlit" (đi kèm thư viện Streamlit) vào .claude/skills và .agents/skills
    để AI (Claude Code, Cursor, Codex...) đọc được. Chép thật, không dùng symlink -> chạy được trên Windows.
 4. Tạo ~/.streamlit/credentials.toml rỗng để Streamlit không dừng lại hỏi email ở lần chạy đầu.
 """
+import re
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_NAME = "developing-with-streamlit"
+ENV_FILE = ROOT / "config" / ".env"
+ENV_EXAMPLE = ROOT / "config" / ".env.example"
+KEY_LINE = re.compile(r"^\s*([A-Z][A-Z0-9_]*)\s*=")  # dòng KEY=... (không tính dòng bắt đầu bằng #)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
-def ensure_env_file() -> None:
-    env, example = ROOT / "config" / ".env", ROOT / "config" / ".env.example"
-    if not env.exists() and example.exists():
-        shutil.copyfile(example, env)
+def _keys_in(lines: list[str]) -> set[str]:
+    keys = set()
+    for line in lines:
+        match = re.match(r"^\s*#?\s*([A-Z][A-Z0-9_]*)\s*=", line)
+        if match:
+            keys.add(match.group(1))
+    return keys
+
+
+def sync_env_file() -> None:
+    """Tạo config/.env, hoặc bổ sung key mới từ .env.example (không đụng giá trị đã điền)."""
+    if not ENV_EXAMPLE.exists():
+        return
+    if not ENV_FILE.exists():
+        shutil.copyfile(ENV_EXAMPLE, ENV_FILE)
         print("[OK] Đã tạo config/.env từ file mẫu")
+        return
+    existing = _keys_in(ENV_FILE.read_text(encoding="utf-8").splitlines())
+    new_lines = [
+        line for line in ENV_EXAMPLE.read_text(encoding="utf-8").splitlines()
+        if KEY_LINE.match(line) and KEY_LINE.match(line).group(1) not in existing
+    ]
+    if new_lines:
+        with ENV_FILE.open("a", encoding="utf-8") as f:
+            f.write("\n# --- Key mới thêm tự động từ .env.example ---\n" + "\n".join(new_lines) + "\n")
+        names = ", ".join(KEY_LINE.match(line).group(1) for line in new_lines)
+        print(f"[OK] Đã thêm vào config/.env: {names}")
 
 
 def ensure_outputs_dir() -> None:
@@ -65,7 +91,7 @@ def ensure_streamlit_credentials() -> None:
 
 
 def main() -> None:
-    for step in (ensure_env_file, ensure_outputs_dir, copy_streamlit_skill, ensure_streamlit_credentials):
+    for step in (sync_env_file, ensure_outputs_dir, copy_streamlit_skill, ensure_streamlit_credentials):
         try:
             step()
         except Exception as exc:  # một bước lỗi không được chặn việc mở app

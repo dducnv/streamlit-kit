@@ -74,8 +74,6 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 **Mẫu prompt sửa lỗi:**
 > *"Bấm nút Tạo video thì báo lỗi, kiểm tra và sửa giúp tôi."*
 
-Tool mới có sẵn trang **"Ví dụ: Tạo link UTM"** để bạn xem thử một tool hoàn chỉnh. AI sẽ ẩn trang này khi bắt đầu làm tool của bạn.
-
 ## 4. API KEY & BẢO MẬT
 
 - Điền key vào **`config/.env`** (mở bằng Notepad). File này **không** được đưa lên Git.

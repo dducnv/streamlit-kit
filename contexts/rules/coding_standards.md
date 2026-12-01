@@ -30,12 +30,11 @@ File này quy định chuẩn viết code và chuẩn thiết kế giao diện S
 - **Kích thước file ngắn gọn**: Mỗi file `.py` tối đa ~150 dòng. Dài hơn thì tách sang `src/components/` hoặc `src/services/`.
 - **Tách biệt UI và Logic**:
   - Màn hình Streamlit -> `src/pages/` (đăng ký trong `PAGES` ở `app.py`); khối UI dùng lại -> `src/components/`.
-  - Logic tính toán, gọi API, xử lý dữ liệu -> `src/services/` (không import streamlit).
-  - Session state -> khai báo mặc định trong `DEFAULTS` ở `src/utils/state_manager.py`.
+  - Logic tính toán, gọi API, xử lý dữ liệu -> `src/services/` (không dùng widget Streamlit).
+  - Dữ liệu phiên (kết quả, job id...) -> khai báo mặc định trong `DEFAULTS` ở `src/utils/state_manager.py`.
 - `app.py` chỉ chứa cấu hình trang và danh sách `PAGES`.
-- Bắt chước mẫu: `src/pages/example_utm.py` + `src/services/example_utm_service.py`.
 
 ## 3. Kiểm Tra Lỗi & Session State An Toàn
-- **Tự kiểm tra**: Chạy `scripts/check.py` bằng Python của `.venv` (kiểm tra cú pháp + chạy thử từng màn hình) trước khi bàn giao. Chỉ `py_compile` là chưa đủ.
-- **Session state**: Mọi key phải có giá trị mặc định trong `DEFAULTS` (`src/utils/state_manager.py`) để tránh `KeyError`. Đặt tên có tiền tố theo màn hình, ví dụ `video_job_id`.
-- **Key của widget**: Đặt tiền tố theo màn hình (ví dụ `key="video_prompt"`) để không trùng giữa các màn hình.
+- **Tự kiểm tra**: Chạy `scripts/check.py` bằng Python của `.venv` (kiểm tra cú pháp + mở thử từng màn hình) trước khi bàn giao. Script không bấm nút — luồng chính cần tự chạy thử thêm.
+- **Session state**: Dữ liệu phiên khai báo trong `DEFAULTS` (`src/utils/state_manager.py`); đọc bằng `st.session_state.get(...)`. Đặt tên có tiền tố theo màn hình, ví dụ `video_job_id`.
+- **Key của widget**: Đặt tiền tố theo màn hình (ví dụ `key="video_prompt"`). KHÔNG đưa vào `DEFAULTS` (sẽ mất chữ người dùng nhập khi chuyển màn hình); cần giữ giá trị thì dùng `persist_state="session"`.

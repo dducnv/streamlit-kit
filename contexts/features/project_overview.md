@@ -1,6 +1,6 @@
 # TỔNG QUAN TOOL (MẪU TRỐNG - CHƯA ĐIỀN THÔNG TIN)
 
-> ⚠️ **LƯU Ý QUAN TRỌNG DÀNH CHO AI AGENT**: 
+> **LƯU Ý QUAN TRỌNG DÀNH CHO AI AGENT**: 
 > File này hiện tại là **MẪU KHUNG TRỐNG (TEMPLATE/EXAMPLE)** và CHƯA CÓ THÔNG TIN DỰ ÁN THỰC TẾ.
 > Ở lượt trò chuyện đầu tiên với người dùng, AI BẮT BUỘC phải **GHI ĐÈ (OVERWRITE)** toàn bộ nội dung file này bằng thông tin dự án thực tế thu thập từ prompt/phỏng vấn của người dùng!
 

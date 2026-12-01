@@ -31,3 +31,15 @@ outputs/*
 .claude/skills/developing-with-streamlit/
 .agents/skills/developing-with-streamlit/
 .claude/settings.local.json
+
+# File chứa thông tin đăng nhập (Google service account, OAuth...) — không bao giờ đưa lên Git
+*service_account*.json
+*service-account*.json
+credentials*.json
+client_secret*.json
+token.json
+*.pem
+*.key
+
+# Log
+*.log

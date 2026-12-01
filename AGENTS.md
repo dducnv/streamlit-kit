@@ -10,24 +10,23 @@ Luôn trả lời bằng **tiếng Việt**, ngắn gọn, không dùng thuật 
 ## 1. ĐẦU MỖI PHIÊN LÀM VIỆC
 
 1. Đọc `contexts/features/project_overview.md` và `contexts/features/feature_log.md` để biết tool đang làm gì.
-2. Đọc các file trong `contexts/rules/` khi cần chi tiết (chuẩn code, bảo mật, môi trường).
-3. Nếu có skill `developing-with-streamlit` (trong `.claude/skills/` hoặc `.agents/skills/`), dùng nó khi viết code Streamlit.
-4. Kiểm tra môi trường đã sẵn sàng chưa (mục 2). Chưa có thì tự thiết lập trước khi viết code.
+2. Kiểm tra môi trường (mục 2). Chưa có `.venv` thì tự thiết lập trước khi viết code.
+3. Dùng skill `developing-with-streamlit` (trong `.claude/skills/` hoặc `.agents/skills/`, có sau khi thiết lập môi trường) khi viết code Streamlit.
+4. Đọc `contexts/rules/` khi cần chi tiết (chuẩn code, bảo mật, môi trường).
 
 ---
 
 ## 2. MÔI TRƯỜNG MÁY (ĐA SỐ NGƯỜI DÙNG DÙNG WINDOWS)
 
-Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environment_setup.md`** — đọc file này khi cài đặt hoặc gặp lỗi môi trường.
+Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environment_setup.md`**.
 
-Quy tắc bắt buộc:
-- Xác định hệ điều hành trước khi gõ lệnh. Trên Windows, lệnh có thể chạy trong PowerShell hoặc cmd.
+- Xác định hệ điều hành **và shell** trước khi gõ lệnh (Claude Code trên Windows thường chạy **Git Bash**).
 - **Luôn gọi Python của `.venv` bằng đường dẫn trực tiếp**, không `activate`, không dùng Python/pip toàn máy:
-  - Windows: `.venv\Scripts\python.exe`
+  - Windows (Git Bash, PowerShell): `.venv/Scripts/python.exe`
+  - Windows (cmd): `.venv\Scripts\python.exe`
   - macOS/Linux: `.venv/bin/python`
-- Chạy Streamlit bằng `<python của .venv> -m streamlit run app.py` (không gọi `streamlit` trần).
-- Chưa có `.venv` → làm theo "Thiết lập từ đầu" trong `environment_setup.md` (không chạy `run.bat` để cài, vì nó mở app và chiếm terminal).
-- Thêm thư viện: ghi vào `requirements.txt` **kèm khoảng phiên bản** (vd `openai>=1.50,<2`), rồi chạy `<python> -m pip install -r requirements.txt`. Không `pip install` lẻ mà không ghi vào `requirements.txt`.
+- **Không cần tự mở app** — `scripts/check.py` là đủ để kiểm tra. Nếu bắt buộc phải mở: chạy nền với `-m streamlit run app.py --server.headless true` và tắt đúng tiến trình đó khi xong. Không chạy `run.bat` / `run.sh` (chúng chiếm terminal).
+- Thêm thư viện: ghi vào `requirements.txt` **kèm khoảng phiên bản** (vd `openai>=1.50,<2`), rồi chạy `<python> -m pip install -r requirements.txt`.
 - Cài phần mềm lên máy (Python, ffmpeg...) hoặc đổi cấu hình hệ thống: **hỏi người dùng trước**.
 
 ---
@@ -36,16 +35,16 @@ Quy tắc bắt buộc:
 
 Khi `project_overview.md` vẫn là mẫu trống:
 
-1. Nếu yêu cầu đã nói rõ **tool làm gì, đầu vào là gì, đầu ra là gì** → bắt tay làm ngay.
-2. Nếu còn mơ hồ → hỏi **tối đa 3 câu trong MỘT tin nhắn** (vd: tool tên gì; người dùng nhập gì; kết quả trả ra gì / có dùng API nào không). Không hỏi thêm vòng hai trừ khi thật sự bế tắc.
+1. Nếu yêu cầu đã rõ **tool làm gì, đầu vào, đầu ra, và dùng dịch vụ/API nào** → làm ngay.
+2. Nếu thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**. Tool cần API mà người dùng chưa nói dùng dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API).
 3. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
-4. Xoá trang ví dụ khỏi menu: bỏ dòng `example_utm.py` trong `PAGES` ở `app.py` và key `example_utm_result` trong `src/utils/state_manager.py`. Giữ lại 2 file ví dụ để tham khảo; chỉ xoá hẳn khi người dùng yêu cầu.
-5. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
+4. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
 
 **Khi tool cần API bên ngoài:**
-- Không dừng lại chờ key. Viết service đọc key qua `get_config("TEN_KEY")`, thêm `TEN_KEY=` vào `config/.env.example`, và trên giao diện gọi `missing_config_warning("TEN_KEY")` + `st.stop()` khi thiếu key.
-- Chỉ hỏi người dùng về cách xác thực khi tài liệu API không nói rõ.
-- Cuối câu trả lời, nhắc người dùng điền key vào `config/.env`.
+- Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
+- Màn hình: thiếu key thì gọi `missing_config_warning("TEN_KEY")` rồi `st.stop()`.
+- Chỉ gọi API khi người dùng **bấm nút**, không gọi lúc vừa mở trang.
+- Nếu buộc phải viết theo API giả định (chưa có tài liệu), ghi rõ điều đó trong `project_overview.md`, `feature_log.md` và tin nhắn cuối — không báo "đã xong" như tool chạy được thật.
 
 ---
 
@@ -54,16 +53,15 @@ Khi `project_overview.md` vẫn là mẫu trống:
 | Cần làm | Đặt ở | Ghi chú |
 |---|---|---|
 | Một màn hình của tool | `src/pages/<ten>.py` | Đăng ký trong `PAGES` ở `app.py`. Tool 1 màn hình thì sửa thẳng `src/pages/home.py` |
-| Khối giao diện dùng lại nhiều lần | `src/components/<ten>.py` | Hàm nhận tham số, vẽ widget |
-| Gọi API, xử lý dữ liệu, tạo file | `src/services/<ten>_service.py` | **Không import streamlit** |
-| Biến `st.session_state` | khai báo mặc định trong `DEFAULTS` ở `src/utils/state_manager.py` | Đặt tên có tiền tố theo màn hình, vd `video_job_id` |
+| Khối giao diện dùng lại nhiều lần | `src/components/<ten>.py` | |
+| Gọi API, xử lý dữ liệu, tạo file | `src/services/<ten>_service.py` | Không dùng widget Streamlit ở đây |
+| Dữ liệu cần nhớ trong phiên (kết quả, job id...) | `DEFAULTS` trong `src/utils/state_manager.py` | **Không** đưa key của widget vào DEFAULTS |
 | Đọc cấu hình / API key | `get_config()` trong `config/settings.py` | |
 | File tool sinh ra (video, ảnh, CSV) | `output_dir("ten_muc")` trong `config/settings.py` | Thư mục `outputs/` không lên Git |
 | Dữ liệu mẫu / dữ liệu tĩnh | `data/` | |
 
 - `app.py` chỉ cấu hình trang + danh sách `PAGES`. Không viết tính năng trong `app.py`.
 - Mỗi file dưới ~150 dòng; dài hơn thì tách sang `components/` hoặc `services/`.
-- **Mẫu để bắt chước:** `src/pages/example_utm.py` + `src/services/example_utm_service.py` (form, bảng nhập, báo lỗi, tải file CSV).
 
 ---
 
@@ -71,33 +69,35 @@ Khi `project_overview.md` vẫn là mẫu trống:
 
 **Giao diện** (chi tiết: `contexts/rules/coding_standards.md`)
 - Chỉ dùng widget Streamlit có sẵn; không viết HTML/CSS/JS.
-- Không dùng emoji màu. Dùng icon `:material/ten_icon:` (vd `:material/download:`).
+- Không dùng emoji màu. Dùng icon `:material/ten_icon:`.
 - Đầu mỗi màn hình gọi `page_header(...)` trong `src/utils/ui.py`.
-- Biểu đồ `st.line_chart` / `st.bar_chart`: luôn truyền rõ `x=` và `y=`.
 - Không dùng `use_container_width` (đã bỏ) — dùng `width="stretch"`.
 
+**Session state**
+- Đọc bằng `st.session_state.get("ten_key")`. Đặt tên key có tiền tố theo màn hình (vd `video_job_id`).
+- Key của widget để Streamlit tự quản lý; cần giữ giá trị khi chuyển màn hình thì dùng `persist_state="session"`.
+
 **Bảo mật** (chi tiết: `contexts/rules/security_rules.md`)
-- Không bao giờ viết API key/mật khẩu trong code. Không in key ra màn hình hay log.
-- Kiểm tra dữ liệu người dùng nhập trước khi gửi đi API; `file_uploader` luôn giới hạn `type=[...]`.
+- Không viết API key/mật khẩu trong code; không in key ra màn hình hay log. Không tắt SSL (`verify=False`).
+- `file_uploader` luôn giới hạn `type=[...]`.
 
 **Gọi API & xử lý lỗi**
-- Dùng `requests` (không dùng `urllib`), luôn có `timeout`.
-- Lỗi trong service → `raise`; màn hình bắt lỗi và hiện `st.error(...)` dễ hiểu. App không được sập.
+- Dùng `requests`, luôn có `timeout`. Lỗi trong service → `raise`; màn hình bắt lỗi và hiện `st.error(...)` dễ hiểu.
 
-**Tác vụ chạy lâu / file lớn** (tạo video, xử lý hàng loạt)
-- Hiện tiến trình bằng `st.status` hoặc `st.spinner`; lưu job id / kết quả vào session state để không gửi lại khi trang tải lại.
-- Lưu file kết quả vào `output_dir(...)` và cho tải bằng `st.download_button`.
-- Cần upload file > 200MB thì tăng `maxUploadSize` trong `.streamlit/config.toml`.
+**Tác vụ chạy lâu** (tạo video, xử lý hàng loạt — API trả job id rồi phải hỏi trạng thái)
+- Bấm nút → gửi job **một lần** → lưu job id → `st.rerun()`. **Khoá nút gửi** (`disabled=True`) khi đang có job, tránh gửi trùng tốn tiền.
+- Hỏi trạng thái bằng `@st.fragment(run_every="5s")`, có **thời gian chờ tối đa**; xong thì `st.rerun(scope="app")`.
+- Lưu job id ra file trong `outputs/` (không chỉ session state) để F5 / đóng tab vẫn theo dõi tiếp được.
+- Tải kết quả vào `output_dir(...)`; nút tải dùng `st.download_button(..., on_click="ignore")`.
+- Upload file > 200MB: tăng `maxUploadSize` trong `.streamlit/config.toml`.
 
 ---
 
 ## 6. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
 
-1. Chạy kiểm tra và sửa đến khi đạt:
-   - Windows: `.venv\Scripts\python.exe scripts\check.py`
-   - macOS/Linux: `.venv/bin/python scripts/check.py`
+1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt. Script chỉ mở từng màn hình, không bấm nút — luồng chính (gọi service) cần tự chạy thử thêm.
 2. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có.
 3. Kết thúc câu trả lời bằng:
    - Tóm tắt 2–3 dòng đã làm gì.
    - Cách mở tool: **Windows** nháy đúp `run.bat`; **macOS** chạy `./run.sh`.
-   - Nếu thiếu cấu hình: "Mở `config/.env` và điền `TEN_KEY=...`".
+   - Nếu thiếu cấu hình: "Mở `config/.env`, điền `TEN_KEY=...`, lưu lại rồi tải lại trang".

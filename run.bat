@@ -1,13 +1,15 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
+if not exist "app.py" goto :not_extracted
+if not exist "requirements.txt" goto :not_extracted
 title Streamlit Tool
 echo ==========================================================
 echo   KHOI DONG TOOL STREAMLIT (Windows)
 echo   Lan dau chay se mat vai phut de cai dat. Cac lan sau rat nhanh.
 echo ==========================================================
 
-echo %CD% | find /i "OneDrive" >nul
+echo "%CD%" | find /i "OneDrive" >nul
 if not errorlevel 1 echo [CANH BAO] Thu muc dang nam trong OneDrive - de chay on dinh nen chuyen ra C:\Projects\
 
 set "VENV_PY=.venv\Scripts\python.exe"
@@ -75,6 +77,11 @@ exit /b 0
 if not errorlevel 1 set "PY_CMD=%~1"
 exit /b 0
 
+:not_extracted
+echo [LOI] Khong thay app.py / requirements.txt. Neu ban mo tu file ZIP, hay giai nen ra thu muc truoc roi chay lai run.bat
+pause
+exit /b 1
+
 :fail_venv
 echo [LOI] Khong tao duoc .venv. Hay nho AI: "doc contexts/rules/environment_setup.md va sua loi run.bat"
 pause
@@ -87,6 +94,6 @@ pause
 exit /b 1
 
 :fail_run
-echo [LOI] Ung dung dung dot ngot. Copy thong bao loi phia tren gui cho AI de sua.
+echo [INFO] Ung dung da dung. Neu co thong bao loi phia tren, copy gui cho AI de sua.
 pause
 exit /b 1

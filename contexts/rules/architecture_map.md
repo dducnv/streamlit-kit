@@ -15,17 +15,15 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   └── .env                    --> Giá trị thật (KHÔNG lên Git, run.bat tự tạo từ file mẫu)
 ├── src/
 │   ├── pages/                  --> Mỗi file = 1 màn hình, đăng ký trong PAGES ở app.py
-│   │   ├── home.py             --> Màn hình chính (thay bằng giao diện tool thật)
-│   │   └── example_utm.py      --> VÍ DỤ tham khảo
+│   │   └── home.py             --> Màn hình chính (thay bằng giao diện tool thật)
 │   ├── components/             --> Khối giao diện dùng lại nhiều lần
-│   ├── services/               --> Gọi API, xử lý dữ liệu, tạo file (không import streamlit)
-│   │   └── example_utm_service.py  --> VÍ DỤ tham khảo
+│   ├── services/               --> Gọi API, xử lý dữ liệu, tạo file (không dùng widget Streamlit)
 │   └── utils/
-│       ├── state_manager.py    --> DEFAULTS của session state + init_session_state()
+│       ├── state_manager.py    --> DEFAULTS (dữ liệu phiên, không phải key widget) + init_session_state()
 │       └── ui.py               --> page_header(), missing_config_warning()
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
-│   └── check.py                --> Kiểm tra cú pháp + chạy thử mọi màn hình (bắt buộc trước khi bàn giao)
+│   └── check.py                --> Kiểm tra cú pháp + mở thử mọi màn hình (bắt buộc trước khi bàn giao)
 ├── contexts/
 │   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup)
 │   └── features/               --> project_overview.md + feature_log.md (AI cập nhật)
@@ -40,6 +38,6 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 1. Logic → `src/services/<ten>_service.py`
 2. Giao diện → `src/pages/<ten>.py` (khối dùng lại → `src/components/`)
 3. Màn hình mới → thêm `st.Page(...)` vào `PAGES` trong `app.py`
-4. State mới → thêm vào `DEFAULTS` trong `src/utils/state_manager.py`
-5. Key/API mới → thêm tên vào `config/.env.example`; thư viện mới → `requirements.txt`
+4. Dữ liệu phiên mới (kết quả, job id) → thêm vào `DEFAULTS` trong `src/utils/state_manager.py`
+5. Key/API mới → thêm `TEN_KEY=` vào `config/.env.example` (tự chép sang `.env`); thư viện mới → `requirements.txt`
 6. Chạy `scripts/check.py` → ghi `contexts/features/feature_log.md`

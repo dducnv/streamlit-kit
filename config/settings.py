@@ -1,28 +1,38 @@
-"""Đọc cấu hình & API key. Thứ tự ưu tiên: st.secrets -> config/.env -> .env ở gốc -> giá trị mặc định."""
+"""Đọc cấu hình & API key, và các đường dẫn lưu file.
+
+Thứ tự ưu tiên khi đọc 1 key: st.secrets -> config/.env (hoặc .env ở gốc) -> biến môi trường -> mặc định.
+File .env được ĐỌC LẠI mỗi lần gọi get_config(), nên người dùng sửa .env xong chỉ cần tải lại trang.
+"""
 import os
 from pathlib import Path
 
-import streamlit as st
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUTPUTS_DIR = BASE_DIR / "outputs"
+ENV_FILE = BASE_DIR / "config" / ".env"
+ENV_EXAMPLE_FILE = BASE_DIR / "config" / ".env.example"
+_ENV_FILES = (ENV_FILE, BASE_DIR / ".env")
 
-for _env in (BASE_DIR / "config" / ".env", BASE_DIR / ".env"):
-    if _env.exists():
-        load_dotenv(dotenv_path=_env)
-        break
+
+def _read_env_file() -> dict[str, str]:
+    for path in _ENV_FILES:
+        if path.exists():
+            return {k: v for k, v in dotenv_values(path).items() if v}
+    return {}
 
 
 def get_config(key: str, default: str = "") -> str:
     """Đọc 1 biến cấu hình. Không bao giờ hardcode key trong code — luôn gọi hàm này."""
     try:
+        import streamlit as st
+
         if key in st.secrets:
             return str(st.secrets[key])
     except Exception:
-        pass  # Chưa có secrets.toml -> đọc từ .env
-    return os.getenv(key, default)
+        pass  # Chưa có secrets.toml hoặc chạy ngoài Streamlit -> đọc từ .env
+    return _read_env_file().get(key) or os.getenv(key) or default
 
 
 def output_dir(subfolder: str = "") -> Path:
@@ -31,8 +41,3 @@ def output_dir(subfolder: str = "") -> Path:
     path.mkdir(parents=True, exist_ok=True)
     return path
 
-
-APP_TITLE = get_config("APP_TITLE", "Marketing Tool")
-APP_ICON = get_config("APP_ICON", ":material/apps:")
-ENVIRONMENT = get_config("ENVIRONMENT", "development")
-DEBUG_MODE = get_config("DEBUG_MODE", "false").lower() in ("true", "1", "yes")
