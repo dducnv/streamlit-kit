@@ -17,7 +17,7 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 
 ## 2. Đầu mỗi phiên
 `PY scripts/update_base.py` → `[CÓ CẬP NHẬT]` → cập nhật luôn (mục 3), **không cần hỏi**.
-- `[DỪNG]` có thay đổi chưa lưu → hỏi 1 câu: "Lưu lại bản hiện tại rồi cập nhật khung nhé?" → đồng ý thì commit rồi làm mục 3.
+- `[DỪNG]` có thay đổi chưa lưu → tự lưu (`git add -A` + `git commit -m "Lưu trước khi cập nhật khung"`, chỉ trên máy) rồi làm mục 3.
 - Mất mạng / `[BỎ QUA]` → làm việc bình thường, không nhắc.
 
 ## 3. Cập nhật
@@ -27,8 +27,8 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 
 | File | Giữ bản |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/`, `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`...) |
-| `app.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `requirements.txt`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (dòng thư viện mới, key mới, ô mới trong mẫu `project_overview.md`...) |
+| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/` (trừ `scripts/verify_*.py`), `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`...) |
+| `app.py`, `scripts/verify_*.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `requirements.txt`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (dòng thư viện mới, key mới, ô mới trong mẫu `project_overview.md`...) |
 
 ## 4. Tool tạo theo cách cũ (`[CẬP NHẬT THỦ CÔNG]`: lịch sử không nối với khung)
 1. `git checkout base/stable -- <các file "Khung" trong bảng>`; xem `git diff --cached`, thêm lại phần riêng của tool.

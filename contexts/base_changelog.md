@@ -72,3 +72,9 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 
 - GitHub Actions chạy đúng `run.bat` (Windows) và `run.sh` (macOS, Linux) ở chế độ chỉ kiểm tra (`TOOL_CHECK_ONLY=1`), 2 lần; hỏng thì không phát hành sang `stable`. Chỉ chạy ở repo khung.
 - `run.bat`: `pushd` thay `cd /d` (chạy được khi thư mục ở ổ mạng); tạo `.venv` mới thì xoá dấu "đã cài thư viện" cũ. `run.sh`: tương tự.
+
+## [2026-12-08] Rà lại skill
+
+- `scripts/check.py` tự chạy mọi `scripts/verify_*.py` của tool → sửa làm hỏng phép tính bị phát hiện ngay.
+- Skill `updating-from-base`: có thay đổi chưa lưu thì tự lưu rồi cập nhật (không hỏi); `scripts/verify_*.py` thuộc tool, không đè khi xung đột.
+- Skill `researching-before-building`: API trả phí phải hỏi trước khi gọi thử.

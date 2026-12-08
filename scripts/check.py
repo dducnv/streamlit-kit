@@ -9,12 +9,14 @@
    Chỉ MỞ màn hình, không bấm nút — luồng chính cần tự chạy thử thêm.
 3. Soát quy tắc trong app.py, config/, src/: LỖI khi tắt SSL, dùng use_container_width, viết key thẳng
    trong code; CẢNH BÁO khi file quá ~150 dòng hoặc có emoji.
+4. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0).
 Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
 """
 import logging
 import os
 import py_compile
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -107,6 +109,19 @@ def check_rules() -> None:
             warnings.append(f"{name}: dài {len(lines)} dòng (nên dưới ~{MAX_LINES}) — tách sang components/ hoặc services/")
 
 
+def run_verify_scripts() -> None:
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    for script in sorted((ROOT / "scripts").glob("verify_*.py")):
+        name = script.relative_to(ROOT).as_posix()
+        result = subprocess.run([sys.executable, str(script)], cwd=ROOT, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", env=env, timeout=600)
+        if result.returncode == 0:
+            print(f"[OK] {name} đạt")
+        else:
+            tail = (result.stdout + result.stderr).strip().splitlines()[-5:]
+            errors.append(f"{name}: KHÔNG ĐẠT\n      " + "\n      ".join(tail))
+
+
 def main() -> int:
     if sys.version_info < (3, 10):
         errors.append("Python quá cũ, cần >= 3.10 (khuyên dùng 3.12)")
@@ -115,6 +130,7 @@ def main() -> int:
         check_rules()
         use_dummy_keys()
         check_pages()
+        run_verify_scripts()
     if warnings:
         print("\n[CẢNH BÁO] Nên sửa:")
         for w in warnings:

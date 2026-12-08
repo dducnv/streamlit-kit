@@ -5,7 +5,7 @@ description: "Dùng sau khi viết xong hoặc sửa luồng chính của tool (
 
 # XÁC THỰC KẾT QUẢ TRƯỚC KHI BÀN GIAO
 
-`scripts/check.py` chỉ mở từng màn hình, **không bấm nút** — nó không biết tool tính đúng hay sai. Skill này kiểm tra **kết quả** của luồng chính.
+`scripts/check.py` chỉ mở từng màn hình, **không bấm nút** — nó không biết tool tính đúng hay sai. Skill này kiểm tra **kết quả** của luồng chính, rồi lưu thành `scripts/verify_<ten>.py` để `check.py` tự chạy lại mỗi lần.
 
 ## 1. Chuẩn bị dữ liệu mẫu
 
@@ -25,7 +25,7 @@ description: "Dùng sau khi viết xong hoặc sửa luồng chính của tool (
 3. **Trường hợp lỗi**: service phải `raise` lỗi rõ ràng (vd "file thiếu cột Ngày"), **không** im lặng trả kết quả sai.
 4. **Cần thao tác trên giao diện** → dùng `streamlit.testing.v1.AppTest`: bấm nút `at.button(key="...").click().run()`; tải file `at.file_uploader[0].upload("mau.csv", du_lieu_bytes, "text/csv").run()` (thứ tự: tên file, nội dung, loại file); chọn `at.selectbox(key="...").set_value(...).run()`. Hoặc chạy nền app như `AGENTS.md` mục 2.
 5. **API trả phí** → chỉ gọi thật khi người dùng đồng ý, mặc định thử với 1 mục nhỏ nhất. Chưa có khoá → ghi "chưa thử được với API thật".
-6. Tool có tính toán quan trọng → lưu phần kiểm tra thành `scripts/verify_<ten>.py` (in ĐẠT / KHÔNG ĐẠT từng trường hợp) để chạy lại sau mỗi lần sửa.
+6. **Lưu phần kiểm tra thành `scripts/verify_<ten>.py`**: in ĐẠT / KHÔNG ĐẠT từng trường hợp, thoát mã 1 nếu có trường hợp không đạt. `check.py` tự chạy mọi `scripts/verify_*.py` → lần sửa sau làm hỏng phép tính sẽ bị phát hiện ngay.
 
 ## 3. Báo cho người dùng
 

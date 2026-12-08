@@ -19,7 +19,7 @@ AI hay "nhớ nhầm" địa chỉ API, tham số, phiên bản thư viện và 
    - Trả kết quả ngay hay trả job id phải hỏi lại → nếu job id, làm theo mục "Tác vụ chạy lâu" trong `AGENTS.md`.
 3. **Phiên bản thư viện**: kiểm tra bản hiện có bằng `<python của .venv> -m pip index versions <ten-thu-vien>`, ghi khoảng phiên bản vào `requirements.txt`.
 4. **Không tra web được** (công cụ AI không có quyền tìm kiếm) → xin người dùng link tài liệu, bằng lời thường. Không có tài liệu → viết theo API giả định và ghi rõ như `AGENTS.md` mục 3.
-5. **Có khoá rồi** → gọi thử **một lần nhỏ và rẻ nhất** (vd 1 mục, 1 câu ngắn) để chắc địa chỉ, xác thực, dữ liệu trả về đúng như tài liệu, rồi mới viết toàn bộ. Không in khoá ra màn hình.
+5. **Có khoá rồi** → (API trả phí: hỏi người dùng trước) gọi thử **một lần nhỏ và rẻ nhất** (vd 1 mục, 1 câu ngắn) để chắc địa chỉ, xác thực, dữ liệu trả về đúng như tài liệu, rồi mới viết toàn bộ. Không in khoá ra màn hình.
 6. **Ghi vào `contexts/features/project_overview.md`** (mục "Dịch vụ / API"): link tài liệu, tên key, **nơi lấy key + các bước bấm**. Các bước đó dùng luôn cho `help_text` của `require_config()`.
 
 ## 2. Kiến thức chuyên môn (công thức, ngưỡng, phân loại, quy định)
