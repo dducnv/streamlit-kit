@@ -1,8 +1,13 @@
 # HƯỚNG DẪN NHANH — TẠO TOOL MỚI
 
-Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu), ví dụ `tool-bao-cao`.
-
 ## Bước 1. Tải khung về (chỉ làm 1 lần cho mỗi tool)
+
+**Dễ nhất:** mở công cụ AI ở thư mục `C:\Projects` (macOS: thư mục bất kỳ), dán:
+> *"Tạo tool mới từ https://github.com/dducnv/streamlit-structure. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
+
+**Tên thư mục:** chữ thường, không dấu, không khoảng trắng, nối bằng `-` — vd "Tool Báo Cáo" → `tool-bao-cao`. Tên có dấu hiển thị trên tool do AI đặt riêng.
+
+**Hoặc tự gõ lệnh** (thay `ten-du-an` bằng tên thư mục):
 
 **Windows** — mở **PowerShell**, dán từng dòng:
 ```powershell

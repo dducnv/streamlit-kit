@@ -10,8 +10,14 @@ Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩn
 
 ## 1. TẠO TOOL MỚI TỪ KHUNG NÀY
 
-Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu, ví dụ `tool-bao-cao`).
-Lệnh dưới đây tải khung về **thư mục mới mang tên đó**. Lần đầu bạn nhờ AI làm tool, AI tự tách tool khỏi repo khung (không đẩy nhầm lên đó) và **tự cập nhật khi khung có bản mới**.
+**Cách 1 — nhờ AI (dễ nhất).** Mở công cụ AI (Claude Code, Cursor...) ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:
+> *"Tạo tool mới từ https://github.com/dducnv/streamlit-structure. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
+
+AI hỏi tên tool, tải khung về đúng thư mục, tự tách khỏi repo khung và cài môi trường. Lần sau mở công cụ AI **ngay trong thư mục tool**.
+
+**Tên thư mục:** chữ thường, không dấu, không khoảng trắng, nối bằng `-` — vd "Tool Báo Cáo" → `tool-bao-cao`. Tên có dấu hiển thị trên tool do AI đặt riêng.
+
+**Cách 2 — tự gõ lệnh.** Thay `ten-du-an` bằng tên thư mục của tool. Lệnh dưới đây tải khung về **thư mục mới mang tên đó**. Lần đầu bạn nhờ AI làm tool, AI tự tách tool khỏi repo khung (không đẩy nhầm lên đó) và **tự cập nhật khi khung có bản mới**.
 
 **Windows — PowerShell** (bấm phím Windows, gõ `PowerShell`, Enter):
 ```powershell
@@ -34,7 +40,6 @@ Ghi chú:
 - Muốn lưu tool lên GitHub riêng: tạo repo trống rồi nhờ AI *"đưa tool lên repo <link> giúp tôi"*.
 - Máy chưa có Git? Vào trang repo trên GitHub, bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. (Không có Git thì tool không tự nhận bản cập nhật khung.)
 - **Windows:** đặt thư mục ở đường dẫn ngắn, **không nằm trong OneDrive** (như `C:\Projects\ten-du-an\` ở trên). Desktop và Documents thường bị OneDrive đồng bộ, dễ làm lỗi cài đặt.
-- Không muốn gõ lệnh? Nhờ AI: *"Tải https://github.com/dducnv/streamlit-structure.git về C:\Projects\ten-du-an giúp tôi."*
 
 ## 2. CHẠY TOOL (1-CLICK)
 

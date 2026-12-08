@@ -45,7 +45,10 @@ Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environme
 
 Khi `project_overview.md` vẫn là mẫu trống:
 
-0. Tách tool khỏi repo khung (giữ để nhận cập nhật): `<python> scripts/update_base.py --init` (skill `updating-from-base`). Đang bảo trì chính repo khung → **không** chạy.
+0. **Tên & tách khỏi repo khung** (đang bảo trì chính repo khung → bỏ qua bước này):
+   - Chưa biết tên tool → hỏi (gộp vào câu hỏi ở bước 2). Tên có dấu → `APP_TITLE`; tên thư mục: chữ thường, không dấu, nối bằng `-` (vd `tool-bao-cao`).
+   - Thư mục vẫn tên mặc định (`streamlit-structure`, `streamlit-structure-main`) → hỏi có muốn đổi không. **Không** tự đổi tên thư mục đang mở; hướng dẫn 1 dòng: đóng công cụ AI → đổi tên thư mục → mở lại. Giữ tên cũ cũng được.
+   - Chạy `<python> scripts/update_base.py --init` (skill `updating-from-base`).
 1. Cần nắm đủ 5 điều: **(1) tool làm gì, (2) đầu vào** (nhập tay, tải file Excel/CSV, link web...), **(3) đầu ra** (bảng, biểu đồ, file tải về...), **(4) dữ liệu có thông tin cá nhân / nhạy cảm không** (họ tên, số điện thoại, địa chỉ...), **(5) có dùng dịch vụ / API bên ngoài không** (AI, gửi tin nhắn, lấy dữ liệu...).
 2. Đã rõ → làm ngay. Thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**, bằng lời thường, kèm gợi ý để người dùng chọn. Tool cần API mà chưa rõ dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API). Điều (4) không rõ mà đầu vào là dữ liệu về con người → **bắt buộc hỏi**.
 3. Tool dùng API hoặc công thức / quy định chuyên môn → làm theo skill `researching-before-building` trước khi viết code.
