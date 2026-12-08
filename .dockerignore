@@ -2,6 +2,7 @@
 .venv/
 venv/
 .git/
+.github/
 .claude/
 .agents/
 **/__pycache__

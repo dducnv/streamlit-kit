@@ -8,6 +8,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── CLAUDE.md                   --> Trỏ tới AGENTS.md (cho Claude Code)
 ├── app.py                      --> Điểm khởi chạy: cấu hình trang + danh sách PAGES. Không viết tính năng ở đây
 ├── run.bat / run.sh            --> Người dùng nháy đúp để cài môi trường & mở app trên máy
+├── .github/workflows/check.yml --> GitHub tự chạy check.py mỗi lần đẩy; ở repo khung: đạt thì đưa main → stable
 ├── Dockerfile, .dockerignore   --> (Tuỳ chọn) đưa tool lên máy chủ bằng Coolify (cổng $PORT|8501, health /_stcore/health)
 ├── requirements.txt            --> Thư viện, luôn kèm khoảng phiên bản
 ├── config/

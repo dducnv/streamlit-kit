@@ -5,6 +5,7 @@ Chỉ dùng thư viện chuẩn -> chạy được cả khi chưa có .venv.
     <python> scripts/update_base.py           # kiểm tra khung có bản mới không
     <python> scripts/update_base.py --apply   # gộp bản mới của khung vào tool
 
+Tool nhận cập nhật từ nhánh "stable" của khung (GitHub tự đưa bản đã qua kiểm tra từ main sang stable).
 KHÔNG chạy --init trong chính repo khung (khi đang bảo trì khung).
 Mã thoát: 0 = xong / không có gì làm; 2 = cần người dùng quyết (có thay đổi chưa lưu, lịch sử không nối); 3 = xung đột cần xử lý.
 """
@@ -16,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = os.getenv("BASE_REPO_URL", "https://github.com/dducnv/streamlit-structure.git")
 BASE_REMOTE = "base"
-BASE_BRANCH = "main"
+BASE_BRANCH = "stable"
+TOOL_BRANCH = "main"
 BASE_REF = f"{BASE_REMOTE}/{BASE_BRANCH}"
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -36,13 +38,17 @@ def remote_url(name: str) -> str:
 
 
 def same_repo(a: str, b: str) -> bool:
-    def norm(url: str) -> str:
-        return url.strip().rstrip("/").removesuffix(".git").lower()
+    def norm(url: str) -> str:  # https://, ssh://, git@host:owner/repo, file:// -> host/owner/repo
+        url = url.strip().lower().rstrip("/").removesuffix(".git")
+        for prefix in ("https://", "http://", "ssh://", "file://", "git@"):
+            url = url.removeprefix(prefix)
+        return url.replace(":", "/")
     return norm(a) == norm(b)
 
 
 def fetch() -> bool:
-    result = git("fetch", "--quiet", BASE_REMOTE, timeout=120)
+    refspec = f"+refs/heads/{BASE_BRANCH}:refs/remotes/{BASE_REF}"  # tải rõ nhánh, kể cả khi clone chỉ lấy 1 nhánh
+    result = git("fetch", "--quiet", BASE_REMOTE, refspec, timeout=120)
     if result.returncode != 0:
         print(f"[BỎ QUA] Không tải được khung gốc (mất mạng?): {result.stderr.strip()[:200]}")
     return result.returncode == 0
@@ -67,6 +73,8 @@ def init() -> int:
     if origin and same_repo(origin, BASE_URL):
         git("remote", "rename", "origin", BASE_REMOTE)
         git("branch", "--unset-upstream")
+        if git("branch", "--show-current").stdout.strip() != TOOL_BRANCH:
+            git("branch", "-M", TOOL_BRANCH)  # clone từ nhánh stable -> đổi tên nhánh của tool thành main
         print("[OK] Đã tách tool khỏi repo khung: 'origin' -> 'base' (chỉ để nhận cập nhật)")
     else:
         git("remote", "add", BASE_REMOTE, BASE_URL)
@@ -75,7 +83,7 @@ def init() -> int:
     if git("rev-parse", "--verify", "--quiet", "HEAD").returncode != 0 and fetch():
         # Repo mới tạo (tải ZIP): lấy lịch sử khung làm gốc, giữ nguyên mọi file đang có
         git("reset", "--quiet", BASE_REF)
-        git("branch", "-M", BASE_BRANCH)
+        git("branch", "-M", TOOL_BRANCH)
         print("[OK] Đã nối lịch sử với khung gốc; file hiện có giữ nguyên")
     return 0
 

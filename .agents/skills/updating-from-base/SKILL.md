@@ -5,7 +5,7 @@ description: "Dùng khi tạo tool mới từ khung (tách khỏi repo khung g�
 
 # CẬP NHẬT TOOL THEO KHUNG GỐC
 
-Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên được) để nhận bản mới của quy tắc, skill, script.
+Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên được) để nhận bản mới của quy tắc, skill, script — từ nhánh `stable` (chỉ gồm bản đã qua kiểm tra).
 `PY` = Python của `.venv`; chưa có `.venv` thì dùng Python bất kỳ ≥ 3.10 (script chỉ cần thư viện chuẩn).
 
 ## 1. Lần đầu tạo tool
@@ -27,14 +27,14 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 
 | File | Giữ bản |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/`, `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm tự thêm vào `ui.py`...) |
+| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/`, `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm tự thêm vào `ui.py`...) |
 | `app.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `requirements.txt`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (dòng thư viện mới, key mới, ô mới trong mẫu `project_overview.md`...) |
 
 ## 4. Tool tạo theo cách cũ (`[CẬP NHẬT THỦ CÔNG]`: lịch sử không nối với khung)
-1. `git checkout base/main -- <các file "Khung" trong bảng>`; xem `git diff --cached`, thêm lại phần riêng của tool.
-2. So `requirements.txt`, `config/.env.example` với `git show base/main:<file>`, thêm dòng mới.
+1. `git checkout base/stable -- <các file "Khung" trong bảng>`; xem `git diff --cached`, thêm lại phần riêng của tool.
+2. So `requirements.txt`, `config/.env.example` với `git show base/stable:<file>`, thêm dòng mới.
 3. `scripts/check.py` đạt → commit "Cập nhật khung".
-4. Nối lịch sử để lần sau cập nhật tự động: `git merge -s ours --allow-unrelated-histories --no-edit base/main`.
+4. Nối lịch sử để lần sau cập nhật tự động: `git merge -s ours --allow-unrelated-histories --no-edit base/stable`.
 
 ## 5. Báo người dùng (1–2 dòng, không dùng từ git)
 Đọc mục mới trong `contexts/base_changelog.md`, vd: "Khung vừa có bản mới (thêm ô nhập khoá ngay trên tool). Đã cập nhật, tool vẫn chạy bình thường."

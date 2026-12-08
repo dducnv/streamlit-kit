@@ -32,3 +32,9 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Mục tiêu: Clone về là AI tự tách tool khỏi repo khung (giữ remote `base`) và tự gộp bản mới của khung; Coolify chỉ là tuỳ chọn, người dùng không cần biết; bỏ ví dụ thuộc ngành cụ thể; AI giải thích ngắn gọn khi nói chuyện.
 - File đã tạo/sửa: `scripts/update_base.py`, `.agents/skills/updating-from-base/SKILL.md` (+ bản chép `.claude/skills/`), `contexts/base_changelog.md` (tách khỏi `feature_log.md`), `contexts/rules/deploy_coolify.md` (chuyển từ `DEPLOY-COOLIFY.md`), `AGENTS.md`, `README.md`, `SETUP-GUIDE.md`, `config/README.md`, `contexts/rules/*.md`, `src/utils/ui.py`, `config/settings.py`, `Dockerfile`.
 - Đã xác thực: chạy thử `update_base.py` trên repo giả — tách repo, chặn đẩy lên khung, kiểm tra / gộp cập nhật, dừng khi có thay đổi chưa lưu, báo xung đột, tải ZIP, tool tạo theo cách cũ: đều đúng. Chưa chạy `scripts/check.py` đầy đủ (máy thiếu ổ cứng).
+
+## [2026-12-08] Nhánh stable + GitHub tự kiểm tra
+
+- Mục tiêu: Tool chỉ nhận bản khung đã qua kiểm tra. Đẩy lên `main` → GitHub chạy `check.py` → đạt thì tự đưa sang `stable`; tool cập nhật từ `stable`.
+- File đã tạo/sửa: `.github/workflows/check.yml`, `scripts/update_base.py` (nhánh `stable`, nhận cả địa chỉ SSH, clone 1 nhánh), `.agents/skills/updating-from-base/SKILL.md`, `README.md`, `AGENTS.md`, `contexts/rules/architecture_map.md`, `.dockerignore`.
+- Đã xác thực: `update_base.py` trên repo giả — đẩy lên `main` thì tool không nhận, đưa sang `stable` thì nhận; clone từ `stable` tự đổi nhánh tool thành `main`; địa chỉ SSH / https / file đều nhận đúng. `scripts/check.py` đạt.
