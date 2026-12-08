@@ -44,3 +44,7 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Địa chỉ mới: `https://github.com/dducnv/streamlit-kit`. Tool tạo từ tên cũ vẫn cập nhật được: `update_base.py` tự nhận tên cũ và trỏ `base` về địa chỉ mới.
 - File đã sửa: `scripts/update_base.py`, `.github/workflows/check.yml`, `README.md`, `SETUP-GUIDE.md`, `AGENTS.md`.
 - Đã xác thực: clone thật từ GitHub bằng cả tên mới và tên cũ → tách repo và kiểm tra cập nhật đều đúng; `scripts/check.py` đạt.
+
+## [2026-12-08] Rút gọn chuẩn code, nhường phần Streamlit cho skill
+
+- `contexts/rules/coding_standards.md` chỉ còn quy tắc riêng của kit; cách dùng Streamlit theo skill `developing-with-streamlit` (bỏ phần trùng và phần mâu thuẫn, vd biểu đồ mặc định).
