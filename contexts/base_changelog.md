@@ -67,3 +67,8 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `AGENTS.md`: AI tự **lưu phiên bản (commit) trên máy** khi bàn giao — người dùng không biết commit nên trước đây cập nhật khung luôn bị dừng; cách xử lý Git chưa có tên người dùng. Lỗi gốc của thư viện phải bọc thành lời nhắn dễ hiểu.
 - Skill `verifying-tool-results`: ví dụ `AppTest` tải file, chọn ô.
 - `README.md`: sửa "5 bước" → "4 bước".
+
+## [2026-12-08] Chạy thử run.bat / run.sh trên máy thật (Windows, macOS, Linux)
+
+- GitHub Actions chạy đúng `run.bat` (Windows) và `run.sh` (macOS, Linux) ở chế độ chỉ kiểm tra (`TOOL_CHECK_ONLY=1`), 2 lần; hỏng thì không phát hành sang `stable`. Chỉ chạy ở repo khung.
+- `run.bat`: `pushd` thay `cd /d` (chạy được khi thư mục ở ổ mạng); tạo `.venv` mới thì xoá dấu "đã cài thư viện" cũ. `run.sh`: tương tự.

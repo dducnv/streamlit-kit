@@ -39,6 +39,7 @@ if [ ! -x "$VENV_PY" ]; then
     fi
     echo "[1/3] Tao moi truong ao .venv bang $PY_CMD ..."
     "$PY_CMD" -m venv .venv || { echo "[LOI] Khong tao duoc .venv"; exit 1; }
+    rm -f "$STAMP"  # .venv moi -> cai lai thu vien day du
 fi
 
 # 2. Chi cai lai thu vien khi requirements.txt thay doi
@@ -52,6 +53,9 @@ fi
 
 "$VENV_PY" scripts/bootstrap.py
 
-# 3. Chay app
+# 3. Chay app (TOOL_CHECK_ONLY=1: chi kiem tra, dung cho GitHub Actions)
+if [ -n "${TOOL_CHECK_ONLY:-}" ]; then
+    exec "$VENV_PY" scripts/check.py
+fi
 echo "[3/3] Dang mo ung dung tren trinh duyet. Bam Ctrl+C de tat app."
 exec "$VENV_PY" -m streamlit run app.py

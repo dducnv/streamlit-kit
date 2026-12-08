@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions
-cd /d "%~dp0"
+rem pushd (khong dung cd /d) de chay duoc ca khi thu muc nam tren o mang \\server\...
+pushd "%~dp0"
 if not exist "app.py" goto :not_extracted
 if not exist "requirements.txt" goto :not_extracted
 title Streamlit Tool
@@ -53,6 +54,8 @@ exit /b 1
 echo [1/3] Tao moi truong ao .venv ...
 %PY_CMD% -m venv .venv
 if errorlevel 1 goto :fail_venv
+rem .venv moi -> bo dau "da cai thu vien" cu (neu co) de cai lai day du
+if exist "%STAMP%" del "%STAMP%"
 
 :install
 rem ---- 2. Chi cai lai thu vien khi requirements.txt thay doi ----
@@ -66,11 +69,16 @@ copy /y requirements.txt "%STAMP%" >nul
 :bootstrap
 "%VENV_PY%" scripts\bootstrap.py
 
-rem ---- 3. Chay app ----
+rem ---- 3. Chay app (TOOL_CHECK_ONLY=1: chi kiem tra, dung cho GitHub Actions) ----
+if defined TOOL_CHECK_ONLY goto :check_only
 echo [3/3] Dang mo ung dung tren trinh duyet. Dong cua so nay de tat app.
 "%VENV_PY%" -m streamlit run app.py
 if errorlevel 1 goto :fail_run
 exit /b 0
+
+:check_only
+"%VENV_PY%" scripts\check.py
+exit /b %errorlevel%
 
 :try_python
 %~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul

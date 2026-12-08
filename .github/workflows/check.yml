@@ -23,8 +23,36 @@ jobs:
       - run: python scripts/bootstrap.py
       - run: python scripts/check.py
 
+  # Chạy đúng file người dùng nháy đúp (run.bat / run.sh) trên máy thật, chế độ chỉ kiểm tra (không mở app).
+  # Chạy 2 lần: lần 1 tự tạo .venv + cài thư viện, lần 2 phải bỏ qua bước cài.
+  # Chỉ chạy ở repo khung (tool không sửa run.bat / run.sh; tránh tốn phút GitHub của repo tool).
+  launcher:
+    if: github.repository == 'dducnv/streamlit-kit'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      TOOL_CHECK_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run.bat (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call run.bat < NUL
+          if errorlevel 1 exit /b 1
+          call run.bat < NUL
+      - name: run.sh (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: ./run.sh && ./run.sh
+
   release:
-    needs: check
+    needs: [check, launcher]
     if: github.event_name == 'push' && github.repository == 'dducnv/streamlit-kit'
     runs-on: ubuntu-latest
     permissions:
