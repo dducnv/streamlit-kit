@@ -3,6 +3,38 @@ import streamlit as st
 
 from config.settings import can_save_config, get_config, save_config
 
+# Chữ có sẵn của kit theo APP_LANG trong config/.env. Ngôn ngữ khác: thêm 1 mục mới (cùng các khoá) hoặc dùng "en".
+TEXTS = {
+    "vi": {
+        "server_missing": "Tool chưa được cấu hình: {names}. Hãy báo người quản lý tool thêm khoá này "
+                          "vào cấu hình máy chủ (Environment Variables) rồi khởi động lại.",
+        "need_key_title": "Cần khoá truy cập để dùng tool",
+        "need_key_body": "Tool cần **{names}** để hoạt động. Dán vào ô dưới rồi bấm **Lưu** — chỉ cần làm một lần.",
+        "save": "Lưu",
+        "fill_all": "Hãy điền đủ các ô.",
+        "save_failed": "Không lưu được vào config/.env: {error}",
+        "saved_where": "Khoá được lưu trong file `config/.env` trên máy này, không đưa lên Git.",
+        "ready": "Ứng dụng đã sẵn sàng. Hãy mô tả công cụ bạn muốn cho AI để bắt đầu xây dựng.",
+    },
+    "en": {
+        "server_missing": "This tool is missing: {names}. Ask the tool's administrator to add it to the "
+                          "server configuration (Environment Variables) and restart.",
+        "need_key_title": "An access key is needed to use this tool",
+        "need_key_body": "This tool needs **{names}** to work. Paste it below and click **Save** — you only do this once.",
+        "save": "Save",
+        "fill_all": "Please fill in every field.",
+        "save_failed": "Could not save to config/.env: {error}",
+        "saved_where": "The key is stored in `config/.env` on this computer and is never uploaded to Git.",
+        "ready": "The app is ready. Describe the tool you want to your AI assistant to start building.",
+    },
+}
+
+
+def text(key: str, **values: str) -> str:
+    """Chữ có sẵn của kit theo APP_LANG (mặc định vi; ngôn ngữ chưa có trong TEXTS dùng en)."""
+    lang = get_config("APP_LANG", "vi").strip().lower()
+    return TEXTS.get(lang, TEXTS["en"])[key].format(**values)
+
 
 def page_header(title: str, icon: str, description: str = "") -> None:
     """Tiêu đề chuẩn ở đầu mỗi màn hình. icon dạng ":material/link:"."""
@@ -27,29 +59,28 @@ def require_config(*keys: str, labels: dict[str, str] | None = None, help_text: 
     names = ", ".join(labels.get(key, key) for key in missing)
     if not can_save_config():
         st.warning(
-            f"Tool chưa được cấu hình: {names}. Hãy báo người quản lý tool thêm khoá này "
-            "vào cấu hình máy chủ (Environment Variables) rồi khởi động lại.",
+            text("server_missing", names=names),
             icon=":material/key:",
         )
         st.stop()
 
     with st.container(border=True):
-        st.subheader(":material/key: Cần khoá truy cập để dùng tool")
-        st.write(f"Tool cần **{names}** để hoạt động. Dán vào ô dưới rồi bấm **Lưu** — chỉ cần làm một lần.")
+        st.subheader(f":material/key: {text('need_key_title')}")
+        st.write(text("need_key_body", names=names))
         if help_text:
             st.caption(help_text)
         with st.form("config_form"):
             inputs = {key: st.text_input(labels.get(key, key), type="password", key=f"config_{key}") for key in missing}
-            if st.form_submit_button("Lưu", icon=":material/save:", type="primary"):
+            if st.form_submit_button(text("save"), icon=":material/save:", type="primary"):
                 filled = {key: value.strip() for key, value in inputs.items() if value.strip()}
                 if len(filled) < len(missing):
-                    st.error("Hãy điền đủ các ô.")
+                    st.error(text("fill_all"))
                 else:
                     try:
                         save_config(filled)
                     except OSError as exc:
-                        st.error(f"Không lưu được vào config/.env: {exc.strerror}")
+                        st.error(text("save_failed", error=str(exc.strerror)))
                     else:
                         st.rerun()
-        st.caption("Khoá được lưu trong file `config/.env` trên máy này, không đưa lên Git.")
+        st.caption(text("saved_where"))
     st.stop()

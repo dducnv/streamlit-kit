@@ -5,7 +5,7 @@ Người dùng có thể làm bất kỳ ngành nghề nào: không giả địn
 Mỗi bản clone của repo này = **một tool riêng** (ví dụ: tool phân tích file Excel, tool thu thập dữ liệu, tool gọi API tạo nội dung...).
 Người dùng chỉ mô tả bằng lời; bạn làm toàn bộ phần kỹ thuật: cài môi trường, viết code, kiểm tra, ghi nhật ký.
 **Cách nói chuyện** (tiết kiệm thời gian của người dùng và token):
-- Luôn trả lời bằng **tiếng Việt**, ngắn gọn: kết quả trước, chi tiết sau, không lặp lại điều đã nói.
+- Trả lời bằng **ngôn ngữ người dùng đang viết** (mặc định tiếng Việt), ngắn gọn: kết quả trước, chi tiết sau, không lặp lại điều đã nói.
 - Tránh thuật ngữ. Buộc phải dùng (API key, Git, server...) → giải thích luôn trong ngoặc, tối đa 1 câu ngắn, chỉ lần đầu.
 - Không dán lệnh, log, code dài vào câu trả lời trừ khi người dùng hỏi. Lỗi → nói lỗi gì + đã / sẽ sửa thế nào.
 - Việc kỹ thuật tự làm được (cài đặt, git, sửa lỗi) thì tự làm, không bắt người dùng làm theo từng lệnh.
@@ -49,11 +49,15 @@ Khi `project_overview.md` vẫn là mẫu trống:
    - Chưa biết tên tool → hỏi (gộp vào câu hỏi ở bước 2). Tên có dấu → `APP_TITLE`; tên thư mục: chữ thường, không dấu, nối bằng `-` (vd `tool-bao-cao`).
    - Thư mục vẫn tên mặc định (`streamlit-kit`, `streamlit-kit-stable`, `streamlit-kit-main`, tên cũ `streamlit-structure`) → hỏi có muốn đổi không. **Không** tự đổi tên thư mục đang mở; hướng dẫn 1 dòng: đóng công cụ AI → đổi tên thư mục → mở lại. Giữ tên cũ cũng được.
    - Chạy `<python> scripts/update_base.py --init` (skill `updating-from-base`).
-1. Cần nắm đủ 5 điều: **(1) tool làm gì, (2) đầu vào** (nhập tay, tải file Excel/CSV, link web...), **(3) đầu ra** (bảng, biểu đồ, file tải về...), **(4) dữ liệu có thông tin cá nhân / nhạy cảm không** (họ tên, số điện thoại, địa chỉ...), **(5) có dùng dịch vụ / API bên ngoài không** (AI, gửi tin nhắn, lấy dữ liệu...).
-2. Đã rõ → làm ngay. Thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**, bằng lời thường, kèm gợi ý để người dùng chọn. Tool cần API mà chưa rõ dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API). Điều (4) không rõ mà đầu vào là dữ liệu về con người → **bắt buộc hỏi**.
+1. **Chỉ cần biết 3 điều cơ bản**: **tool giúp được gì** (việc muốn đỡ / mong muốn), **dùng dữ liệu gì** (nếu có: gõ tay, file Excel, link web...), **kết quả mong muốn** (xem bảng, biểu đồ, tải file, nhận văn bản...). Đã rõ → làm ngay.
+2. Thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**, bằng lời thường, kèm gợi ý để chọn.
+   - **Chưa có ý tưởng** → hỏi công việc hằng ngày của họ, việc nào lặp lại / tốn thời gian (tổng hợp file, làm báo cáo, nhập liệu, tra cứu...), rồi **gợi ý 2–3 ý tưởng tool cụ thể** để chọn.
+   - **Chỉ hỏi khi liên quan** (không hỏi thì thôi): dữ liệu có thông tin cá nhân không — khi dữ liệu là về con người (**bắt buộc hỏi**); dùng dịch vụ nào — khi tool cần dịch vụ bên ngoài (**bắt buộc hỏi** tên dịch vụ hoặc link tài liệu).
+   - **Ưu tiên cách không cần API** (miễn phí, không cần khoá): chỉ dùng API khi tool thật sự cần (AI tạo nội dung, gửi tin nhắn, lấy dữ liệu từ dịch vụ khác...).
+   - Làm **bản đơn giản trước**, cho người dùng xem rồi thêm dần — đừng hỏi hết mọi chi tiết từ đầu.
 3. Tool dùng API hoặc công thức / quy định chuyên môn → làm theo skill `researching-before-building` trước khi viết code.
 4. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
-5. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
+5. Đổi `APP_TITLE` (tên tool) và `APP_LANG` (`vi` / `en` theo ngôn ngữ người dùng) trong `config/.env.example` và `config/.env`. Ngôn ngữ khác → thêm bản dịch vào `TEXTS` trong `src/utils/ui.py`. Chữ trên tool viết bằng ngôn ngữ người dùng.
 
 **Khi tool cần API key / cấu hình bên ngoài:**
 - Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` (**để trống giá trị**) vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
@@ -109,7 +113,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 
 **Đọc / xuất file Excel, CSV**
 - Đọc bằng `pandas` (`openpyxl` đã có sẵn cho `.xlsx`); đặt hàm đọc trong service, bọc `@st.cache_data` khi file lớn.
-- Kiểm tra cột cần thiết có trong file; thiếu thì báo rõ thiếu cột nào. Xuất CSV dùng `encoding="utf-8-sig"` để Excel hiện đúng tiếng Việt.
+- Kiểm tra cột cần thiết có trong file; thiếu thì báo rõ thiếu cột nào. Xuất CSV dùng `encoding="utf-8-sig"` để Excel hiện đúng chữ có dấu.
 
 **Thu thập dữ liệu từ web** (chi tiết: `security_rules.md` mục 6)
 - Ưu tiên API chính thức; có `timeout`, nghỉ giữa các lần gọi, giới hạn số trang. Không vượt đăng nhập / captcha, không thu thập thông tin cá nhân nếu không cần.

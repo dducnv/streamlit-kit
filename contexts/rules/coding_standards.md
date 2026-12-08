@@ -8,7 +8,7 @@ File này chỉ ghi **quy tắc riêng của kit**. Khi khác với skill → th
 - Không dùng emoji màu; dùng icon `:material/ten_icon:`.
 - Đầu mỗi màn hình gọi `page_header(title, icon, description)` (`src/utils/ui.py`), không gọi `st.title()` trực tiếp.
 - Màn hình cần API key → gọi `require_config(...)` trước khi dùng key.
-- Chữ trên giao diện bằng tiếng Việt, dùng đúng từ ngữ chuyên môn của người dùng.
+- Chữ trên giao diện bằng ngôn ngữ người dùng (`APP_LANG`), dùng đúng từ ngữ chuyên môn của họ. Chữ có sẵn của kit lấy qua `text(...)` trong `src/utils/ui.py`.
 
 ## 2. Cấu trúc file
 - Mỗi file `.py` dưới ~150 dòng; dài hơn thì tách sang `src/components/` hoặc `src/services/`.

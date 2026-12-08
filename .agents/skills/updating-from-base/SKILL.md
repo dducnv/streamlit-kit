@@ -27,7 +27,7 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 
 | File | Giữ bản |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/`, `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm tự thêm vào `ui.py`...) |
+| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `scripts/`, `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`...) |
 | `app.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `requirements.txt`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (dòng thư viện mới, key mới, ô mới trong mẫu `project_overview.md`...) |
 
 ## 4. Tool tạo theo cách cũ (`[CẬP NHẬT THỦ CÔNG]`: lịch sử không nối với khung)

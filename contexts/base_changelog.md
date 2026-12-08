@@ -48,3 +48,15 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 ## [2026-12-08] Rút gọn chuẩn code, nhường phần Streamlit cho skill
 
 - `contexts/rules/coding_standards.md` chỉ còn quy tắc riêng của kit; cách dùng Streamlit theo skill `developing-with-streamlit` (bỏ phần trùng và phần mâu thuẫn, vd biểu đồ mặc định).
+
+## [2026-12-08] Câu hỏi khởi tạo nhẹ hơn
+
+- `AGENTS.md` mục 3: chỉ cần 3 điều cơ bản (tool giúp được gì, dữ liệu dùng, kết quả mong muốn); chưa có ý tưởng thì AI gợi ý 2–3 tool; dữ liệu nhạy cảm / dịch vụ chỉ hỏi khi liên quan; ưu tiên cách không cần API; làm bản đơn giản trước.
+- `contexts/features/project_overview.md`: chia mục "Cơ bản" và "Tuỳ chọn". `README.md`: thêm câu mẫu cho người chưa có ý tưởng.
+
+## [2026-12-08] Hỗ trợ nhiều ngôn ngữ
+
+- AI trả lời bằng ngôn ngữ người dùng đang viết (mặc định tiếng Việt); chữ trên tool theo ngôn ngữ đó.
+- `APP_LANG` (`vi` / `en`) trong `config/.env.example`; chữ có sẵn của kit lấy qua `text(...)` trong `src/utils/ui.py` (ngôn ngữ chưa có → tiếng Anh; thêm ngôn ngữ = thêm mục vào `TEXTS`).
+- `README.md`: thêm "English quick start".
+- Đã xác thực: ô nhập khoá + màn hình chính chạy đúng với `vi`, `en`, và `fr` (tự dùng tiếng Anh); `scripts/check.py` đạt.

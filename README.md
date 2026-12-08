@@ -4,6 +4,10 @@ Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩn
 
 **Mỗi tool = một bản sao (clone) riêng của khung này.**
 
+> **English quick start** — Open your AI coding tool (Claude Code, Cursor...) in your projects folder and paste:
+> *"Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, clone it into a folder with that name, then follow AGENTS.md inside. Talk to me in English."*
+> The AI replies and builds the tool in your language. To run it: double-click `run.bat` (Windows) or run `./run.sh` (macOS).
+
 > **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 5 bước.
 
 ---
@@ -62,6 +66,9 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 
 **Mẫu prompt khởi tạo:**
 > *"Tôi muốn làm tool: tôi tải lên file Excel, tool tính tổng theo từng nhóm, vẽ biểu đồ và cho tôi tải file kết quả về."*
+
+**Chưa biết làm tool gì?**
+> *"Tôi chưa có ý tưởng. Hỏi tôi vài câu về công việc rồi gợi ý tool giúp tôi."*
 
 **Mẫu prompt chỉnh sửa:**
 > *"Thêm nút xuất file Excel và bộ lọc theo khoảng ngày ở thanh bên."*
