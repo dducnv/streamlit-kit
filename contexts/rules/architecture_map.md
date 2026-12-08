@@ -12,7 +12,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── DEPLOY-COOLIFY.md           --> Hướng dẫn deploy cho người dùng
 ├── requirements.txt            --> Thư viện, luôn kèm khoảng phiên bản
 ├── config/
-│   ├── settings.py             --> get_config() đọc key; output_dir() lấy thư mục lưu file
+│   ├── settings.py             --> get_config() đọc key; save_config() lưu key; output_dir() lấy thư mục lưu file
 │   ├── .env.example            --> Danh sách TÊN biến cấu hình (lên Git)
 │   └── .env                    --> Giá trị thật (KHÔNG lên Git, run.bat tự tạo từ file mẫu)
 ├── src/
@@ -22,7 +22,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   ├── services/               --> Gọi API, xử lý dữ liệu, tạo file (không dùng widget Streamlit)
 │   └── utils/
 │       ├── state_manager.py    --> DEFAULTS (dữ liệu phiên, không phải key widget) + init_session_state()
-│       └── ui.py               --> page_header(), missing_config_warning()
+│       └── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo quản trị viên)
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
 │   └── check.py                --> Kiểm tra cú pháp + mở thử mọi màn hình (bắt buộc trước khi bàn giao)
@@ -41,5 +41,5 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 2. Giao diện → `src/pages/<ten>.py` (khối dùng lại → `src/components/`)
 3. Màn hình mới → thêm `st.Page(...)` vào `PAGES` trong `app.py`
 4. Dữ liệu phiên mới (kết quả, job id) → thêm vào `DEFAULTS` trong `src/utils/state_manager.py`
-5. Key/API mới → thêm `TEN_KEY=` vào `config/.env.example` (tự chép sang `.env`); thư viện mới → `requirements.txt`
+5. Key/API mới → thêm `TEN_KEY=` (để trống) vào `config/.env.example` (tự chép sang `.env`); màn hình gọi `require_config("TEN_KEY", ...)`; thư viện mới → `requirements.txt`
 6. Chạy `scripts/check.py` → ghi `contexts/features/feature_log.md`

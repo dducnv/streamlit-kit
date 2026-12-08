@@ -5,7 +5,7 @@ from config.settings import get_config
 from src.utils.state_manager import init_session_state
 
 st.set_page_config(
-    page_title=get_config("APP_TITLE", "Marketing Tool"),
+    page_title=get_config("APP_TITLE", "Streamlit Tool"),
     page_icon=get_config("APP_ICON", ":material/apps:"),
     layout="wide",
 )

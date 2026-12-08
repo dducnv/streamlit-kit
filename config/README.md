@@ -1,28 +1,15 @@
-# HƯỚNG DẪN CẤU HÌNH & MÔI TRƯỜNG (CONFIG & ENVIRONMENT)
+# CẤU HÌNH & KHOÁ TRUY CẬP (API KEY)
 
-Folder này chứa tất cả các cấu hình môi trường và quản lý biến bí mật (Secrets / API Keys).
+Folder này chứa cấu hình của tool và các khoá truy cập (API key).
 
 ## 1. Các file trong folder `config/`
-- `.env.example`: File mẫu chứa danh sách các tên biến môi trường.
-- `settings.py`: `get_config("TEN_KEY")` đọc cấu hình từ `st.secrets` hoặc `.env`; `output_dir()` trả thư mục lưu file kết quả.
+- `.env.example`: danh sách TÊN các cấu hình (để trống giá trị), được đưa lên Git.
+- `.env`: giá trị thật trên máy bạn. Tự tạo khi chạy `run.bat` / `run.sh`. **Không** đưa lên Git.
+- `settings.py`: `get_config("TEN_KEY")` đọc cấu hình; `save_config()` lưu khoá vào `.env`; `output_dir()` trả thư mục lưu file kết quả.
 
-## 2. Cách thiết lập file `.env` cá nhân
-1. Lần đầu chạy `run.bat` / `run.sh`, file `config/.env` được tự tạo từ `.env.example`.
-2. Mở `config/.env` bằng Notepad và điền giá trị thật:
-   ```env
-   APP_TITLE="Tool Tạo Video"
-   # Điền API Key của bạn (nếu có)
-   OPENAI_API_KEY="sk-proj-xxxxxx"
-   ```
-3. Tải lại trang app để nhận cấu hình mới.
-4. File `.env` **TUYỆT ĐỐI KHÔNG COMMIT LÊN GIT** (Đã được `.gitignore` bảo vệ).
+## 2. Điền khoá trên máy — không cần mở file
+Khi tool cần khoá mà chưa có, màn hình sẽ hiện ô **"Cần khoá truy cập"**: dán khoá vào ô, bấm **Lưu** là xong.
+Khoá được ghi vào `config/.env`. Muốn đổi khoá: xoá dòng tương ứng trong `config/.env` (hoặc nhờ AI) rồi tải lại trang để nhập lại.
 
-## 3. Cấu hình khi Deploy lên Streamlit Community Cloud
-Khi đưa app lên cloud của Streamlit:
-- Mở Settings của App trên Streamlit Cloud -> chọn **Secrets**.
-- Dán nội dung tương tự file `.env` theo cú pháp TOML:
-  ```toml
-  APP_TITLE = "Tool Tạo Video"
-  OPENAI_API_KEY = "sk-proj-xxxxxx"
-  ```
-- File `config/settings.py` sẽ tự động ưu tiên đọc từ `st.secrets` nếu chạy trên Streamlit Cloud!
+## 3. Khi deploy lên Coolify
+Trên Coolify tool **không** hiện ô nhập khoá. Khoá điền ở **Environment Variables** của ứng dụng rồi bấm **Restart** — xem `DEPLOY-COOLIFY.md`.

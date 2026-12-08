@@ -35,6 +35,6 @@ File này quy định chuẩn viết code và chuẩn thiết kế giao diện S
 - `app.py` chỉ chứa cấu hình trang và danh sách `PAGES`.
 
 ## 3. Kiểm Tra Lỗi & Session State An Toàn
-- **Tự kiểm tra**: Chạy `scripts/check.py` bằng Python của `.venv` (kiểm tra cú pháp + mở thử từng màn hình) trước khi bàn giao. Script không bấm nút — luồng chính cần tự chạy thử thêm.
-- **Session state**: Dữ liệu phiên khai báo trong `DEFAULTS` (`src/utils/state_manager.py`); đọc bằng `st.session_state.get(...)`. Đặt tên có tiền tố theo màn hình, ví dụ `video_job_id`.
-- **Key của widget**: Đặt tiền tố theo màn hình (ví dụ `key="video_prompt"`). KHÔNG đưa vào `DEFAULTS` (sẽ mất chữ người dùng nhập khi chuyển màn hình); cần giữ giá trị thì dùng `persist_state="session"`.
+- **Tự kiểm tra**: Chạy `scripts/check.py` bằng Python của `.venv` (kiểm tra cú pháp, soát quy tắc, mở thử từng màn hình) trước khi bàn giao. Script không bấm nút — luồng chính cần tự chạy thử thêm.
+- **Session state**: Dữ liệu phiên khai báo trong `DEFAULTS` (`src/utils/state_manager.py`); đọc bằng `st.session_state.get(...)`. Đặt tên có tiền tố theo màn hình, ví dụ `report_job_id`.
+- **Key của widget**: Đặt tiền tố theo màn hình (ví dụ `key="report_file"`). KHÔNG đưa vào `DEFAULTS` (sẽ mất chữ người dùng nhập khi chuyển màn hình); cần giữ giá trị thì dùng `persist_state="session"`.

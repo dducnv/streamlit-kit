@@ -1,6 +1,6 @@
 # HƯỚNG DẪN NHANH — TẠO TOOL MỚI
 
-Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu), ví dụ `tool-tao-video`.
+Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu), ví dụ `tool-bao-cao`.
 
 ## Bước 1. Tải khung về (chỉ làm 1 lần cho mỗi tool)
 
@@ -32,11 +32,11 @@ Lần đầu mất vài phút (tự cài Python và thư viện). Xong sẽ tự
 ## Bước 3. Xây tool bằng AI
 
 Mở thư mục `ten-du-an` bằng Claude Code / Cursor / Codex, rồi mô tả tool, ví dụ:
-> *"Làm tool tạo video ngắn: tôi nhập kịch bản, chọn giọng đọc, tool tạo video và cho tôi tải file MP4."*
+> *"Tôi muốn làm tool: tôi tải lên file Excel, tool tính tổng theo từng nhóm, vẽ biểu đồ và cho tôi tải file kết quả về."*
 
-## Bước 4. Điền API key (nếu tool cần)
+## Bước 4. Điền khoá truy cập (nếu tool cần)
 
-Mở `config\.env` bằng Notepad, điền key AI yêu cầu (vd `OPENAI_API_KEY=...`), lưu lại rồi tải lại trang.
+Tool dùng dịch vụ bên ngoài (AI, gửi tin nhắn...) sẽ hiện ô **"Cần khoá truy cập"**. AI sẽ chỉ bạn lấy khoá ở đâu; dán khoá vào ô đó rồi bấm **Lưu**. Chỉ cần làm một lần.
 
 ## Bước 5. Đưa tool lên Coolify cho cả team dùng
 
@@ -47,4 +47,4 @@ Làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md).
 **Gặp lỗi?** Copy thông báo lỗi gửi cho AI kèm câu:
 > *"Đọc contexts/rules/environment_setup.md và sửa lỗi này giúp tôi."*
 
-**Lưu ý:** đừng để thư mục trong OneDrive / Desktop. Đừng gửi file `config\.env` cho ai.
+**Lưu ý:** đừng để thư mục trong OneDrive / Desktop. Đừng gửi file `config\.env` (chứa khoá của bạn) cho ai.

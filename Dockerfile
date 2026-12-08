@@ -8,7 +8,8 @@ ENV PYTHONUNBUFFERED=1 \
     STREAMLIT_SERVER_HEADLESS=true \
     STREAMLIT_SERVER_RUN_ON_SAVE=false \
     STREAMLIT_SERVER_FILE_WATCHER_TYPE=none \
-    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    APP_DEPLOYED=true
 
 # curl cho health check. Phần mềm hệ thống khác thêm vào cuối dòng, vd: curl ffmpeg
 RUN apt-get update \

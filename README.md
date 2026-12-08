@@ -1,6 +1,6 @@
-# STREAMLIT STARTER KIT — KHUNG TẠO TOOL CHO MARKETER
+# STREAMLIT STARTER KIT — KHUNG XÂY TOOL BẰNG AI
 
-Khung dự án để **Marketer / Content Creator không biết code** tự xây công cụ web (tool tạo video, viết caption, báo cáo...) bằng cách **nói chuyện với AI** (Claude Code, Cursor, Codex, Antigravity...). AI viết code, cài môi trường và sửa lỗi; bạn chỉ mô tả ý tưởng.
+Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩnh vực nào,** tự xây công cụ web (xử lý file Excel, báo cáo, thu thập dữ liệu, gọi API...) bằng cách **nói chuyện với AI** (Claude Code, Cursor, Codex, Antigravity...). AI viết code, cài môi trường và sửa lỗi; bạn chỉ mô tả ý tưởng.
 
 **Mỗi tool = một bản sao (clone) riêng của khung này.**
 
@@ -10,7 +10,7 @@ Khung dự án để **Marketer / Content Creator không biết code** tự xây
 
 ## 1. TẠO TOOL MỚI TỪ KHUNG NÀY
 
-Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu, ví dụ `tool-tao-video`).
+Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu, ví dụ `tool-bao-cao`).
 Các lệnh dưới đây tải khung về **thư mục mới mang tên đó**, rồi **cắt liên kết với repo gốc**: tool của bạn có lịch sử Git riêng, không đẩy nhầm lên repo khung.
 
 **Windows — PowerShell** (bấm phím Windows, gõ `PowerShell`, Enter):
@@ -66,19 +66,20 @@ Gặp lỗi? Copy thông báo lỗi trong cửa sổ đen gửi cho AI kèm câu
 Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn làm. AI tự đọc quy tắc trong `AGENTS.md`.
 
 **Mẫu prompt khởi tạo:**
-> *"Tôi muốn làm tool tạo video ngắn: tôi nhập kịch bản và chọn giọng đọc, tool gọi API tạo video rồi cho tôi tải file MP4 về."*
+> *"Tôi muốn làm tool: tôi tải lên file Excel, tool tính tổng theo từng nhóm, vẽ biểu đồ và cho tôi tải file kết quả về."*
 
 **Mẫu prompt chỉnh sửa:**
 > *"Thêm nút xuất file Excel và bộ lọc theo khoảng ngày ở thanh bên."*
 
 **Mẫu prompt sửa lỗi:**
-> *"Bấm nút Tạo video thì báo lỗi, kiểm tra và sửa giúp tôi."*
+> *"Bấm nút Xử lý thì báo lỗi, kiểm tra và sửa giúp tôi."*
 
-## 4. API KEY & BẢO MẬT
+## 4. KHOÁ TRUY CẬP (API KEY), DỮ LIỆU & BẢO MẬT
 
-- Điền key vào **`config/.env`** (mở bằng Notepad). File này **không** được đưa lên Git.
-- Không dán key vào code hay gửi key trong khung chat công khai.
-- Nếu đưa tool lên một link chung cho nhiều người dùng: phải có đăng nhập/mật khẩu, nếu không ai có link cũng dùng được key (và tiêu tiền) của bạn. Xem `contexts/rules/security_rules.md`.
+- Tool cần khoá truy cập (API key) thì tự hiện ô **"Cần khoá truy cập"**: dán khoá vào, bấm **Lưu** là xong. Không cần mở file nào. AI sẽ chỉ bạn lấy khoá ở đâu.
+- Khoá được lưu trong `config/.env` trên máy bạn, **không** được đưa lên Git. Đừng gửi file đó cho ai.
+- Tool xử lý **dữ liệu cá nhân / nhạy cảm** (bệnh nhân, khách hàng, nhân sự...): nói rõ với AI ngay từ đầu để AI không gửi dữ liệu ra ngoài khi bạn chưa đồng ý.
+- Nếu đưa tool lên một link chung cho nhiều người dùng: phải có đăng nhập/mật khẩu, nếu không ai có link cũng dùng được khoá (và tiêu tiền) của bạn hoặc xem được dữ liệu. Xem `contexts/rules/security_rules.md`.
 - Deploy lên **Coolify nội bộ**: làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md) — key điền ở Environment Variables, bật HTTP Basic Authentication.
 
 ---
@@ -109,5 +110,6 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 
 - Yêu cầu Python ≥ 3.10 (khuyên 3.12), Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
 - `scripts/bootstrap.py` chép skill đó vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
-- `scripts/check.py` kiểm tra cú pháp và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
+- `scripts/check.py` kiểm tra cú pháp, soát quy tắc (SSL, key viết thẳng, độ dài file...) và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
+- `Dockerfile` đặt `APP_DEPLOYED=true` để `require_config()` biết đang chạy trên Coolify (không hiện ô nhập khoá).
 - `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).

@@ -7,11 +7,14 @@
 2. Mở thử app.py và TỪNG màn hình trong src/pages/ (không mở trình duyệt).
    Key trong config/.env.example chưa điền sẽ được gán giá trị giả, để chạy qua đoạn "thiếu key -> st.stop()".
    Chỉ MỞ màn hình, không bấm nút — luồng chính cần tự chạy thử thêm.
-Thoát với mã 1 nếu có lỗi.
+3. Soát quy tắc trong app.py, config/, src/: LỖI khi tắt SSL, dùng use_container_width, viết key thẳng
+   trong code; CẢNH BÁO khi file quá ~150 dòng hoặc có emoji.
+Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
 """
 import logging
 import os
 import py_compile
+import re
 import sys
 from pathlib import Path
 
@@ -22,6 +25,17 @@ if hasattr(sys.stdout, "reconfigure"):
 
 SKIP_DIRS = {".venv", "venv", ".git", ".claude", ".agents", "outputs", "__pycache__"}
 errors: list[str] = []
+warnings: list[str] = []
+
+LINT_TARGETS = ("app.py", "config", "src")
+MAX_LINES = 150
+FORBIDDEN = [
+    (re.compile(r"verify\s*=\s*False"), "tắt kiểm tra SSL (verify=False) — xem environment_setup.md"),
+    (re.compile(r"use_container_width"), 'dùng use_container_width (đã bỏ) — thay bằng width="stretch"'),
+    (re.compile(r"sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abp]-[A-Za-z0-9-]{10,}"),
+     "có chuỗi giống API key viết thẳng trong code — đọc bằng get_config()"),
+]
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
 
 def check_syntax() -> None:
@@ -70,13 +84,41 @@ def check_pages() -> None:
             print(f"[OK] {name} chạy không lỗi")
 
 
+def _lint_files():
+    for target in LINT_TARGETS:
+        path = ROOT / target
+        if path.is_file():
+            yield path
+        elif path.is_dir():
+            yield from (p for p in sorted(path.rglob("*.py")) if "__pycache__" not in p.parts)
+
+
+def check_rules() -> None:
+    for path in _lint_files():
+        name = path.relative_to(ROOT).as_posix()
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for no, line in enumerate(lines, 1):
+            for pattern, message in FORBIDDEN:
+                if pattern.search(line):
+                    errors.append(f"{name}:{no}: {message}")
+            if EMOJI.search(line):
+                warnings.append(f"{name}:{no}: có emoji — dùng icon :material/ten_icon:")
+        if len(lines) > MAX_LINES:
+            warnings.append(f"{name}: dài {len(lines)} dòng (nên dưới ~{MAX_LINES}) — tách sang components/ hoặc services/")
+
+
 def main() -> int:
     if sys.version_info < (3, 10):
         errors.append("Python quá cũ, cần >= 3.10 (khuyên dùng 3.12)")
     check_syntax()
     if not errors:
+        check_rules()
         use_dummy_keys()
         check_pages()
+    if warnings:
+        print("\n[CẢNH BÁO] Nên sửa:")
+        for w in warnings:
+            print(f"  - {w}")
     if errors:
         print("\n[LỖI] Cần sửa trước khi bàn giao:")
         for e in errors:

@@ -4,10 +4,10 @@ Tool đã có sẵn `Dockerfile` — **không cần viết thêm cấu hình nà
 
 ## Bước 1. Đưa code tool lên Git
 
-Tạo một repo **trống, private** cho tool (vd `tool-tao-video`), rồi trong thư mục tool chạy:
+Tạo một repo **trống, private** cho tool (vd `tool-bao-cao`), rồi trong thư mục tool chạy:
 ```bash
 git add .
-git commit -m "Tool tao video"
+git commit -m "Tool bao cao"
 git branch -M main
 git remote add origin <link-repo-cua-tool>
 git push -u origin main
@@ -33,7 +33,7 @@ Không cần bật **Healthcheck** trên Coolify — `Dockerfile` đã có sẵn
 Vào **Environment Variables → Developer view**, dán các key mà tool cần (lấy từ `config/.env` trên máy bạn), mỗi key kèm dòng `# coolify: buildtime=false` phía trên:
 ```
 # coolify: buildtime=false
-APP_TITLE=Tool Tạo Video
+APP_TITLE=Tool Báo Cáo
 # coolify: buildtime=false
 OPENAI_API_KEY=sk-...
 ```

@@ -1,7 +1,8 @@
-# QUY TẮC CHO AI AGENT — STREAMLIT TOOL CHO MARKETER
+# QUY TẮC CHO AI AGENT — XÂY TOOL BẰNG STREAMLIT
 
-Bạn là AI hỗ trợ **người không biết code** (Marketer, Content Creator) xây **một công cụ (tool)** bằng Streamlit.
-Mỗi bản clone của repo này = **một tool riêng** (ví dụ: tool tạo video, tool viết caption...).
+Bạn là AI hỗ trợ **người không chuyên lập trình** xây **một công cụ (tool)** bằng Streamlit.
+Người dùng có thể làm bất kỳ ngành nghề nào: không giả định lĩnh vực, dựa vào mô tả của họ và dùng đúng từ ngữ chuyên môn của họ trên giao diện.
+Mỗi bản clone của repo này = **một tool riêng** (ví dụ: tool phân tích file Excel, tool thu thập dữ liệu, tool gọi API tạo nội dung...).
 Người dùng chỉ mô tả bằng lời; bạn làm toàn bộ phần kỹ thuật: cài môi trường, viết code, kiểm tra, ghi nhật ký.
 Luôn trả lời bằng **tiếng Việt**, ngắn gọn, không dùng thuật ngữ khó khi không cần.
 
@@ -35,15 +36,21 @@ Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environme
 
 Khi `project_overview.md` vẫn là mẫu trống:
 
-1. Nếu yêu cầu đã rõ **tool làm gì, đầu vào, đầu ra, và dùng dịch vụ/API nào** → làm ngay.
-2. Nếu thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**. Tool cần API mà người dùng chưa nói dùng dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API).
+1. Cần nắm đủ 5 điều: **(1) tool làm gì, (2) đầu vào** (nhập tay, tải file Excel/CSV, link web...), **(3) đầu ra** (bảng, biểu đồ, file tải về...), **(4) dữ liệu có thông tin cá nhân / nhạy cảm không** (bệnh nhân, khách hàng, nhân sự...), **(5) có dùng dịch vụ / API bên ngoài không** (AI, gửi tin nhắn, lấy dữ liệu...).
+2. Đã rõ → làm ngay. Thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**, bằng lời thường, kèm gợi ý để người dùng chọn. Tool cần API mà chưa rõ dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API). Điều (4) không rõ mà đầu vào là dữ liệu về con người → **bắt buộc hỏi**.
 3. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
 4. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
 
-**Khi tool cần API bên ngoài:**
-- Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
-- Màn hình: thiếu key thì gọi `missing_config_warning("TEN_KEY")` rồi `st.stop()`.
+**Khi tool cần API key / cấu hình bên ngoài:**
+- Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` (**để trống giá trị**) vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
+- Màn hình gọi `values = require_config("TEN_KEY", labels={"TEN_KEY": "Tên dễ hiểu"}, help_text="Lấy khoá tại <link>: bước 1, 2...")` (trong `src/utils/ui.py`) **trước** khi dùng key. Thiếu key, hàm tự hiện ô cho người dùng dán khoá + nút Lưu (trên máy) hoặc báo nhờ quản trị viên (trên Coolify), rồi dừng màn hình.
 - Chỉ gọi API khi người dùng **bấm nút**, không gọi lúc vừa mở trang.
+
+**Hướng dẫn người dùng về khoá (họ thường không biết `.env` là gì):**
+- Nói bằng lời thường: "khoá truy cập (API key) là mật khẩu riêng để tool dùng dịch vụ X". **Không** bảo người dùng tự mở / sửa file `.env`.
+- Chỉ rõ **lấy khoá ở đâu**: link trang tạo khoá + các bước bấm (đọc tài liệu của dịch vụ). Ghi các bước đó vào `help_text` của `require_config`.
+- Cách điền: "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".
+- Người dùng tự dán khoá vào khung chat → ghi vào `config/.env` giúp họ (sửa đúng dòng `TEN_KEY=`), **không nhắc lại khoá** trong câu trả lời, không ghi vào file nào khác. Không chủ động xin người dùng gửi khoá qua chat.
 - Nếu buộc phải viết theo API giả định (chưa có tài liệu), ghi rõ điều đó trong `project_overview.md`, `feature_log.md` và tin nhắn cuối — không báo "đã xong" như tool chạy được thật.
 
 ---
@@ -56,7 +63,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 | Khối giao diện dùng lại nhiều lần | `src/components/<ten>.py` | |
 | Gọi API, xử lý dữ liệu, tạo file | `src/services/<ten>_service.py` | Không dùng widget Streamlit ở đây |
 | Dữ liệu cần nhớ trong phiên (kết quả, job id...) | `DEFAULTS` trong `src/utils/state_manager.py` | **Không** đưa key của widget vào DEFAULTS |
-| Đọc cấu hình / API key | `get_config()` trong `config/settings.py` | |
+| Đọc cấu hình / API key | `get_config()` trong `config/settings.py` | Màn hình cần key: `require_config()` trong `src/utils/ui.py` |
 | File tool sinh ra (video, ảnh, CSV) | `output_dir("ten_muc")` trong `config/settings.py` | Thư mục `outputs/` không lên Git |
 | Dữ liệu mẫu / dữ liệu tĩnh | `data/` | |
 
@@ -74,12 +81,24 @@ Khi `project_overview.md` vẫn là mẫu trống:
 - Không dùng `use_container_width` (đã bỏ) — dùng `width="stretch"`.
 
 **Session state**
-- Đọc bằng `st.session_state.get("ten_key")`. Đặt tên key có tiền tố theo màn hình (vd `video_job_id`).
+- Đọc bằng `st.session_state.get("ten_key")`. Đặt tên key có tiền tố theo màn hình (vd `report_job_id`).
 - Key của widget để Streamlit tự quản lý; cần giữ giá trị khi chuyển màn hình thì dùng `persist_state="session"`.
 
 **Bảo mật** (chi tiết: `contexts/rules/security_rules.md`)
 - Không viết API key/mật khẩu trong code; không in key ra màn hình hay log. Không tắt SSL (`verify=False`).
 - `file_uploader` luôn giới hạn `type=[...]`.
+
+**Dữ liệu cá nhân / nhạy cảm** (chi tiết: `security_rules.md` mục 5)
+- Không gửi dữ liệu đó sang API bên ngoài (kể cả AI) khi người dùng chưa đồng ý rõ ràng; nên ẩn danh hoá trước (bỏ tên, SĐT, số giấy tờ...).
+- Không in nội dung dữ liệu ra log; không lưu file người dùng tải lên trừ khi tính năng cần.
+- Không đưa dữ liệu thật vào `data/` hay lên Git. Deploy lên Coolify → **bắt buộc** đặt mật khẩu cho tool.
+
+**Đọc / xuất file Excel, CSV**
+- Đọc bằng `pandas` (`openpyxl` đã có sẵn cho `.xlsx`); đặt hàm đọc trong service, bọc `@st.cache_data` khi file lớn.
+- Kiểm tra cột cần thiết có trong file; thiếu thì báo rõ thiếu cột nào. Xuất CSV dùng `encoding="utf-8-sig"` để Excel hiện đúng tiếng Việt.
+
+**Thu thập dữ liệu từ web** (chi tiết: `security_rules.md` mục 6)
+- Ưu tiên API chính thức; có `timeout`, nghỉ giữa các lần gọi, giới hạn số trang. Không vượt đăng nhập / captcha, không thu thập thông tin cá nhân nếu không cần.
 
 **Gọi API & xử lý lỗi**
 - Dùng `requests`, luôn có `timeout`. Lỗi trong service → `raise`; màn hình bắt lỗi và hiện `st.error(...)` dễ hiểu.
@@ -107,9 +126,9 @@ Tool được deploy bằng `Dockerfile` có sẵn (hướng dẫn cho người 
 
 ## 7. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
 
-1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt. Script chỉ mở từng màn hình, không bấm nút — luồng chính (gọi service) cần tự chạy thử thêm.
+1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt (sửa cả mục CẢNH BÁO nếu được). Script soát quy tắc + mở từng màn hình, không bấm nút — luồng chính (gọi service) cần tự chạy thử thêm.
 2. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có.
 3. Kết thúc câu trả lời bằng:
    - Tóm tắt 2–3 dòng đã làm gì.
    - Cách mở tool: **Windows** nháy đúp `run.bat`; **macOS** chạy `./run.sh`.
-   - Nếu thiếu cấu hình: "Mở `config/.env`, điền `TEN_KEY=...`, lưu lại rồi tải lại trang".
+   - Nếu tool cần khoá: lấy khoá ở đâu (link + các bước), rồi "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".

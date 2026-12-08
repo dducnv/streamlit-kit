@@ -8,8 +8,10 @@
 
 - **Tên dự án / Công cụ**: [Chưa điền - AI sẽ tự thay thế]
 - **Mô tả ngắn**: [Chưa điền - AI sẽ tự thay thế]
-- **Đối tượng sử dụng**: [Chưa điền - AI sẽ tự thay thế]
+- **Người dùng / lĩnh vực**: [Chưa điền - ai dùng, ngành nghề gì, 1 người hay cả nhóm]
 - **Đầu vào (người dùng nhập/tải lên gì)**: [Chưa điền - AI sẽ tự thay thế]
 - **Đầu ra (tool trả ra gì)**: [Chưa điền - AI sẽ tự thay thế]
 - **Các tính năng chính**: [Chưa điền - AI sẽ tự thay thế]
-- **API & Cấu hình**: [Chưa điền - AI sẽ tự thay thế]
+- **Dữ liệu nhạy cảm**: [Chưa điền - có/không; loại dữ liệu; được gửi ra ngoài không, ẩn danh hoá thế nào]
+- **Dịch vụ / API & cấu hình**: [Chưa điền - tên dịch vụ, link tài liệu, tên key cần có, nơi lấy key]
+- **Nơi chạy**: [Chưa điền - chỉ trên máy cá nhân / deploy lên Coolify cho nhóm]
