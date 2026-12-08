@@ -11,7 +11,7 @@ Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩn
 ## 1. TẠO TOOL MỚI TỪ KHUNG NÀY
 
 **Cách 1 — nhờ AI (dễ nhất).** Mở công cụ AI (Claude Code, Cursor...) ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:
-> *"Tạo tool mới từ https://github.com/dducnv/streamlit-structure. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
+> *"Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
 
 AI hỏi tên tool, tải khung về đúng thư mục, tự tách khỏi repo khung và cài môi trường. Lần sau mở công cụ AI **ngay trong thư mục tool**.
 
@@ -22,18 +22,18 @@ AI hỏi tên tool, tải khung về đúng thư mục, tự tách khỏi repo k
 **Windows — PowerShell** (bấm phím Windows, gõ `PowerShell`, Enter):
 ```powershell
 mkdir C:\Projects -Force; cd C:\Projects
-git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
+git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
 **Windows — cmd (Command Prompt):**
 ```bat
 mkdir C:\Projects 2>nul & cd /d C:\Projects
-git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
+git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
+git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
 Ghi chú:

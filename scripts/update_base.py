@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = os.getenv("BASE_REPO_URL", "https://github.com/dducnv/streamlit-structure.git")
+BASE_URL = os.getenv("BASE_REPO_URL", "https://github.com/dducnv/streamlit-kit.git")
+OLD_BASE_URLS = ("https://github.com/dducnv/streamlit-structure.git",)  # tên cũ của khung
 BASE_REMOTE = "base"
 BASE_BRANCH = "stable"
 TOOL_BRANCH = "main"
@@ -46,7 +47,13 @@ def same_repo(a: str, b: str) -> bool:
     return norm(a) == norm(b)
 
 
+def is_base(url: str) -> bool:
+    return any(same_repo(url, known) for known in (BASE_URL, *OLD_BASE_URLS))
+
+
 def fetch() -> bool:
+    if remote_url(BASE_REMOTE) != BASE_URL and is_base(remote_url(BASE_REMOTE)):
+        git("remote", "set-url", BASE_REMOTE, BASE_URL)  # khung đổi tên -> trỏ về địa chỉ mới
     refspec = f"+refs/heads/{BASE_BRANCH}:refs/remotes/{BASE_REF}"  # tải rõ nhánh, kể cả khi clone chỉ lấy 1 nhánh
     result = git("fetch", "--quiet", BASE_REMOTE, refspec, timeout=120)
     if result.returncode != 0:
@@ -70,7 +77,7 @@ def init() -> int:
         print("[OK] Tool đã liên kết với khung gốc (remote 'base')")
         return 0
     origin = remote_url("origin")
-    if origin and same_repo(origin, BASE_URL):
+    if origin and is_base(origin):
         git("remote", "rename", "origin", BASE_REMOTE)
         git("branch", "--unset-upstream")
         if git("branch", "--show-current").stdout.strip() != TOOL_BRANCH:

@@ -38,3 +38,9 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Mục tiêu: Tool chỉ nhận bản khung đã qua kiểm tra. Đẩy lên `main` → GitHub chạy `check.py` → đạt thì tự đưa sang `stable`; tool cập nhật từ `stable`.
 - File đã tạo/sửa: `.github/workflows/check.yml`, `scripts/update_base.py` (nhánh `stable`, nhận cả địa chỉ SSH, clone 1 nhánh), `.agents/skills/updating-from-base/SKILL.md`, `README.md`, `AGENTS.md`, `contexts/rules/architecture_map.md`, `.dockerignore`.
 - Đã xác thực: `update_base.py` trên repo giả — đẩy lên `main` thì tool không nhận, đưa sang `stable` thì nhận; clone từ `stable` tự đổi nhánh tool thành `main`; địa chỉ SSH / https / file đều nhận đúng. `scripts/check.py` đạt.
+
+## [2026-12-08] Đổi tên khung: streamlit-structure → streamlit-kit
+
+- Địa chỉ mới: `https://github.com/dducnv/streamlit-kit`. Tool tạo từ tên cũ vẫn cập nhật được: `update_base.py` tự nhận tên cũ và trỏ `base` về địa chỉ mới.
+- File đã sửa: `scripts/update_base.py`, `.github/workflows/check.yml`, `README.md`, `SETUP-GUIDE.md`, `AGENTS.md`.
+- Đã xác thực: clone thật từ GitHub bằng cả tên mới và tên cũ → tách repo và kiểm tra cập nhật đều đúng; `scripts/check.py` đạt.

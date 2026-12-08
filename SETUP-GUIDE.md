@@ -3,7 +3,7 @@
 ## Bước 1. Tải khung về (chỉ làm 1 lần cho mỗi tool)
 
 **Dễ nhất:** mở công cụ AI ở thư mục `C:\Projects` (macOS: thư mục bất kỳ), dán:
-> *"Tạo tool mới từ https://github.com/dducnv/streamlit-structure. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
+> *"Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
 
 **Tên thư mục:** chữ thường, không dấu, không khoảng trắng, nối bằng `-` — vd "Tool Báo Cáo" → `tool-bao-cao`. Tên có dấu hiển thị trên tool do AI đặt riêng.
 
@@ -12,12 +12,12 @@
 **Windows** — mở **PowerShell**, dán từng dòng:
 ```powershell
 mkdir C:\Projects -Force; cd C:\Projects
-git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
+git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
 **macOS** — mở **Terminal**:
 ```bash
-git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
+git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
 > Báo lỗi `git is not recognized`? Cài Git: `winget install -e --id Git.Git`, đóng PowerShell, mở lại rồi làm lại Bước 1.
