@@ -119,7 +119,8 @@ Khi `project_overview.md` vẫn là mẫu trống:
 - Ưu tiên API chính thức; có `timeout`, nghỉ giữa các lần gọi, giới hạn số trang. Không vượt đăng nhập / captcha, không thu thập thông tin cá nhân nếu không cần.
 
 **Gọi API & xử lý lỗi**
-- Dùng `requests`, luôn có `timeout`. Lỗi trong service → `raise`; màn hình bắt lỗi và hiện `st.error(...)` dễ hiểu.
+- Dùng `requests`, luôn có `timeout`. Lỗi trong service → `raise ValueError("lời nhắn dễ hiểu")`; màn hình bắt lỗi và hiện `st.error(...)`.
+- Lỗi gốc của thư viện (pandas, requests... thường tiếng Anh, khó hiểu) → bọc lại trong service (`except Exception as exc: raise ValueError("...") from exc`), **không** hiện nguyên văn cho người dùng.
 
 **Tác vụ chạy lâu** (tạo video, xử lý hàng loạt — API trả job id rồi phải hỏi trạng thái)
 - Bấm nút → gửi job **một lần** → lưu job id → `st.rerun()`. **Khoá nút gửi** (`disabled=True`) khi đang có job, tránh gửi trùng tốn tiền.
@@ -140,7 +141,7 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
 - File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên máy chủ thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
 - Nhiều người dùng chung 1 tool trên máy chủ: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
 - Key mới khi tool **đã** chạy trên máy chủ: nhắc người dùng thêm key đó vào **Environment Variables** trên Coolify.
-- Commit / push lên Git chỉ làm khi người dùng đồng ý. Ngoại lệ: commit khi cập nhật khung theo skill `updating-from-base`.
+- **Push** (đẩy lên mạng) chỉ làm khi người dùng đồng ý. **Commit trên máy** thì tự làm khi bàn giao (mục 7) và khi cập nhật khung.
 
 ---
 
@@ -149,7 +150,8 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
 1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt (sửa cả mục CẢNH BÁO nếu được). Script soát quy tắc + mở từng màn hình, không bấm nút.
 2. Xác thực luồng chính với dữ liệu mẫu theo skill `verifying-tool-results`.
 3. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có, đã xác thực thế nào.
-4. Kết thúc câu trả lời bằng:
+4. **Lưu phiên bản**: `git add -A` + `git commit -m "<tính năng>"` (chỉ trên máy, không push) — để quay lại bản cũ được và để cập nhật khung không bị dừng. Báo người dùng bằng lời thường: "đã lưu phiên bản". Git báo chưa có tên người dùng (`Author identity unknown`) → đặt riêng cho thư mục này: `git config user.name "<tên tool>"` + `git config user.email "tool@localhost"`.
+5. Kết thúc câu trả lời bằng:
    - Tóm tắt 2–3 dòng đã làm gì, và phần nào **chưa** kiểm tra được.
    - Cách mở tool: **Windows** nháy đúp `run.bat`; **macOS** chạy `./run.sh`.
    - Nếu tool cần khoá: lấy khoá ở đâu (link + các bước), rồi "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".

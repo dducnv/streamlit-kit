@@ -23,7 +23,7 @@ description: "Dùng sau khi viết xong hoặc sửa luồng chính của tool (
    `<python của .venv> -c "from src.services.report_service import summarize; print(summarize('data/samples/mau.xlsx'))"`
 2. **So khớp từng con số** với kết quả mong đợi. Lệch → tìm nguyên nhân, sửa, chạy lại đến khi khớp. Không "làm tròn cho khớp".
 3. **Trường hợp lỗi**: service phải `raise` lỗi rõ ràng (vd "file thiếu cột Ngày"), **không** im lặng trả kết quả sai.
-4. **Cần bấm nút trên giao diện** → dùng `streamlit.testing.v1.AppTest` (vd `at.button(key="...").click().run()`), hoặc chạy nền app như `AGENTS.md` mục 2.
+4. **Cần thao tác trên giao diện** → dùng `streamlit.testing.v1.AppTest`: bấm nút `at.button(key="...").click().run()`; tải file `at.file_uploader[0].upload("mau.csv", du_lieu_bytes, "text/csv").run()` (thứ tự: tên file, nội dung, loại file); chọn `at.selectbox(key="...").set_value(...).run()`. Hoặc chạy nền app như `AGENTS.md` mục 2.
 5. **API trả phí** → chỉ gọi thật khi người dùng đồng ý, mặc định thử với 1 mục nhỏ nhất. Chưa có khoá → ghi "chưa thử được với API thật".
 6. Tool có tính toán quan trọng → lưu phần kiểm tra thành `scripts/verify_<ten>.py` (in ĐẠT / KHÔNG ĐẠT từng trường hợp) để chạy lại sau mỗi lần sửa.
 

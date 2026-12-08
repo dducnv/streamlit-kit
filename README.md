@@ -8,7 +8,7 @@ Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩn
 > *"Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, clone it into a folder with that name, then follow AGENTS.md inside. Talk to me in English."*
 > The AI replies and builds the tool in your language. To run it: double-click `run.bat` (Windows) or run `./run.sh` (macOS).
 
-> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 5 bước.
+> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 4 bước.
 
 ---
 

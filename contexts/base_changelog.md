@@ -60,3 +60,10 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `APP_LANG` (`vi` / `en`) trong `config/.env.example`; chữ có sẵn của kit lấy qua `text(...)` trong `src/utils/ui.py` (ngôn ngữ chưa có → tiếng Anh; thêm ngôn ngữ = thêm mục vào `TEXTS`).
 - `README.md`: thêm "English quick start".
 - Đã xác thực: ô nhập khoá + màn hình chính chạy đúng với `vi`, `en`, và `fr` (tự dùng tiếng Anh); `scripts/check.py` đạt.
+
+## [2026-12-08] Sửa theo lần làm thử tool mẫu
+
+- Làm thử tool "Tổng hợp Excel" từ đầu đến cuối (clone → tách repo → làm tool → check → xác thực) để tìm chỗ vướng.
+- `AGENTS.md`: AI tự **lưu phiên bản (commit) trên máy** khi bàn giao — người dùng không biết commit nên trước đây cập nhật khung luôn bị dừng; cách xử lý Git chưa có tên người dùng. Lỗi gốc của thư viện phải bọc thành lời nhắn dễ hiểu.
+- Skill `verifying-tool-results`: ví dụ `AppTest` tải file, chọn ô.
+- `README.md`: sửa "5 bước" → "4 bước".
