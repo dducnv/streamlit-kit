@@ -8,6 +8,7 @@ Việc làm (an toàn khi chạy lại nhiều lần):
 2. Tạo thư mục outputs/.
 3. Chép skill "developing-with-streamlit" (đi kèm thư viện Streamlit) vào .claude/skills và .agents/skills
    để AI (Claude Code, Cursor, Codex...) đọc được. Chép thật, không dùng symlink -> chạy được trên Windows.
+   Skill riêng của khung nằm ở .agents/skills/<ten>/ (lên Git) và được chép sang .claude/skills/ cho Claude Code.
 4. Tạo ~/.streamlit/credentials.toml rỗng để Streamlit không dừng lại hỏi email ở lần chạy đầu.
 """
 import re
@@ -83,6 +84,22 @@ def copy_streamlit_skill() -> None:
         print(f"[OK] Đã chép skill {SKILL_NAME} vào {target.relative_to(ROOT)}")
 
 
+def sync_project_skills() -> None:
+    """Chép skill riêng của khung (.agents/skills/<ten>/) sang .claude/skills/ để Claude Code nạp được."""
+    source_root = ROOT / ".agents" / "skills"
+    if not source_root.exists():
+        return
+    for source in sorted(source_root.iterdir()):
+        if source.name == SKILL_NAME or not (source / "SKILL.md").exists():
+            continue
+        target = ROOT / ".claude" / "skills" / source.name
+        if target.is_symlink() or target.is_file():
+            target.unlink()
+        elif target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
+
+
 def ensure_streamlit_credentials() -> None:
     cred = Path.home() / ".streamlit" / "credentials.toml"
     if not cred.exists():
@@ -91,7 +108,8 @@ def ensure_streamlit_credentials() -> None:
 
 
 def main() -> None:
-    for step in (sync_env_file, ensure_outputs_dir, copy_streamlit_skill, ensure_streamlit_credentials):
+    steps = (sync_env_file, ensure_outputs_dir, copy_streamlit_skill, sync_project_skills, ensure_streamlit_credentials)
+    for step in steps:
         try:
             step()
         except Exception as exc:  # một bước lỗi không được chặn việc mở app

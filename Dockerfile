@@ -1,4 +1,4 @@
-# Image chạy tool trên Coolify (Build pack: Dockerfile). Không cần sửa file này,
+# (Tuỳ chọn) Image để đưa tool lên máy chủ bằng Coolify (Build pack: Dockerfile). Không cần sửa file này,
 # trừ khi tool cần phần mềm hệ thống (vd ffmpeg) — thêm vào dòng apt-get bên dưới.
 FROM python:3.12-slim
 

@@ -14,4 +14,4 @@
 - **Các tính năng chính**: [Chưa điền - AI sẽ tự thay thế]
 - **Dữ liệu nhạy cảm**: [Chưa điền - có/không; loại dữ liệu; được gửi ra ngoài không, ẩn danh hoá thế nào]
 - **Dịch vụ / API & cấu hình**: [Chưa điền - tên dịch vụ, link tài liệu, tên key cần có, nơi lấy key]
-- **Nơi chạy**: [Chưa điền - chỉ trên máy cá nhân / deploy lên Coolify cho nhóm]
+- **Nơi chạy**: [Chưa điền - trên máy cá nhân (mặc định) / đưa lên máy chủ cho nhiều người (tuỳ chọn)]

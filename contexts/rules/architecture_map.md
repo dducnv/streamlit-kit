@@ -8,8 +8,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── CLAUDE.md                   --> Trỏ tới AGENTS.md (cho Claude Code)
 ├── app.py                      --> Điểm khởi chạy: cấu hình trang + danh sách PAGES. Không viết tính năng ở đây
 ├── run.bat / run.sh            --> Người dùng nháy đúp để cài môi trường & mở app trên máy
-├── Dockerfile, .dockerignore   --> Coolify build & chạy tool (cổng $PORT|8501, health /_stcore/health)
-├── DEPLOY-COOLIFY.md           --> Hướng dẫn deploy cho người dùng
+├── Dockerfile, .dockerignore   --> (Tuỳ chọn) đưa tool lên máy chủ bằng Coolify (cổng $PORT|8501, health /_stcore/health)
 ├── requirements.txt            --> Thư viện, luôn kèm khoảng phiên bản
 ├── config/
 │   ├── settings.py             --> get_config() đọc key; save_config() lưu key; output_dir() lấy thư mục lưu file
@@ -22,17 +21,21 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   ├── services/               --> Gọi API, xử lý dữ liệu, tạo file (không dùng widget Streamlit)
 │   └── utils/
 │       ├── state_manager.py    --> DEFAULTS (dữ liệu phiên, không phải key widget) + init_session_state()
-│       └── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo quản trị viên)
+│       └── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo người quản lý)
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
-│   └── check.py                --> Kiểm tra cú pháp + mở thử mọi màn hình (bắt buộc trước khi bàn giao)
+│   ├── check.py                --> Kiểm tra cú pháp, soát quy tắc, mở thử mọi màn hình (bắt buộc trước khi bàn giao)
+│   └── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
 ├── contexts/
-│   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup)
-│   └── features/               --> project_overview.md + feature_log.md (AI cập nhật)
+│   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify)
+│   ├── features/               --> project_overview.md + feature_log.md (AI cập nhật cho tool)
+│   └── base_changelog.md       --> Nhật ký thay đổi của khung (chỉ người bảo trì khung ghi)
 ├── data/                       --> Dữ liệu tĩnh / dữ liệu mẫu
 ├── outputs/                    --> File tool sinh ra (KHÔNG lên Git)
 ├── .streamlit/config.toml      --> Tự reload khi lưu code, giới hạn upload, theme
-├── .claude/skills/, .agents/skills/  --> Skill Streamlit do bootstrap.py chép vào (KHÔNG lên Git)
+├── .agents/skills/<ten>/SKILL.md --> Skill của khung (BẢN GỐC — sửa ở đây): researching-before-building, verifying-tool-results, updating-from-base
+├── .claude/skills/<ten>/       --> Bản chép cho Claude Code, bootstrap.py tự chép đè từ .agents/skills (cùng lên Git)
+│                                   developing-with-streamlit ở cả 2 nơi do bootstrap.py chép từ thư viện (KHÔNG lên Git)
 └── .gitattributes              --> Giữ CRLF cho .bat, LF cho .sh
 ```
 
@@ -42,4 +45,4 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 3. Màn hình mới → thêm `st.Page(...)` vào `PAGES` trong `app.py`
 4. Dữ liệu phiên mới (kết quả, job id) → thêm vào `DEFAULTS` trong `src/utils/state_manager.py`
 5. Key/API mới → thêm `TEN_KEY=` (để trống) vào `config/.env.example` (tự chép sang `.env`); màn hình gọi `require_config("TEN_KEY", ...)`; thư viện mới → `requirements.txt`
-6. Chạy `scripts/check.py` → ghi `contexts/features/feature_log.md`
+6. Chạy `scripts/check.py` → xác thực luồng chính (skill `verifying-tool-results`) → ghi `contexts/features/feature_log.md`

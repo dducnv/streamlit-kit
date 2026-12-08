@@ -1,0 +1,143 @@
+"""Liên kết tool với khung gốc và lấy bản cập nhật của khung. AI chạy (người dùng không cần gõ).
+Chỉ dùng thư viện chuẩn -> chạy được cả khi chưa có .venv.
+
+    <python> scripts/update_base.py --init    # lần đầu tạo tool: tách khỏi repo khung, giữ remote 'base' để nhận cập nhật
+    <python> scripts/update_base.py           # kiểm tra khung có bản mới không
+    <python> scripts/update_base.py --apply   # gộp bản mới của khung vào tool
+
+KHÔNG chạy --init trong chính repo khung (khi đang bảo trì khung).
+Mã thoát: 0 = xong / không có gì làm; 2 = cần người dùng quyết (có thay đổi chưa lưu, lịch sử không nối); 3 = xung đột cần xử lý.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_URL = os.getenv("BASE_REPO_URL", "https://github.com/dducnv/streamlit-structure.git")
+BASE_REMOTE = "base"
+BASE_BRANCH = "main"
+BASE_REF = f"{BASE_REMOTE}/{BASE_BRANCH}"
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def git(*args: str, timeout: int = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, capture_output=True, text=True,
+        encoding="utf-8", errors="replace", timeout=timeout,
+    )
+
+
+def remote_url(name: str) -> str:
+    result = git("remote", "get-url", name)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def same_repo(a: str, b: str) -> bool:
+    def norm(url: str) -> str:
+        return url.strip().rstrip("/").removesuffix(".git").lower()
+    return norm(a) == norm(b)
+
+
+def fetch() -> bool:
+    result = git("fetch", "--quiet", BASE_REMOTE, timeout=120)
+    if result.returncode != 0:
+        print(f"[BỎ QUA] Không tải được khung gốc (mất mạng?): {result.stderr.strip()[:200]}")
+    return result.returncode == 0
+
+
+def pending() -> list[str]:
+    result = git("log", "--oneline", f"HEAD..{BASE_REF}")
+    return result.stdout.strip().splitlines() if result.returncode == 0 else []
+
+
+def linked_history() -> bool:
+    return git("merge-base", "HEAD", BASE_REF).returncode == 0
+
+
+def init() -> int:
+    if not (ROOT / ".git").exists():
+        git("init", "--quiet")  # tải bằng ZIP: chưa có Git
+    if remote_url(BASE_REMOTE):
+        print("[OK] Tool đã liên kết với khung gốc (remote 'base')")
+        return 0
+    origin = remote_url("origin")
+    if origin and same_repo(origin, BASE_URL):
+        git("remote", "rename", "origin", BASE_REMOTE)
+        git("branch", "--unset-upstream")
+        print("[OK] Đã tách tool khỏi repo khung: 'origin' -> 'base' (chỉ để nhận cập nhật)")
+    else:
+        git("remote", "add", BASE_REMOTE, BASE_URL)
+        print("[OK] Đã thêm remote 'base' trỏ tới khung gốc")
+    git("remote", "set-url", "--push", BASE_REMOTE, "KHONG-DUOC-DAY-LEN-KHUNG-GOC")
+    if git("rev-parse", "--verify", "--quiet", "HEAD").returncode != 0 and fetch():
+        # Repo mới tạo (tải ZIP): lấy lịch sử khung làm gốc, giữ nguyên mọi file đang có
+        git("reset", "--quiet", BASE_REF)
+        git("branch", "-M", BASE_BRANCH)
+        print("[OK] Đã nối lịch sử với khung gốc; file hiện có giữ nguyên")
+    return 0
+
+
+def check() -> int:
+    if not remote_url(BASE_REMOTE):
+        print("[BỎ QUA] Chưa liên kết khung gốc (chạy --init khi tạo tool mới)")
+        return 0
+    if not fetch():
+        return 0
+    if not linked_history():
+        print("[CẬP NHẬT THỦ CÔNG] Lịch sử tool không nối với khung (tool tạo theo cách cũ)"
+              " — làm theo skill updating-from-base mục 4")
+        return 2
+    new = pending()
+    if not new:
+        print("[OK] Khung đã là bản mới nhất")
+        return 0
+    print(f"[CÓ CẬP NHẬT] Khung có {len(new)} thay đổi mới:")
+    for line in new[:20]:
+        print(f"  - {line}")
+    return 0
+
+
+def apply() -> int:
+    if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+        print("[DỪNG] Tool có thay đổi chưa lưu (chưa commit). Lưu lại trước rồi chạy lại --apply")
+        return 2
+    code = check()
+    if code or not pending():
+        return code
+    identity = [] if git("config", "user.email").stdout.strip() else [
+        "-c", "user.name=Streamlit Tool", "-c", "user.email=tool@localhost",
+    ]
+    result = git(*identity, "merge", "--no-edit", "-m", "Cập nhật khung từ base", BASE_REF, timeout=120)
+    if result.returncode != 0:
+        conflicts = git("diff", "--name-only", "--diff-filter=U").stdout.split()
+        if not conflicts:
+            print(f"[LỖI] Không gộp được: {(result.stderr or result.stdout).strip()[:300]}")
+            return 3
+        print("[XUNG ĐỘT] Cần xử lý các file sau theo skill updating-from-base (huỷ: git merge --abort):")
+        for name in conflicts:
+            print(f"  - {name}")
+        return 3
+    changed = git("diff", "--name-only", "ORIG_HEAD", "HEAD").stdout.split()
+    print(f"[OK] Đã cập nhật khung ({len(changed)} file đổi):")
+    for name in changed:
+        print(f"  - {name}")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "bootstrap.py")], cwd=ROOT)
+    if "requirements.txt" in changed:
+        print("[TIẾP] requirements.txt đã đổi -> chạy: <python của .venv> -m pip install -r requirements.txt")
+    print("[TIẾP] Chạy scripts/check.py để kiểm tra lại tool")
+    return 0
+
+
+def main() -> int:
+    if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
+        print("[BỎ QUA] Máy chưa có Git -> tool không tự nhận cập nhật khung")
+        return 0
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    return {"--init": init, "--apply": apply}.get(arg, check)()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

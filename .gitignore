@@ -28,6 +28,7 @@ outputs/*
 !outputs/.gitkeep
 
 # Skill do scripts/bootstrap.py chép từ thư viện Streamlit (tự sinh lại khi chạy run.bat / run.sh)
+# Skill riêng của khung (.agents/skills/ và bản chép ở .claude/skills/) CÓ lên Git
 .claude/skills/developing-with-streamlit/
 .agents/skills/developing-with-streamlit/
 .claude/settings.local.json

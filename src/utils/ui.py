@@ -16,7 +16,7 @@ def require_config(*keys: str, labels: dict[str, str] | None = None, help_text: 
 
     labels: tên dễ hiểu cho từng key, vd {"OPENAI_API_KEY": "Khoá OpenAI"}.
     help_text: hướng dẫn lấy key (Markdown, có thể kèm link).
-    Trên máy cá nhân: hiện ô nhập + nút Lưu (ghi vào config/.env). Trên Coolify: chỉ báo nhờ quản trị viên.
+    Trên máy cá nhân: hiện ô nhập + nút Lưu (ghi vào config/.env). Trên máy chủ: chỉ báo nhờ người quản lý tool.
     """
     values = {key: get_config(key) for key in keys}
     missing = [key for key, value in values.items() if not value]
@@ -27,8 +27,8 @@ def require_config(*keys: str, labels: dict[str, str] | None = None, help_text: 
     names = ", ".join(labels.get(key, key) for key in missing)
     if not can_save_config():
         st.warning(
-            f"Tool chưa được cấu hình: {names}. Nhờ người quản trị thêm vào "
-            "**Environment Variables** trên Coolify rồi bấm **Restart**.",
+            f"Tool chưa được cấu hình: {names}. Hãy báo người quản lý tool thêm khoá này "
+            "vào cấu hình máy chủ (Environment Variables) rồi khởi động lại.",
             icon=":material/key:",
         )
         st.stop()

@@ -1,0 +1,34 @@
+# NHẬT KÝ THAY ĐỔI CỦA KHUNG (BASE CHANGELOG)
+
+Chỉ người bảo trì khung ghi vào đây (mục mới ở **cuối** file). Tool **không** sửa file này.
+AI đọc mục mới nhất để báo người dùng khi khung được cập nhật (skill `updating-from-base`).
+Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
+
+---
+
+## [2026-12-01] Khung tool trống (Starter Kit)
+
+- Mục tiêu: Khung một-tool-mỗi-clone, chạy 1-click trên Windows/macOS, AI tự thiết lập môi trường, deploy lên Coolify nội bộ bằng `Dockerfile`.
+- File chính: `app.py` (PAGES), `src/pages/home.py`, `config/settings.py`, `src/utils/state_manager.py`, `src/utils/ui.py`, `scripts/bootstrap.py`, `scripts/check.py`.
+- Session state: chưa có.
+
+## [2026-12-08] Khung dùng cho mọi lĩnh vực + nhập khoá ngay trên tool
+
+- Mục tiêu: Bỏ phần nhắm riêng một nhóm người dùng; người dùng không cần biết `.env` (tool tự hiện ô nhập khoá); thêm quy tắc dữ liệu nhạy cảm, Excel, thu thập dữ liệu web; `check.py` soát quy tắc.
+- File đã sửa: `AGENTS.md`, `README.md`, `SETUP-GUIDE.md`, `DEPLOY-COOLIFY.md`, `Dockerfile` (`APP_DEPLOYED=true`), `requirements.txt` (`openpyxl`), `app.py`, `src/pages/home.py`, `src/utils/ui.py` (`require_config` thay `missing_config_warning`), `config/settings.py` (`can_save_config`, `save_config`), `config/.env.example`, `config/README.md`, `scripts/check.py`, `contexts/rules/*.md`, `contexts/features/project_overview.md`, `data/README.md`.
+- Session state mới: không có (ô nhập khoá dùng key widget `config_<TEN_KEY>`).
+- Cấu hình cần có: không.
+
+## [2026-12-08] Skill nghiên cứu & xác thực
+
+- Mục tiêu: AI tra tài liệu chính thức / xác nhận công thức chuyên môn trước khi viết code, và chạy luồng chính với dữ liệu mẫu trước khi báo xong.
+- File đã tạo/sửa: `.agents/skills/researching-before-building/SKILL.md`, `.agents/skills/verifying-tool-results/SKILL.md` (bản gốc), `.claude/skills/...` (bản chép), `scripts/bootstrap.py` (`sync_project_skills`), `.gitignore`, `AGENTS.md`, `README.md`, `contexts/rules/architecture_map.md`, `data/README.md`, `contexts/features/feature_log.md` (thêm dòng "Đã xác thực" vào mẫu).
+- Session state mới: không có.
+- Cấu hình cần có: không.
+- Đã xác thực: chạy `sync_project_skills()` → `.claude/skills/` giống hệt `.agents/skills/`; chưa chạy `scripts/check.py` đầy đủ (máy thiếu ổ cứng).
+
+## [2026-12-08] Tự tách repo khung + tự cập nhật khung; Coolify thành tuỳ chọn
+
+- Mục tiêu: Clone về là AI tự tách tool khỏi repo khung (giữ remote `base`) và tự gộp bản mới của khung; Coolify chỉ là tuỳ chọn, người dùng không cần biết; bỏ ví dụ thuộc ngành cụ thể; AI giải thích ngắn gọn khi nói chuyện.
+- File đã tạo/sửa: `scripts/update_base.py`, `.agents/skills/updating-from-base/SKILL.md` (+ bản chép `.claude/skills/`), `contexts/base_changelog.md` (tách khỏi `feature_log.md`), `contexts/rules/deploy_coolify.md` (chuyển từ `DEPLOY-COOLIFY.md`), `AGENTS.md`, `README.md`, `SETUP-GUIDE.md`, `config/README.md`, `contexts/rules/*.md`, `src/utils/ui.py`, `config/settings.py`, `Dockerfile`.
+- Đã xác thực: chạy thử `update_base.py` trên repo giả — tách repo, chặn đẩy lên khung, kiểm tra / gộp cập nhật, dừng khi có thay đổi chưa lưu, báo xung đột, tải ZIP, tool tạo theo cách cũ: đều đúng. Chưa chạy `scripts/check.py` đầy đủ (máy thiếu ổ cứng).

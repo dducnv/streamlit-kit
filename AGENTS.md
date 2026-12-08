@@ -4,7 +4,11 @@ Bạn là AI hỗ trợ **người không chuyên lập trình** xây **một c�
 Người dùng có thể làm bất kỳ ngành nghề nào: không giả định lĩnh vực, dựa vào mô tả của họ và dùng đúng từ ngữ chuyên môn của họ trên giao diện.
 Mỗi bản clone của repo này = **một tool riêng** (ví dụ: tool phân tích file Excel, tool thu thập dữ liệu, tool gọi API tạo nội dung...).
 Người dùng chỉ mô tả bằng lời; bạn làm toàn bộ phần kỹ thuật: cài môi trường, viết code, kiểm tra, ghi nhật ký.
-Luôn trả lời bằng **tiếng Việt**, ngắn gọn, không dùng thuật ngữ khó khi không cần.
+**Cách nói chuyện** (tiết kiệm thời gian của người dùng và token):
+- Luôn trả lời bằng **tiếng Việt**, ngắn gọn: kết quả trước, chi tiết sau, không lặp lại điều đã nói.
+- Tránh thuật ngữ. Buộc phải dùng (API key, Git, server...) → giải thích luôn trong ngoặc, tối đa 1 câu ngắn, chỉ lần đầu.
+- Không dán lệnh, log, code dài vào câu trả lời trừ khi người dùng hỏi. Lỗi → nói lỗi gì + đã / sẽ sửa thế nào.
+- Việc kỹ thuật tự làm được (cài đặt, git, sửa lỗi) thì tự làm, không bắt người dùng làm theo từng lệnh.
 
 ---
 
@@ -12,8 +16,13 @@ Luôn trả lời bằng **tiếng Việt**, ngắn gọn, không dùng thuật 
 
 1. Đọc `contexts/features/project_overview.md` và `contexts/features/feature_log.md` để biết tool đang làm gì.
 2. Kiểm tra môi trường (mục 2). Chưa có `.venv` thì tự thiết lập trước khi viết code.
-3. Dùng skill `developing-with-streamlit` (trong `.claude/skills/` hoặc `.agents/skills/`, có sau khi thiết lập môi trường) khi viết code Streamlit.
-4. Đọc `contexts/rules/` khi cần chi tiết (chuẩn code, bảo mật, môi trường).
+3. Tool có remote `base` → kiểm tra và tự cập nhật khung theo skill `updating-from-base`.
+4. Dùng các skill trong `.agents/skills/<ten>/SKILL.md` (Claude Code nạp bản chép ở `.claude/skills/`; công cụ AI không tự nạp skill thì **đọc thẳng file SKILL.md**). Sửa skill thì sửa ở `.agents/skills/` rồi chạy `scripts/bootstrap.py`:
+   - `developing-with-streamlit` — khi viết code Streamlit (có sau khi thiết lập môi trường).
+   - `researching-before-building` — **trước** khi viết code gọi API / thư viện mới, hoặc dùng công thức, ngưỡng, quy định chuyên môn.
+   - `verifying-tool-results` — sau khi viết / sửa luồng chính, **trước** khi báo xong.
+   - `updating-from-base` — khi tạo tool mới, đầu mỗi phiên, hoặc khi người dùng muốn cập nhật khung.
+5. Đọc `contexts/rules/` khi cần chi tiết (chuẩn code, bảo mật, môi trường).
 
 ---
 
@@ -36,14 +45,16 @@ Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environme
 
 Khi `project_overview.md` vẫn là mẫu trống:
 
-1. Cần nắm đủ 5 điều: **(1) tool làm gì, (2) đầu vào** (nhập tay, tải file Excel/CSV, link web...), **(3) đầu ra** (bảng, biểu đồ, file tải về...), **(4) dữ liệu có thông tin cá nhân / nhạy cảm không** (bệnh nhân, khách hàng, nhân sự...), **(5) có dùng dịch vụ / API bên ngoài không** (AI, gửi tin nhắn, lấy dữ liệu...).
+0. Tách tool khỏi repo khung (giữ để nhận cập nhật): `<python> scripts/update_base.py --init` (skill `updating-from-base`). Đang bảo trì chính repo khung → **không** chạy.
+1. Cần nắm đủ 5 điều: **(1) tool làm gì, (2) đầu vào** (nhập tay, tải file Excel/CSV, link web...), **(3) đầu ra** (bảng, biểu đồ, file tải về...), **(4) dữ liệu có thông tin cá nhân / nhạy cảm không** (họ tên, số điện thoại, địa chỉ...), **(5) có dùng dịch vụ / API bên ngoài không** (AI, gửi tin nhắn, lấy dữ liệu...).
 2. Đã rõ → làm ngay. Thiếu → hỏi **tối đa 3 câu trong MỘT tin nhắn**, bằng lời thường, kèm gợi ý để người dùng chọn. Tool cần API mà chưa rõ dịch vụ nào → **bắt buộc hỏi** (tên dịch vụ hoặc link tài liệu API). Điều (4) không rõ mà đầu vào là dữ liệu về con người → **bắt buộc hỏi**.
-3. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
-4. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
+3. Tool dùng API hoặc công thức / quy định chuyên môn → làm theo skill `researching-before-building` trước khi viết code.
+4. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
+5. Đổi `APP_TITLE` trong `config/.env.example` và `config/.env` thành tên tool.
 
 **Khi tool cần API key / cấu hình bên ngoài:**
 - Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` (**để trống giá trị**) vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
-- Màn hình gọi `values = require_config("TEN_KEY", labels={"TEN_KEY": "Tên dễ hiểu"}, help_text="Lấy khoá tại <link>: bước 1, 2...")` (trong `src/utils/ui.py`) **trước** khi dùng key. Thiếu key, hàm tự hiện ô cho người dùng dán khoá + nút Lưu (trên máy) hoặc báo nhờ quản trị viên (trên Coolify), rồi dừng màn hình.
+- Màn hình gọi `values = require_config("TEN_KEY", labels={"TEN_KEY": "Tên dễ hiểu"}, help_text="Lấy khoá tại <link>: bước 1, 2...")` (trong `src/utils/ui.py`) **trước** khi dùng key. Thiếu key, hàm tự hiện ô cho người dùng dán khoá + nút Lưu (trên máy) hoặc báo nhờ người quản lý (khi chạy trên máy chủ), rồi dừng màn hình.
 - Chỉ gọi API khi người dùng **bấm nút**, không gọi lúc vừa mở trang.
 
 **Hướng dẫn người dùng về khoá (họ thường không biết `.env` là gì):**
@@ -91,7 +102,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 **Dữ liệu cá nhân / nhạy cảm** (chi tiết: `security_rules.md` mục 5)
 - Không gửi dữ liệu đó sang API bên ngoài (kể cả AI) khi người dùng chưa đồng ý rõ ràng; nên ẩn danh hoá trước (bỏ tên, SĐT, số giấy tờ...).
 - Không in nội dung dữ liệu ra log; không lưu file người dùng tải lên trừ khi tính năng cần.
-- Không đưa dữ liệu thật vào `data/` hay lên Git. Deploy lên Coolify → **bắt buộc** đặt mật khẩu cho tool.
+- Không đưa dữ liệu thật vào `data/` hay lên Git. Đưa tool lên máy chủ → **bắt buộc** đặt mật khẩu cho tool.
 
 **Đọc / xuất file Excel, CSV**
 - Đọc bằng `pandas` (`openpyxl` đã có sẵn cho `.xlsx`); đặt hàm đọc trong service, bọc `@st.cache_data` khi file lớn.
@@ -112,23 +123,26 @@ Khi `project_overview.md` vẫn là mẫu trống:
 
 ---
 
-## 6. TOOL SẼ CHẠY TRÊN COOLIFY NỘI BỘ (DOCKER)
+## 6. (TUỲ CHỌN) ĐƯA TOOL LÊN MÁY CHỦ — COOLIFY / DOCKER
 
-Tool được deploy bằng `Dockerfile` có sẵn (hướng dẫn cho người dùng: `DEPLOY-COOLIFY.md`). Viết code sao cho chạy được cả trên máy lẫn trong container:
+Mặc định tool chạy trên máy người dùng. Người dùng thường **không biết** Coolify / Docker: không nhắc tới khi họ không hỏi.
+Khi họ muốn đưa tool lên mạng cho nhiều người dùng → đọc `contexts/rules/deploy_coolify.md` và hướng dẫn từng bước bằng lời thường.
+Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫn trong container (`Dockerfile` có sẵn):
 - **Không** tạo Dockerfile / docker-compose / nixpacks khác; không đổi lệnh chạy và cổng trong `Dockerfile`.
 - Cần phần mềm hệ thống (vd `ffmpeg`): thêm vào dòng `apt-get install` trong `Dockerfile` **và** cài trên máy theo `environment_setup.md`.
-- File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên Coolify thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
-- Nhiều người dùng chung 1 tool trên Coolify: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
-- Key mới: ngoài `config/.env.example`, nhắc người dùng thêm key đó vào **Environment Variables** trên Coolify.
-- Người dùng muốn deploy: hướng dẫn theo `DEPLOY-COOLIFY.md`. Commit / push lên Git chỉ làm khi người dùng đồng ý.
+- File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên máy chủ thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
+- Nhiều người dùng chung 1 tool trên máy chủ: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
+- Key mới khi tool **đã** chạy trên máy chủ: nhắc người dùng thêm key đó vào **Environment Variables** trên Coolify.
+- Commit / push lên Git chỉ làm khi người dùng đồng ý. Ngoại lệ: commit khi cập nhật khung theo skill `updating-from-base`.
 
 ---
 
 ## 7. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
 
-1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt (sửa cả mục CẢNH BÁO nếu được). Script soát quy tắc + mở từng màn hình, không bấm nút — luồng chính (gọi service) cần tự chạy thử thêm.
-2. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có.
-3. Kết thúc câu trả lời bằng:
-   - Tóm tắt 2–3 dòng đã làm gì.
+1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt (sửa cả mục CẢNH BÁO nếu được). Script soát quy tắc + mở từng màn hình, không bấm nút.
+2. Xác thực luồng chính với dữ liệu mẫu theo skill `verifying-tool-results`.
+3. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có, đã xác thực thế nào.
+4. Kết thúc câu trả lời bằng:
+   - Tóm tắt 2–3 dòng đã làm gì, và phần nào **chưa** kiểm tra được.
    - Cách mở tool: **Windows** nháy đúp `run.bat`; **macOS** chạy `./run.sh`.
    - Nếu tool cần khoá: lấy khoá ở đâu (link + các bước), rồi "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".

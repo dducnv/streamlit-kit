@@ -38,7 +38,7 @@ def get_config(key: str, default: str = "") -> str:
 
 
 def can_save_config() -> bool:
-    """True khi chạy trên máy cá nhân. Trên Coolify/Docker key đặt ở Environment Variables, không lưu từ giao diện."""
+    """True khi chạy trên máy cá nhân. Trên máy chủ (Docker) key đặt ở Environment Variables, không lưu từ giao diện."""
     return os.getenv("APP_DEPLOYED") != "true" and not Path("/.dockerenv").exists()
 
 

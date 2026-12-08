@@ -7,20 +7,18 @@ Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu), ví
 **Windows** — mở **PowerShell**, dán từng dòng:
 ```powershell
 mkdir C:\Projects -Force; cd C:\Projects
-git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
-cd ten-du-an
-Remove-Item -Recurse -Force .git; git init
+git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
 ```
 
 **macOS** — mở **Terminal**:
 ```bash
-git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
-cd ten-du-an
-rm -rf .git && git init
+git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
 ```
 
 > Báo lỗi `git is not recognized`? Cài Git: `winget install -e --id Git.Git`, đóng PowerShell, mở lại rồi làm lại Bước 1.
 > Hoặc trên GitHub bấm **Code → Download ZIP**, giải nén vào `C:\Projects\` và đổi tên thư mục.
+>
+> AI tự tách tool khỏi repo khung và tự cập nhật khi khung có bản mới — bạn không cần làm gì thêm.
 
 ## Bước 2. Chạy tool
 
@@ -38,9 +36,9 @@ Mở thư mục `ten-du-an` bằng Claude Code / Cursor / Codex, rồi mô tả 
 
 Tool dùng dịch vụ bên ngoài (AI, gửi tin nhắn...) sẽ hiện ô **"Cần khoá truy cập"**. AI sẽ chỉ bạn lấy khoá ở đâu; dán khoá vào ô đó rồi bấm **Lưu**. Chỉ cần làm một lần.
 
-## Bước 5. Đưa tool lên Coolify cho cả team dùng
+## (Tuỳ chọn) Đưa tool lên mạng cho nhiều người dùng
 
-Làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md).
+Nhờ AI: *"Hướng dẫn tôi đưa tool này lên mạng cho cả nhóm dùng."*
 
 ---
 

@@ -19,18 +19,18 @@ File này quy định các tiêu chuẩn bảo mật cho tool. Mọi AI Agent v�
 - **Luôn có `timeout`** (ví dụ `timeout=30`; tác vụ chạy lâu có thể lâu hơn) và truyền header xác thực theo tài liệu API.
 - **Không tắt kiểm tra SSL** (`verify=False`). Gặp lỗi chứng chỉ trên mạng công ty: xem `contexts/rules/environment_setup.md`.
 
-## 4. Khi Deploy Cho Nhiều Người Dùng (Coolify)
-- Key đặt trong **Environment Variables** của ứng dụng trên Coolify (đọc qua `get_config`). Trên Coolify, `require_config` không hiện ô nhập khoá mà báo nhờ quản trị viên (vì file trong container mất khi deploy lại và mọi người dùng chung).
-- Ai có link cũng dùng được tool (và tiêu tiền API) → bật **HTTP Basic Authentication** của Coolify (General → Security → Authentication) trước khi chia sẻ link. Xem `DEPLOY-COOLIFY.md`.
+## 4. (Tuỳ chọn) Khi Đưa Tool Lên Máy Chủ Cho Nhiều Người Dùng (Coolify)
+- Key đặt trong **Environment Variables** của ứng dụng trên Coolify (đọc qua `get_config`). Trên máy chủ, `require_config` không hiện ô nhập khoá mà báo nhờ người quản lý (vì file trong container mất khi deploy lại và mọi người dùng chung).
+- Ai có link cũng dùng được tool (và tiêu tiền API) → bật **HTTP Basic Authentication** của Coolify (General → Security → Authentication) trước khi chia sẻ link. Xem `contexts/rules/deploy_coolify.md`.
 
 ## 5. Dữ liệu cá nhân / nhạy cảm
-Ví dụ: hồ sơ bệnh nhân, danh sách khách hàng, thông tin nhân sự, số điện thoại, số giấy tờ tuỳ thân, dữ liệu tài chính.
+Ví dụ: họ tên, số điện thoại, địa chỉ, email, số giấy tờ tuỳ thân, và mọi dữ liệu người dùng coi là riêng tư.
 - **Hỏi khi khởi tạo**: đầu vào là dữ liệu về con người mà chưa rõ có nhạy cảm không → hỏi người dùng. Ghi kết quả vào `project_overview.md`.
 - **Không gửi ra ngoài khi chưa được đồng ý**: không gửi dữ liệu nhạy cảm tới API bên ngoài (kể cả dịch vụ AI) nếu người dùng chưa đồng ý rõ ràng. Nên ẩn danh hoá trước (bỏ / che tên, SĐT, địa chỉ, số giấy tờ) và chỉ gửi các cột thật sự cần.
 - **Không lưu thừa**: xử lý file tải lên trong bộ nhớ; chỉ ghi ra `outputs/` khi tính năng cần, và đặt tên file theo phiên để người dùng khác không mở được nhầm.
 - **Không để lộ**: không in nội dung dữ liệu ra log / terminal; thông báo lỗi chỉ nói lỗi gì, không kèm dữ liệu.
 - **Không đưa lên Git**: dữ liệu thật không đặt trong `data/` (chỉ dữ liệu mẫu đã ẩn danh). Cần thì thêm tên file vào `.gitignore`.
-- **Deploy**: tool xử lý dữ liệu nhạy cảm **bắt buộc** đặt mật khẩu trên Coolify trước khi chia sẻ link.
+- **Đưa lên máy chủ**: tool xử lý dữ liệu nhạy cảm **bắt buộc** đặt mật khẩu trước khi chia sẻ link.
 
 ## 6. Thu thập dữ liệu từ web
 - Ưu tiên API chính thức hoặc tính năng xuất dữ liệu của trang. Chỉ đọc trang web khi không có cách đó.

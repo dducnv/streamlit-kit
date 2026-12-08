@@ -11,40 +11,30 @@ Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩn
 ## 1. TẠO TOOL MỚI TỪ KHUNG NÀY
 
 Thay `ten-du-an` bằng tên tool của bạn (viết liền, không dấu, ví dụ `tool-bao-cao`).
-Các lệnh dưới đây tải khung về **thư mục mới mang tên đó**, rồi **cắt liên kết với repo gốc**: tool của bạn có lịch sử Git riêng, không đẩy nhầm lên repo khung.
+Lệnh dưới đây tải khung về **thư mục mới mang tên đó**. Lần đầu bạn nhờ AI làm tool, AI tự tách tool khỏi repo khung (không đẩy nhầm lên đó) và **tự cập nhật khi khung có bản mới**.
 
 **Windows — PowerShell** (bấm phím Windows, gõ `PowerShell`, Enter):
 ```powershell
 mkdir C:\Projects -Force; cd C:\Projects
-git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
-cd ten-du-an
-Remove-Item -Recurse -Force .git
-git init
+git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
 ```
 
 **Windows — cmd (Command Prompt):**
 ```bat
 mkdir C:\Projects 2>nul & cd /d C:\Projects
-git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
-cd ten-du-an
-rmdir /s /q .git
-git init
+git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
 ```
 
 **macOS / Linux:**
 ```bash
-git clone --depth 1 https://github.com/dducnv/streamlit-structure.git ten-du-an
-cd ten-du-an
-rm -rf .git
-git init
+git clone https://github.com/dducnv/streamlit-structure.git ten-du-an
 ```
 
 Ghi chú:
-- `--depth 1`: chỉ tải bản mới nhất, nhanh hơn. Xoá `.git` rồi `git init` = bắt đầu Git mới hoàn toàn của riêng bạn.
-- Muốn đưa tool lên GitHub riêng: tạo repo trống trên GitHub, rồi `git remote add origin <link-repo-cua-ban>`.
-- Máy chưa có Git? Vào trang repo trên GitHub, bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. Cách này cũng không dính gì tới repo gốc.
+- Muốn lưu tool lên GitHub riêng: tạo repo trống rồi nhờ AI *"đưa tool lên repo <link> giúp tôi"*.
+- Máy chưa có Git? Vào trang repo trên GitHub, bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. (Không có Git thì tool không tự nhận bản cập nhật khung.)
 - **Windows:** đặt thư mục ở đường dẫn ngắn, **không nằm trong OneDrive** (như `C:\Projects\ten-du-an\` ở trên). Desktop và Documents thường bị OneDrive đồng bộ, dễ làm lỗi cài đặt.
-- Không muốn gõ lệnh? Nhờ AI: *"Clone https://github.com/dducnv/streamlit-structure.git vào C:\Projects\ten-du-an, xoá thư mục .git rồi git init lại."*
+- Không muốn gõ lệnh? Nhờ AI: *"Tải https://github.com/dducnv/streamlit-structure.git về C:\Projects\ten-du-an giúp tôi."*
 
 ## 2. CHẠY TOOL (1-CLICK)
 
@@ -78,9 +68,9 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 
 - Tool cần khoá truy cập (API key) thì tự hiện ô **"Cần khoá truy cập"**: dán khoá vào, bấm **Lưu** là xong. Không cần mở file nào. AI sẽ chỉ bạn lấy khoá ở đâu.
 - Khoá được lưu trong `config/.env` trên máy bạn, **không** được đưa lên Git. Đừng gửi file đó cho ai.
-- Tool xử lý **dữ liệu cá nhân / nhạy cảm** (bệnh nhân, khách hàng, nhân sự...): nói rõ với AI ngay từ đầu để AI không gửi dữ liệu ra ngoài khi bạn chưa đồng ý.
+- Tool xử lý **dữ liệu cá nhân / nhạy cảm** (họ tên, số điện thoại, địa chỉ...): nói rõ với AI ngay từ đầu để AI không gửi dữ liệu ra ngoài khi bạn chưa đồng ý.
 - Nếu đưa tool lên một link chung cho nhiều người dùng: phải có đăng nhập/mật khẩu, nếu không ai có link cũng dùng được khoá (và tiêu tiền) của bạn hoặc xem được dữ liệu. Xem `contexts/rules/security_rules.md`.
-- Deploy lên **Coolify nội bộ**: làm theo [DEPLOY-COOLIFY.md](DEPLOY-COOLIFY.md) — key điền ở Environment Variables, bật HTTP Basic Authentication.
+- *(Tuỳ chọn)* Muốn đưa tool lên mạng cho nhiều người cùng dùng: nhờ AI hướng dẫn từng bước.
 
 ---
 
@@ -89,7 +79,7 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 ```
 tool-cua-ban/
 ├── run.bat / run.sh        # Nháy đúp để chạy trên máy
-├── Dockerfile              # Để Coolify build & chạy tool (không cần sửa)
+├── Dockerfile              # Dùng khi đưa tool lên máy chủ (tuỳ chọn, không cần sửa)
 ├── AGENTS.md / CLAUDE.md   # Quy tắc cho AI
 ├── app.py                  # Khai báo các màn hình (PAGES)
 ├── config/                 # settings.py, .env.example, .env (key thật, không lên Git)
@@ -98,7 +88,7 @@ tool-cua-ban/
 │   ├── components/         # Khối giao diện dùng lại
 │   ├── services/           # Gọi API, xử lý dữ liệu
 │   └── utils/              # Session state, khối UI chung
-├── scripts/                # bootstrap.py (chuẩn bị máy), check.py (AI tự kiểm tra)
+├── scripts/                # bootstrap.py (chuẩn bị máy), check.py (AI tự kiểm tra), update_base.py (cập nhật khung)
 ├── contexts/               # Bộ nhớ cho AI: quy tắc + nhật ký tính năng
 ├── data/                   # Dữ liệu tĩnh / mẫu
 └── outputs/                # File tool sinh ra (video, ảnh, CSV) — không lên Git
@@ -110,6 +100,9 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 
 - Yêu cầu Python ≥ 3.10 (khuyên 3.12), Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
 - `scripts/bootstrap.py` chép skill đó vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
+- Skill riêng của khung đặt ở `.agents/skills/<ten>/SKILL.md` (lên Git): `researching-before-building` (tra tài liệu API, xác nhận công thức chuyên môn), `verifying-tool-results` (chạy luồng chính với dữ liệu mẫu), `updating-from-base` (tách repo khung, gộp bản mới). Bản chép ở `.claude/skills/` cũng lên Git để clone về mở Claude Code là có skill ngay; `bootstrap.py` tự chép đè từ `.agents/skills/` nên **chỉ sửa skill ở `.agents/skills/`**. Công cụ AI khác đọc theo đường dẫn ghi trong `AGENTS.md`.
 - `scripts/check.py` kiểm tra cú pháp, soát quy tắc (SSL, key viết thẳng, độ dài file...) và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
-- `Dockerfile` đặt `APP_DEPLOYED=true` để `require_config()` biết đang chạy trên Coolify (không hiện ô nhập khoá).
+- Deploy (tuỳ chọn) bằng Coolify + `Dockerfile`: hướng dẫn cho AI ở `contexts/rules/deploy_coolify.md`. `Dockerfile` đặt `APP_DEPLOYED=true` để `require_config()` biết đang chạy trên máy chủ (không hiện ô nhập khoá).
+- Cập nhật khung: tool giữ remote `base` → `scripts/update_base.py` + skill `updating-from-base` tự gộp bản mới. Mỗi thay đổi khung ghi vào **`contexts/base_changelog.md`** (không ghi vào `feature_log.md`, để tool không bị xung đột khi cập nhật). Commit thẳng lên `main` của khung = mọi tool nhận được ở phiên AI kế tiếp.
+- Đổi địa chỉ repo khung (fork): sửa `BASE_URL` trong `scripts/update_base.py` (hoặc biến môi trường `BASE_REPO_URL`).
 - `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).

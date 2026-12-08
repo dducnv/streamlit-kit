@@ -1,4 +1,8 @@
-# ĐƯA TOOL LÊN COOLIFY (NỘI BỘ)
+# ĐƯA TOOL LÊN MÁY CHỦ BẰNG COOLIFY (TUỲ CHỌN — DÀNH CHO AI)
+
+> Chỉ dùng khi người dùng **muốn đưa tool lên mạng cho nhiều người cùng dùng**. Người dùng thường không biết Coolify / Docker:
+> AI đọc file này rồi hướng dẫn **từng bước bằng lời thường** (bấm vào đâu, điền gì), không bảo họ tự đọc file.
+> Người dùng không có máy chủ Coolify → hỏi họ / người quản lý đang dùng dịch vụ gì, đừng tự giả định.
 
 Tool đã có sẵn `Dockerfile` — **không cần viết thêm cấu hình nào**. Chỉ cần điền đúng vài ô trên Coolify.
 

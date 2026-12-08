@@ -11,5 +11,5 @@ Folder này chứa cấu hình của tool và các khoá truy cập (API key).
 Khi tool cần khoá mà chưa có, màn hình sẽ hiện ô **"Cần khoá truy cập"**: dán khoá vào ô, bấm **Lưu** là xong.
 Khoá được ghi vào `config/.env`. Muốn đổi khoá: xoá dòng tương ứng trong `config/.env` (hoặc nhờ AI) rồi tải lại trang để nhập lại.
 
-## 3. Khi deploy lên Coolify
-Trên Coolify tool **không** hiện ô nhập khoá. Khoá điền ở **Environment Variables** của ứng dụng rồi bấm **Restart** — xem `DEPLOY-COOLIFY.md`.
+## 3. (Tuỳ chọn) Khi tool chạy trên máy chủ
+Trên máy chủ tool **không** hiện ô nhập khoá; người quản lý tool thêm khoá vào cấu hình máy chủ rồi khởi động lại. AI sẽ hướng dẫn khi cần.
