@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Excel cho kế toán tự làm bằng AI, không cần code | Streamlit Kit</title>
+<meta name="description" content="Kế toán không biết code vẫn tự làm được tool gộp sổ nhiều chi nhánh, đối chiếu công nợ, tìm hoá đơn trùng, kiểm tra dữ liệu trước khi nộp — chỉ cần mô tả bằng lời cho AI. Có câu mẫu để dán.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/tool-cho-ke-toan.html">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/tools-for-accounting.html">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/tool-cho-ke-toan.html">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/tool-cho-ke-toan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tool Excel cho kế toán tự làm bằng AI, không cần code | Streamlit Kit">
+<meta property="og:description" content="Kế toán không biết code vẫn tự làm được tool gộp sổ nhiều chi nhánh, đối chiếu công nợ, tìm hoá đơn trùng, kiểm tra dữ liệu trước khi nộp — chỉ cần mô tả bằng lời cho AI. Có câu mẫu để dán.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/tool-cho-ke-toan.html">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og-vi.png">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tool này có thay được phần mềm kế toán không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Tool làm phần việc xung quanh phần mềm kế toán: đọc file Excel xuất ra, gộp, đối chiếu, kiểm tra và làm báo cáo. Số liệu chính thức vẫn nằm trong phần mềm kế toán của bạn."}}, {"@type": "Question", "name": "AI có tự biết quy định thuế, chuẩn mực kế toán không?", "acceptedAnswer": {"@type": "Answer", "text": "Không nên để AI tự đoán. Quy tắc trong Streamlit Kit yêu cầu AI tra nguồn chính thức và hỏi lại bạn trước khi dùng công thức hay quy định chuyên môn. Bạn nên nói rõ cách tính hoặc gửi văn bản quy định cho AI."}}, {"@type": "Question", "name": "Dữ liệu sổ sách có bị gửi lên mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Tool chạy trên máy bạn và xử lý file ngay trên máy. Khi nhờ AI làm tool, chỉ đưa file mẫu đã thay số liệu, tên khách hàng bằng dữ liệu giả."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="huong-dan.html">Hướng dẫn</a><a href="./#vi-du">Ví dụ</a><a href="./#hoi-dap">Hỏi đáp</a><a class="lang" hreflang="en" lang="en" href="en/tools-for-accounting.html">English</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">Xem trên GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Streamlit Kit</a> › Tool cho kế toán</div>
+  <h1>Tool Excel cho <em>kế toán</em>, <br>tự làm bằng cách nói với AI</h1>
+  <p class="lead">Gộp sổ nhiều chi nhánh, đối chiếu công nợ, tìm hoá đơn trùng — những việc cuối tháng nào cũng làm tay. Mô tả bằng lời, AI làm ra tool chạy trên máy bạn.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Bắt đầu từ đầu</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 tool kế toán hay làm nhất</h2>
+  <p class="sub">Mỗi tool kèm câu mẫu. Dán cho AI rồi sửa lại cho đúng file của bạn.</p>
+
+  <h3>1. Gộp sổ chi tiết của nhiều chi nhánh</h3>
+  <p>Tải lên cùng lúc nhiều file Excel (mỗi chi nhánh, mỗi tháng một file), tool gộp thành một bảng, tính tổng theo tài khoản và chi nhánh, xuất file tổng hợp.</p>
+  <div class="say">Tôi có file Excel sổ chi tiết của 8 chi nhánh, cùng mẫu cột: Ngày, Số chứng từ, Tài khoản, Diễn giải, Nợ, Có. Làm tool cho tôi tải lên nhiều file, gộp lại, thêm cột Chi nhánh theo tên file, tổng hợp Nợ/Có theo tài khoản và chi nhánh, cho tải file Excel kết quả.</div>
+
+  <h3>2. Đối chiếu công nợ hai bên</h3>
+  <p>So sổ công nợ của bạn với bảng đối chiếu khách hàng gửi về, chỉ ra hoá đơn bên này có mà bên kia không, và chênh lệch số tiền.</p>
+  <div class="say">Làm tool đối chiếu công nợ: tôi tải lên 2 file — sổ công nợ của công ty và bảng khách gửi. Ghép theo số hoá đơn, liệt kê hoá đơn chỉ có ở một bên, hoá đơn lệch số tiền, và tổng chênh lệch.</div>
+
+  <h3>3. Tìm hoá đơn trùng, số liệu bất thường</h3>
+  <p>Quét bảng kê hoá đơn tìm dòng trùng số hoá đơn, trùng mã số thuế cùng số tiền, ngày ngoài kỳ, số âm.</p>
+  <div class="say">Tôi tải lên bảng kê hoá đơn đầu vào. Tool đánh dấu các dòng trùng số hoá đơn + mã số thuế người bán, dòng có ngày ngoài tháng đang chọn, dòng số tiền âm hoặc bằng 0. Hiện bảng các dòng cần xem lại và cho tải về.</div>
+
+  <h3>4. Báo cáo chi phí theo bộ phận có biểu đồ</h3>
+  <p>Từ file chi phí xuất từ phần mềm kế toán, lọc theo tháng, tổng hợp theo bộ phận và khoản mục, vẽ biểu đồ so sánh với tháng trước.</p>
+  <div class="say">Làm tool đọc file chi phí tôi xuất từ phần mềm kế toán, cho chọn tháng, tổng hợp theo bộ phận và khoản mục, vẽ biểu đồ so sánh với tháng trước, xuất báo cáo Excel.</div>
+
+  <div class="note"><p><strong>Công thức, quy định thuế:</strong> nói rõ cách tính hoặc gửi văn bản cho AI. Quy tắc trong khung yêu cầu AI tra nguồn chính thức và hỏi lại bạn, không tự bịa công thức.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>Câu hỏi thường gặp</h2>
+  <details open><summary>Tool này có thay được phần mềm kế toán không?</summary>
+    <p>Không. Tool làm phần việc xung quanh phần mềm kế toán: đọc file Excel xuất ra, gộp, đối chiếu, kiểm tra và làm báo cáo. Số liệu chính thức vẫn nằm trong phần mềm kế toán của bạn.</p></details>
+  <details><summary>AI có tự biết quy định thuế, chuẩn mực kế toán không?</summary>
+    <p>Không nên để AI tự đoán. Quy tắc trong Streamlit Kit yêu cầu AI tra nguồn chính thức và hỏi lại bạn trước khi dùng công thức hay quy định chuyên môn. Bạn nên nói rõ cách tính hoặc gửi văn bản quy định cho AI.</p></details>
+  <details><summary>Dữ liệu sổ sách có bị gửi lên mạng không?</summary>
+    <p>Tool chạy trên máy bạn và xử lý file ngay trên máy. Khi nhờ AI làm tool, chỉ đưa file mẫu đã thay số liệu, tên khách hàng bằng dữ liệu giả.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Làm tool kế toán đầu tiên</h2>
+  <p>Chuẩn bị một công cụ AI viết code và một file Excel mẫu, rồi làm theo hướng dẫn 6 bước.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Xem hướng dẫn</a><a class="btn ghost" href="index.html">Về trang chủ</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Trang chủ</a><a href="huong-dan.html">Hướng dẫn cho người mới</a><a href="tool-cho-ke-toan.html">Tool cho kế toán</a><a href="tool-cho-nhan-su.html">Tool cho nhân sự</a><a href="tool-cho-ban-hang-online.html">Tool cho bán hàng online</a><a class="lang" hreflang="en" lang="en" href="en/tools-for-accounting.html">English</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit là dự án mã nguồn mở độc lập (giấy phép MIT), không phải sản phẩm chính thức của Streamlit hay Snowflake.</p>
+</div></footer>
+</body>
+</html>

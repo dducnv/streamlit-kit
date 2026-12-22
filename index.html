@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tự làm tool cho công việc bằng AI, không cần biết code | Streamlit Kit</title>
+<meta name="description" content="Mô tả bằng lời việc bạn muốn tự động hoá (gộp file Excel, làm báo cáo, tra cứu dữ liệu...), AI làm ra tool web chạy ngay trên máy bạn. Miễn phí, mã nguồn mở, dùng với Claude Code, Cursor, Codex.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tự làm tool cho công việc bằng AI, không cần biết code | Streamlit Kit">
+<meta property="og:description" content="Mô tả bằng lời việc bạn muốn tự động hoá (gộp file Excel, làm báo cáo, tra cứu dữ liệu...), AI làm ra tool web chạy ngay trên máy bạn. Miễn phí, mã nguồn mở, dùng với Claude Code, Cursor, Codex.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og-vi.png">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Streamlit Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "description": "Khung mã nguồn mở giúp người không biết lập trình tự làm tool web cho công việc bằng cách nói chuyện với AI (Claude Code, Cursor, Codex).", "url": "https://dducnv.github.io/streamlit-kit/", "downloadUrl": "https://github.com/dducnv/streamlit-kit", "license": "https://opensource.org/licenses/MIT", "inLanguage": ["vi", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tôi hoàn toàn không biết code, có dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Bạn chỉ mô tả bằng lời tool mình muốn. AI viết code, cài đặt, tự kiểm tra và sửa lỗi. Việc của bạn là mở thư mục bằng công cụ AI, dán câu mẫu, trả lời vài câu hỏi và nháy đúp file run.bat để mở tool."}}, {"@type": "Question", "name": "Làm tool bằng Streamlit Kit có mất tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Streamlit Kit miễn phí và mã nguồn mở (giấy phép MIT). Bạn cần một công cụ AI viết code như Claude Code, Cursor hoặc Codex; các công cụ này thường cần tài khoản trả phí của hãng. Tool làm ra chạy trên máy bạn nên không tốn tiền máy chủ."}}, {"@type": "Question", "name": "Dữ liệu của tôi có bị gửi lên mạng không?", "acceptedAnswer": {"@type": "Answer", "text": "Tool chạy trên máy bạn, file bạn tải vào tool được xử lý ngay trên máy. Chỉ khi tool có tính năng gọi dịch vụ bên ngoài (ví dụ AI viết nội dung) thì phần dữ liệu đó mới được gửi đi; quy tắc trong khung yêu cầu AI hỏi bạn trước khi gửi dữ liệu cá nhân. Khi nhờ AI làm tool, nên đưa file mẫu thay cho dữ liệu thật."}}, {"@type": "Question", "name": "Máy Windows có dùng được không? Có phải cài Python không?", "acceptedAnswer": {"@type": "Answer", "text": "Dùng được trên Windows, macOS và Linux. Không cần cài Python trước: lần đầu nháy đúp run.bat (Windows) hoặc chạy ./run.sh (macOS), khung tự tải đúng bản Python và thư viện."}}, {"@type": "Question", "name": "Khác gì so với nhờ ChatGPT viết code rồi tự chạy?", "acceptedAnswer": {"@type": "Answer", "text": "Khi chat, AI đưa đoạn code và bạn phải tự cài, tự chạy, tự sửa lỗi. Với Streamlit Kit, AI làm việc trực tiếp trong thư mục trên máy bạn theo bộ quy tắc có sẵn: đặt file đúng chỗ, tra tài liệu trước khi gọi dịch vụ, tự chạy kiểm tra từng màn hình và lưu phiên bản sau mỗi tính năng."}}, {"@type": "Question", "name": "Tool đang chạy tốt bị AI sửa hỏng thì làm sao?", "acceptedAnswer": {"@type": "Answer", "text": "Nói với AI: quay lại bản trước. Mỗi lần làm xong một tính năng, AI tự lưu một phiên bản, nên luôn quay lại được bản cũ."}}, {"@type": "Question", "name": "Có chia sẻ tool cho đồng nghiệp dùng được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được. Cách đơn giản là gửi cả thư mục để đồng nghiệp tự chạy trên máy họ. Muốn cả nhóm dùng chung một đường link thì đưa tool lên máy chủ: khung có sẵn Dockerfile và AI hướng dẫn từng bước; khi đó bắt buộc đặt mật khẩu cho tool."}}, {"@type": "Question", "name": "Streamlit Kit làm được loại tool nào?", "acceptedAnswer": {"@type": "Answer", "text": "Các tool có giao diện web đơn giản: tải file lên, xem bảng, lọc, vẽ biểu đồ, tải file kết quả về, gọi dịch vụ AI hoặc API để tạo nội dung, lấy dữ liệu. Không phù hợp để làm ứng dụng điện thoại hay phần mềm lớn cho hàng nghìn người dùng cùng lúc."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="huong-dan.html">Hướng dẫn</a><a href="./#vi-du">Ví dụ</a><a href="./#hoi-dap">Hỏi đáp</a><a class="lang" hreflang="en" lang="en" href="en/">English</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">Xem trên GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Tự làm tool cho công việc <br>bằng cách <em>nói chuyện</em> với AI</h1>
+  <p class="lead">Không cần biết code. Bạn mô tả bằng lời việc muốn tự động hoá — gộp file Excel, làm báo cáo, tra cứu dữ liệu — AI làm ra một tool web chạy ngay trên máy bạn.</p>
+  <div class="btns">
+    <a class="btn primary" href="huong-dan.html">Bắt đầu ngay</a>
+    <a class="btn ghost" href="https://github.com/dducnv/streamlit-kit">Xem mã nguồn</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Bạn có đang mất hàng giờ mỗi tuần cho những việc này?</h2>
+  <p class="sub">Những việc lặp đi lặp lại, làm tay thì lâu và dễ sai — nhưng thuê người viết phần mềm thì quá tốn kém.</p>
+  <div class="grid four">
+    <div class="card"><h3>Gộp hàng chục file Excel</h3><p>Mỗi chi nhánh, mỗi tháng một file. Copy dán từng file rồi tính tổng bằng tay.</p></div>
+    <div class="card"><h3>Làm báo cáo theo mẫu</h3><p>Lọc, tính, vẽ biểu đồ, chỉnh định dạng — tuần nào cũng làm lại từ đầu.</p></div>
+    <div class="card"><h3>Kiểm tra dữ liệu sai, thiếu</h3><p>Dò từng dòng tìm ô trống, số âm, mã trùng trước khi nộp.</p></div>
+    <div class="card"><h3>Viết nội dung hàng loạt</h3><p>Mô tả sản phẩm, email trả lời khách, tóm tắt tài liệu — có AI hỗ trợ nhưng phải dán từng cái.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="cach-hoat-dong"><div class="wrap narrow">
+  <h2>Cách hoạt động</h2>
+  <p class="sub">Bạn nói, AI làm. Không có bước nào phải tự viết code.</p>
+  <ol class="steps">
+    <li><h3>Dán một câu cho công cụ AI</h3>
+      <p>Mở Claude Code, Cursor hoặc Codex trên máy và dán câu mẫu. AI tự tải khung về và hỏi bạn vài câu: tool giúp việc gì, dùng dữ liệu gì, muốn ra kết quả gì.</p>
+      <div class="say">Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong.</div></li>
+    <li><h3>Mô tả tool bằng lời thường</h3>
+      <p>Không cần thuật ngữ. Nói như đang giao việc cho đồng nghiệp.</p>
+      <div class="say">Tôi muốn tải lên các file Excel bán hàng của từng cửa hàng, tool gộp lại, tính doanh thu theo tháng, vẽ biểu đồ và cho tôi tải file tổng hợp về.</div></li>
+    <li><h3>AI xây tool và tự kiểm tra</h3>
+      <p>AI viết code, cài đặt, mở thử từng màn hình, chạy lại phép tính với dữ liệu mẫu rồi mới báo xong. Mỗi tính năng xong đều được lưu thành một phiên bản.</p></li>
+    <li><h3>Nháy đúp để mở tool</h3>
+      <p>Windows: nháy đúp <code>run.bat</code>. macOS: chạy <code>./run.sh</code>. Tool mở trên trình duyệt, dùng như một trang web — nhưng chạy trên máy bạn.</p></li>
+  </ol>
+</div></section>
+
+<section id="vi-du"><div class="wrap">
+  <h2>Tool cho từng công việc</h2>
+  <p class="sub">Vài ví dụ cụ thể, kèm câu mẫu để bạn dán cho AI.</p>
+  <div class="grid">
+    <a class="card" href="tool-cho-ke-toan.html"><h3>Kế toán</h3><p>Gộp sổ chi tiết nhiều chi nhánh, đối chiếu công nợ, tìm hoá đơn trùng.</p><span class="more">Xem ví dụ →</span></a>
+    <a class="card" href="tool-cho-nhan-su.html"><h3>Nhân sự</h3><p>Tổng hợp chấm công, tính ngày phép còn lại, kiểm tra hồ sơ thiếu thông tin.</p><span class="more">Xem ví dụ →</span></a>
+    <a class="card" href="tool-cho-ban-hang-online.html"><h3>Bán hàng online</h3><p>Gộp đơn từ nhiều sàn, tính lãi theo sản phẩm, viết mô tả sản phẩm bằng AI.</p><span class="more">Xem ví dụ →</span></a>
+  </div>
+  <h3>Nghề khác?</h3>
+  <p>Giáo viên tổng hợp điểm, phòng mua hàng so sánh báo giá, marketing tổng hợp số liệu quảng cáo... Nếu chưa biết làm tool gì, cứ nói với AI:</p>
+  <div class="say">Tôi chưa có ý tưởng. Hỏi tôi vài câu về công việc rồi gợi ý tool giúp tôi.</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Vì sao không chỉ hỏi ChatGPT?</h2>
+  <p class="sub">Chat đưa bạn đoạn code. Streamlit Kit cho AI một bộ quy tắc để làm ra tool chạy được thật.</p>
+  <div class="grid">
+    <div class="card"><h3>Không cần cài Python</h3><p>Lần đầu chạy, khung tự tải đúng bản Python và thư viện. Máy nào cũng giống nhau.</p></div>
+    <div class="card"><h3>AI tự kiểm tra trước khi báo xong</h3><p>Mở thử từng màn hình, soát lỗi hay gặp, chạy lại phép tính với dữ liệu mẫu.</p></div>
+    <div class="card"><h3>Không bịa công thức</h3><p>AI phải tra tài liệu chính thức trước khi dùng dịch vụ hay quy định chuyên môn, và hỏi lại bạn.</p></div>
+    <div class="card"><h3>Hỏng thì quay lại</h3><p>Mỗi tính năng xong đều lưu phiên bản. Nói "quay lại bản trước" là xong.</p></div>
+    <div class="card"><h3>Khoá truy cập an toàn</h3><p>Tool cần API key thì hiện ô để dán và nút Lưu. Không phải mở file cấu hình, khoá không lên mạng.</p></div>
+    <div class="card"><h3>Tiếng Việt từ đầu đến cuối</h3><p>AI trả lời bằng tiếng Việt, giao diện tool cũng bằng tiếng Việt, dùng đúng từ ngữ nghề của bạn.</p></div>
+  </div>
+</div></section>
+
+<section id="hoi-dap"><div class="wrap narrow">
+  <h2>Câu hỏi thường gặp</h2>
+  <details open><summary>Tôi hoàn toàn không biết code, có dùng được không?</summary>
+    <p>Có. Bạn chỉ mô tả bằng lời tool mình muốn. AI viết code, cài đặt, tự kiểm tra và sửa lỗi. Việc của bạn là mở thư mục bằng công cụ AI, dán câu mẫu, trả lời vài câu hỏi và nháy đúp file <code>run.bat</code> để mở tool. Xem <a href="huong-dan.html">hướng dẫn từng bước</a>.</p></details>
+  <details><summary>Làm tool bằng Streamlit Kit có mất tiền không?</summary>
+    <p>Streamlit Kit miễn phí và mã nguồn mở (giấy phép MIT). Bạn cần một công cụ AI viết code như Claude Code, Cursor hoặc Codex; các công cụ này thường cần tài khoản trả phí của hãng. Tool làm ra chạy trên máy bạn nên không tốn tiền máy chủ.</p></details>
+  <details><summary>Dữ liệu của tôi có bị gửi lên mạng không?</summary>
+    <p>Tool chạy trên máy bạn, file bạn tải vào tool được xử lý ngay trên máy. Chỉ khi tool có tính năng gọi dịch vụ bên ngoài (ví dụ AI viết nội dung) thì phần dữ liệu đó mới được gửi đi; quy tắc trong khung yêu cầu AI hỏi bạn trước khi gửi dữ liệu cá nhân. Khi nhờ AI làm tool, nên đưa file mẫu thay cho dữ liệu thật.</p></details>
+  <details><summary>Máy Windows có dùng được không? Có phải cài Python không?</summary>
+    <p>Dùng được trên Windows, macOS và Linux. Không cần cài Python trước: lần đầu nháy đúp <code>run.bat</code> (Windows) hoặc chạy <code>./run.sh</code> (macOS), khung tự tải đúng bản Python và thư viện.</p></details>
+  <details><summary>Khác gì so với nhờ ChatGPT viết code rồi tự chạy?</summary>
+    <p>Khi chat, AI đưa đoạn code và bạn phải tự cài, tự chạy, tự sửa lỗi. Với Streamlit Kit, AI làm việc trực tiếp trong thư mục trên máy bạn theo bộ quy tắc có sẵn: đặt file đúng chỗ, tra tài liệu trước khi gọi dịch vụ, tự chạy kiểm tra từng màn hình và lưu phiên bản sau mỗi tính năng.</p></details>
+  <details><summary>Tool đang chạy tốt bị AI sửa hỏng thì làm sao?</summary>
+    <p>Nói với AI: <em>"quay lại bản trước"</em>. Mỗi lần làm xong một tính năng, AI tự lưu một phiên bản, nên luôn quay lại được bản cũ.</p></details>
+  <details><summary>Có chia sẻ tool cho đồng nghiệp dùng được không?</summary>
+    <p>Được. Cách đơn giản là gửi cả thư mục để đồng nghiệp tự chạy trên máy họ. Muốn cả nhóm dùng chung một đường link thì đưa tool lên máy chủ: khung có sẵn Dockerfile và AI hướng dẫn từng bước; khi đó bắt buộc đặt mật khẩu cho tool.</p></details>
+  <details><summary>Streamlit Kit làm được loại tool nào?</summary>
+    <p>Các tool có giao diện web đơn giản: tải file lên, xem bảng, lọc, vẽ biểu đồ, tải file kết quả về, gọi dịch vụ AI hoặc API để tạo nội dung, lấy dữ liệu. Không phù hợp để làm ứng dụng điện thoại hay phần mềm lớn cho hàng nghìn người dùng cùng lúc.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Làm tool đầu tiên của bạn hôm nay</h2>
+  <p>Chuẩn bị một công cụ AI viết code, rồi làm theo hướng dẫn. Lần đầu thường mất 15–30 phút.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Xem hướng dẫn từng bước</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Trang chủ</a><a href="huong-dan.html">Hướng dẫn cho người mới</a><a href="tool-cho-ke-toan.html">Tool cho kế toán</a><a href="tool-cho-nhan-su.html">Tool cho nhân sự</a><a href="tool-cho-ban-hang-online.html">Tool cho bán hàng online</a><a class="lang" hreflang="en" lang="en" href="en/">English</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit là dự án mã nguồn mở độc lập (giấy phép MIT), không phải sản phẩm chính thức của Streamlit hay Snowflake.</p>
+</div></footer>
+</body>
+</html>

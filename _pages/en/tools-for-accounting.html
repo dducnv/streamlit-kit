@@ -1,0 +1,67 @@
+<!--meta
+{
+  "key": "accounting",
+  "title": "Build Excel tools for accounting with AI, no code | Streamlit Kit",
+  "description": "Accountants who can't code can still build tools to merge branch ledgers, reconcile receivables, flag duplicate invoices and check data before closing — just describe them to an AI. Copy-paste prompts included.",
+  "out": "en/tools-for-accounting.html",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Can these tools replace my accounting software?",
+         "acceptedAnswer": {"@type": "Answer", "text": "No. They handle the work around your accounting software: reading its Excel exports, merging, reconciling, checking and reporting. Your official books stay in your accounting software."}},
+        {"@type": "Question", "name": "Does the AI know tax rules and accounting standards?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Don't let it guess. Streamlit Kit's rules require the AI to check official sources and confirm with you before using any professional formula or regulation. Spell out the calculation or send the AI the regulation."}},
+        {"@type": "Question", "name": "Is my ledger data sent anywhere?",
+         "acceptedAnswer": {"@type": "Answer", "text": "The tool runs on your computer and processes files locally. While building, give the AI only sample files with fake amounts and customer names."}}
+      ]
+    }
+  ]
+}
+-->
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="./">Streamlit Kit</a> › Tools for accountants</div>
+  <h1>Excel tools for <em>accountants</em>, <br>built by talking to AI</h1>
+  <p class="lead">Merge branch ledgers, reconcile receivables, flag duplicate invoices — the month-end chores you do by hand. Describe them in plain words and the AI builds a tool that runs on your computer.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Start from scratch</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 popular accounting tools</h2>
+  <p class="sub">Each comes with a prompt. Paste it to the AI and adjust it to your files.</p>
+
+  <h3>1. Merge ledgers from several branches</h3>
+  <p>Upload many Excel files at once (one per branch or month); the tool merges them, totals by account and branch, and exports a summary.</p>
+  <div class="say">I have Excel general-ledger detail files from 8 branches with the same columns: Date, Voucher No, Account, Description, Debit, Credit. Build a tool that lets me upload many files, merges them, adds a Branch column from the file name, totals Debit/Credit by account and branch, and lets me download the result as Excel.</div>
+
+  <h3>2. Reconcile receivables with a customer statement</h3>
+  <p>Compare your receivables ledger with the statement a customer sends back; list invoices missing on either side and amount differences.</p>
+  <div class="say">Build a reconciliation tool: I upload two files — our receivables ledger and the customer's statement. Match by invoice number, list invoices that appear on only one side, invoices with different amounts, and the total difference.</div>
+
+  <h3>3. Flag duplicate invoices and odd entries</h3>
+  <p>Scan an invoice register for repeated invoice numbers, same supplier tax ID with the same amount, dates outside the period, negative amounts.</p>
+  <div class="say">I upload the purchase invoice register. Flag rows with the same invoice number and supplier tax ID, rows dated outside the selected month, and rows with zero or negative amounts. Show the rows to review and let me download them.</div>
+
+  <h3>4. Department expense report with charts</h3>
+  <p>From the expense export of your accounting software, filter by month, total by department and expense type, and chart it against last month.</p>
+  <div class="say">Build a tool that reads the expense file I export from our accounting software, lets me pick a month, totals by department and expense type, charts it against last month and exports an Excel report.</div>
+
+  <div class="note"><p><strong>Formulas and tax rules:</strong> spell out the calculation or send the document. The kit's rules make the AI check official sources and confirm with you instead of inventing formulas.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>FAQ</h2>
+  <details open><summary>Can these tools replace my accounting software?</summary>
+    <p>No. They handle the work around your accounting software: reading its Excel exports, merging, reconciling, checking and reporting. Your official books stay in your accounting software.</p></details>
+  <details><summary>Does the AI know tax rules and accounting standards?</summary>
+    <p>Don't let it guess. Streamlit Kit's rules require the AI to check official sources and confirm with you before using any professional formula or regulation. Spell out the calculation or send the AI the regulation.</p></details>
+  <details><summary>Is my ledger data sent anywhere?</summary>
+    <p>The tool runs on your computer and processes files locally. While building, give the AI only sample files with fake amounts and customer names.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Build your first accounting tool</h2>
+  <p>Get an AI coding agent and one sample Excel file, then follow the 6-step guide.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Read the guide</a><a class="btn ghost" href="./">Home</a></div>
+</div></section>

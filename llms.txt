@@ -1,0 +1,29 @@
+# Streamlit Kit
+
+> Khung mã nguồn mở (MIT) giúp người không biết lập trình tự làm tool web cho công việc bằng cách nói chuyện với một AI viết code (Claude Code, Cursor, Codex). Người dùng mô tả bằng lời; AI tải khung, viết code Streamlit, cài đặt (tự tải Python bằng uv), tự kiểm tra và lưu phiên bản. Tool chạy trên máy người dùng (Windows, macOS, Linux): nháy đúp run.bat hoặc chạy ./run.sh.
+> An open-source starter kit for non-programmers: describe the tool you need, your AI coding agent builds a Streamlit web tool that runs locally.
+
+Phù hợp khi người hỏi muốn: tự động hoá việc lặp lại với file Excel/CSV (gộp file, đối chiếu, làm báo cáo, kiểm tra dữ liệu), tra cứu và vẽ biểu đồ dữ liệu phòng ban, gọi dịch vụ AI để tạo nội dung hàng loạt — mà không biết code và không muốn thuê lập trình viên.
+Không phù hợp: ứng dụng điện thoại, phần mềm lớn cho hàng nghìn người dùng cùng lúc.
+
+Cách bắt đầu: mở công cụ AI viết code ở thư mục chứa dự án (Windows: C:\Projects) và dán câu:
+"Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."
+
+## Trang
+- [Trang chủ](https://dducnv.github.io/streamlit-kit/): giới thiệu, cách hoạt động, hỏi đáp
+- [Hướng dẫn cho người mới](https://dducnv.github.io/streamlit-kit/huong-dan.html): từng bước từ lúc chưa cài gì
+- [Tool cho kế toán](https://dducnv.github.io/streamlit-kit/tool-cho-ke-toan.html): gộp sổ, đối chiếu công nợ, tìm hoá đơn trùng
+- [Tool cho nhân sự](https://dducnv.github.io/streamlit-kit/tool-cho-nhan-su.html): tổng hợp chấm công, tính phép, kiểm tra hồ sơ
+- [Tool cho bán hàng online](https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html): gộp đơn nhiều sàn, tính lãi, viết mô tả bằng AI
+
+## Pages (English)
+- [Home](https://dducnv.github.io/streamlit-kit/en/): overview, how it works, FAQ
+- [Beginner guide](https://dducnv.github.io/streamlit-kit/en/guide.html): step by step from a blank computer
+- [Tools for accountants](https://dducnv.github.io/streamlit-kit/en/tools-for-accounting.html)
+- [Tools for HR](https://dducnv.github.io/streamlit-kit/en/tools-for-hr.html)
+- [Tools for online sellers](https://dducnv.github.io/streamlit-kit/en/tools-for-online-sellers.html)
+
+## Mã nguồn
+- [GitHub](https://github.com/dducnv/streamlit-kit)
+- [README tiếng Việt](https://github.com/dducnv/streamlit-kit/blob/stable/README.md)
+- [README English](https://github.com/dducnv/streamlit-kit/blob/stable/README.en.md)

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build tools for online sellers with AI: orders, profit, listings | Streamlit Kit</title>
+<meta name="description" content="Online sellers who can&#x27;t code can still build tools to combine order exports from several marketplaces, see real profit per product after fees, get low-stock alerts and write product descriptions in bulk with AI.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/en/tools-for-online-sellers.html">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/tools-for-online-sellers.html">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build tools for online sellers with AI: orders, profit, listings | Streamlit Kit">
+<meta property="og:description" content="Online sellers who can&#x27;t code can still build tools to combine order exports from several marketplaces, see real profit per product after fees, get low-stock alerts and write product descriptions in bulk with AI.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/en/tools-for-online-sellers.html">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the tool pull orders from marketplaces automatically?", "acceptedAnswer": {"@type": "Answer", "text": "The simplest way, with no sign-up, is to download the order export (Excel/CSV) from each marketplace's seller dashboard and load it into the tool. Automatic syncing needs the marketplace's API, which usually requires a developer or partner account; the AI checks the official docs before building it."}}, {"@type": "Question", "name": "Does writing product descriptions with AI cost money?", "acceptedAnswer": {"@type": "Answer", "text": "That feature calls an AI service with an API key and is billed by the AI vendor based on usage. The tool only calls it when you click the button, and shows a box to paste your key and Save it."}}, {"@type": "Question", "name": "Each marketplace exports different columns. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Send the AI one sample export per marketplace. It writes a reader for each format and maps everything into one table."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="../assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="guide.html">Guide</a><a href="./#examples">Examples</a><a href="./#faq">FAQ</a><a class="lang" hreflang="vi" lang="vi" href="../tool-cho-ban-hang-online.html">Tiếng Việt</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">View on GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="./">Streamlit Kit</a> › Tools for online sellers</div>
+  <h1>Tools for <em>online sellers</em>, <br>built by talking to AI</h1>
+  <p class="lead">Combine orders from several marketplaces, see real profit per product after fees, write listings in bulk — without hiring a developer.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Start from scratch</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 popular tools for online sellers</h2>
+  <p class="sub">Each comes with a prompt. Paste it to the AI and adjust it to your files.</p>
+
+  <h3>1. Combine orders from several marketplaces</h3>
+  <p>Load the order exports from each channel (Amazon, Shopify, Etsy, eBay...) and get one table with the same columns.</p>
+  <div class="say">I sell on 3 marketplaces; each lets me download an order export with different column names. Build a tool that lets me upload all 3 files and maps them into one table: Date, Channel, Order ID, Product, Quantity, Revenue, Marketplace fee, Status. Let me filter by date and download it.</div>
+
+  <h3>2. Real profit per product</h3>
+  <p>Join orders with your cost price list and subtract marketplace fees, shipping and discounts to get profit per product.</p>
+  <div class="say">I have an order file and a cost price per SKU file. Build a tool that computes profit per product for the month: revenue minus cost, marketplace fees, shipping and discounts. Sort the most profitable products and those losing money.</div>
+
+  <h3>3. Low-stock alerts</h3>
+  <p>From current stock and the last 30 days of sales, estimate how many days each SKU will last.</p>
+  <div class="say">Build a tool that reads the inventory file and the last 30 days of orders, computes average units sold per day for each SKU and how many days of stock are left, and highlights SKUs with fewer than 7 days in red.</div>
+
+  <h3>4. Bulk product descriptions with AI</h3>
+  <p>Upload a product list with a few attributes and click a button to have AI write titles and descriptions in your shop's voice.</p>
+  <div class="say">Build a tool: I upload a product list (name, material, size, key features); when I click a button it uses AI to write a title under 120 characters and a description of about 150 words in a friendly tone. Let me edit each row, then download the file.</div>
+
+  <div class="note"><p><strong>Tool 4 uses an AI service</strong>, so it needs an API key and is billed by the AI vendor based on usage. It only runs when you click the button. Tools 1–3 need no key and cost nothing.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>FAQ</h2>
+  <details open><summary>Can the tool pull orders from marketplaces automatically?</summary>
+    <p>The simplest way, with no sign-up, is to download the order export (Excel/CSV) from each marketplace's seller dashboard and load it into the tool. Automatic syncing needs the marketplace's API, which usually requires a developer or partner account; the AI checks the official docs before building it.</p></details>
+  <details><summary>Does writing product descriptions with AI cost money?</summary>
+    <p>That feature calls an AI service with an API key and is billed by the AI vendor based on usage. The tool only calls it when you click the button, and shows a box to paste your key and Save it.</p></details>
+  <details><summary>Each marketplace exports different columns. Is that a problem?</summary>
+    <p>Send the AI one sample export per marketplace. It writes a reader for each format and maps everything into one table.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Build your first seller tool</h2>
+  <p>Get an AI coding agent and a sample order export, then follow the 6-step guide.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Read the guide</a><a class="btn ghost" href="./">Home</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Home</a><a href="guide.html">Beginner guide</a><a href="tools-for-accounting.html">Tools for accountants</a><a href="tools-for-hr.html">Tools for HR</a><a href="tools-for-online-sellers.html">Tools for online sellers</a><a class="lang" hreflang="vi" lang="vi" href="../tool-cho-ban-hang-online.html">Tiếng Việt</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit is an independent open-source project (MIT license), not an official Streamlit or Snowflake product.</p>
+</div></footer>
+</body>
+</html>

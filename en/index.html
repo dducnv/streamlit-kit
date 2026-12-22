@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own work tools with AI, no coding needed | Streamlit Kit</title>
+<meta name="description" content="Describe the tool you need in plain words (merge Excel files, build reports, clean data) and your AI coding agent builds a web tool that runs on your computer. Free, open source, works with Claude Code, Cursor and Codex.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/en/">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build your own work tools with AI, no coding needed | Streamlit Kit">
+<meta property="og:description" content="Describe the tool you need in plain words (merge Excel files, build reports, clean data) and your AI coding agent builds a web tool that runs on your computer. Free, open source, works with Claude Code, Cursor and Codex.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/en/">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Streamlit Kit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "description": "An open-source starter kit that lets non-programmers build web tools for their work by talking to an AI coding agent (Claude Code, Cursor, Codex).", "url": "https://dducnv.github.io/streamlit-kit/en/", "downloadUrl": "https://github.com/dducnv/streamlit-kit", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use it if I have never written code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You describe the tool in plain words; the AI agent writes the code, installs everything, tests it and fixes errors. You open a folder in your AI tool, paste one sentence, answer a few questions and double-click run.bat to open the tool."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Streamlit Kit is free and open source (MIT). You need an AI coding agent such as Claude Code, Cursor or Codex, which usually requires a paid account with that vendor. Tools run on your own computer, so there are no server costs."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Tools run locally and process files on your machine. Data is only sent out if a tool calls an external service (for example an AI writing feature), and the kit's rules require the agent to ask before sending personal data. Give the agent sample files, not real data, while building."}}, {"@type": "Question", "name": "Do I need to install Python?", "acceptedAnswer": {"@type": "Answer", "text": "No. The first time you double-click run.bat (Windows) or run ./run.sh (macOS), the kit downloads the right Python version and libraries by itself."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="../assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="guide.html">Guide</a><a href="./#examples">Examples</a><a href="./#faq">FAQ</a><a class="lang" hreflang="vi" lang="vi" href="../">Tiếng Việt</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">View on GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Build your own work tools <br>just by <em>talking</em> to AI</h1>
+  <p class="lead">No coding needed. Describe the chore you want automated — merging Excel files, monthly reports, data checks — and your AI agent builds a web tool that runs on your computer.</p>
+  <div class="btns">
+    <a class="btn primary" href="guide.html">Get started</a>
+    <a class="btn ghost" href="https://github.com/dducnv/streamlit-kit">View on GitHub</a>
+  </div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap narrow">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Paste one sentence into your AI tool</h3>
+      <p>Open Claude Code, Cursor or Codex in a projects folder (on Windows, use <code>C:\Projects</code>, not OneDrive) and paste:</p>
+      <div class="say">Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, download it into a folder with that name, then follow AGENTS.md inside.</div></li>
+    <li><h3>Describe the tool in plain words</h3>
+      <div class="say">I want to upload the sales Excel files from each store, merge them, total revenue by month, draw a chart and download the combined file.</div></li>
+    <li><h3>The agent builds and checks it</h3>
+      <p>It writes the code, installs everything, opens every screen and re-runs calculations on sample data before saying it's done. Every finished feature is saved as a version you can roll back to.</p></li>
+    <li><h3>Double-click to open</h3>
+      <p>Windows: double-click <code>run.bat</code>. macOS: run <code>./run.sh</code>. The tool opens in your browser.</p></li>
+  </ol>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <h2>What people build</h2>
+  <div class="grid four">
+    <a class="card" href="tools-for-accounting.html"><h3>Accounting</h3><p>Merge ledgers from several branches, reconcile receivables, flag duplicate invoices.</p><span class="more">See examples →</span></a>
+    <a class="card" href="tools-for-hr.html"><h3>HR</h3><p>Summarise time-clock exports, compute remaining leave, find incomplete employee records.</p><span class="more">See examples →</span></a>
+    <a class="card" href="tools-for-online-sellers.html"><h3>Online sellers</h3><p>Combine orders from several marketplaces, real profit per product, low-stock alerts.</p><span class="more">See examples →</span></a>
+    <div class="card"><h3>Content with AI</h3><p>Bulk product descriptions, email replies, document summaries — at the click of a button.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap narrow">
+  <h2>FAQ</h2>
+  <details open><summary>Can I use it if I have never written code?</summary>
+    <p>Yes. You describe the tool in plain words; the AI agent writes the code, installs everything, tests it and fixes errors. You open a folder in your AI tool, paste one sentence, answer a few questions and double-click <code>run.bat</code> to open the tool.</p></details>
+  <details><summary>Is it free?</summary>
+    <p>Streamlit Kit is free and open source (MIT). You need an AI coding agent such as Claude Code, Cursor or Codex, which usually requires a paid account with that vendor. Tools run on your own computer, so there are no server costs.</p></details>
+  <details><summary>Does my data leave my computer?</summary>
+    <p>Tools run locally and process files on your machine. Data is only sent out if a tool calls an external service (for example an AI writing feature), and the kit's rules require the agent to ask before sending personal data. Give the agent sample files, not real data, while building.</p></details>
+  <details><summary>Do I need to install Python?</summary>
+    <p>No. The first time you double-click <code>run.bat</code> (Windows) or run <code>./run.sh</code> (macOS), the kit downloads the right Python version and libraries by itself.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Build your first tool today</h2>
+  <p>The agent rules are written in Vietnamese, but AI agents read them fine and reply in your language.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Read the step-by-step guide</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Home</a><a href="guide.html">Beginner guide</a><a href="tools-for-accounting.html">Tools for accountants</a><a href="tools-for-hr.html">Tools for HR</a><a href="tools-for-online-sellers.html">Tools for online sellers</a><a class="lang" hreflang="vi" lang="vi" href="../">Tiếng Việt</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit is an independent open-source project (MIT license), not an official Streamlit or Snowflake product.</p>
+</div></footer>
+</body>
+</html>

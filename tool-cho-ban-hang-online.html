@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool gộp đơn, tính lãi cho bán hàng online tự làm bằng AI | Streamlit Kit</title>
+<meta name="description" content="Người bán hàng online không biết code vẫn tự làm được tool gộp file đơn hàng từ nhiều sàn, tính lãi thật theo sản phẩm, cảnh báo sắp hết hàng, viết mô tả sản phẩm hàng loạt bằng AI.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/tools-for-online-sellers.html">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tool gộp đơn, tính lãi cho bán hàng online tự làm bằng AI | Streamlit Kit">
+<meta property="og:description" content="Người bán hàng online không biết code vẫn tự làm được tool gộp file đơn hàng từ nhiều sàn, tính lãi thật theo sản phẩm, cảnh báo sắp hết hàng, viết mô tả sản phẩm hàng loạt bằng AI.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/tool-cho-ban-hang-online.html">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og-vi.png">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tool có tự lấy đơn hàng từ các sàn không?", "acceptedAnswer": {"@type": "Answer", "text": "Cách đơn giản và không cần đăng ký gì là tải file đơn hàng (Excel) từ trang quản lý của từng sàn rồi đưa vào tool. Lấy tự động cần API của sàn, thường phải đăng ký tài khoản đối tác; AI sẽ tra tài liệu chính thức của sàn trước khi làm."}}, {"@type": "Question", "name": "Viết mô tả sản phẩm bằng AI có tốn tiền không?", "acceptedAnswer": {"@type": "Answer", "text": "Phần đó gọi dịch vụ AI qua khoá truy cập (API key) và tính tiền theo lượng dùng của hãng AI. Tool chỉ gọi khi bạn bấm nút, và hiện ô để bạn dán khoá rồi bấm Lưu."}}, {"@type": "Question", "name": "Mỗi sàn xuất file một kiểu cột khác nhau thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gửi cho AI một file mẫu của mỗi sàn. AI viết phần đọc riêng cho từng kiểu file rồi đưa về chung một bảng."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="huong-dan.html">Hướng dẫn</a><a href="./#vi-du">Ví dụ</a><a href="./#hoi-dap">Hỏi đáp</a><a class="lang" hreflang="en" lang="en" href="en/tools-for-online-sellers.html">English</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">Xem trên GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Streamlit Kit</a> › Tool cho bán hàng online</div>
+  <h1>Tool cho người <em>bán hàng online</em>, <br>tự làm bằng cách nói với AI</h1>
+  <p class="lead">Gộp đơn từ nhiều sàn, biết lãi thật của từng sản phẩm sau phí, viết mô tả hàng loạt — không cần thuê lập trình viên.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Bắt đầu từ đầu</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 tool bán hàng online hay làm nhất</h2>
+  <p class="sub">Mỗi tool kèm câu mẫu. Dán cho AI rồi sửa lại cho đúng file của bạn.</p>
+
+  <h3>1. Gộp đơn hàng từ nhiều sàn</h3>
+  <p>Tải file đơn hàng xuất từ từng sàn (Shopee, TikTok Shop, Lazada...) và website, tool đưa về một bảng chung với cùng tên cột.</p>
+  <div class="say">Tôi bán trên 3 sàn, mỗi sàn cho tải file Excel đơn hàng với tên cột khác nhau. Làm tool cho tôi tải lên cả 3 file, đưa về một bảng chung: Ngày, Sàn, Mã đơn, Sản phẩm, Số lượng, Doanh thu, Phí sàn, Trạng thái. Cho lọc theo ngày và tải về.</div>
+
+  <h3>2. Tính lãi thật theo từng sản phẩm</h3>
+  <p>Ghép đơn hàng với bảng giá vốn, trừ phí sàn, phí vận chuyển, mã giảm giá để ra lãi từng sản phẩm.</p>
+  <div class="say">Tôi có file đơn hàng và file giá vốn từng mã sản phẩm. Làm tool tính lãi theo từng sản phẩm trong tháng: doanh thu trừ giá vốn, phí sàn, phí vận chuyển và giảm giá. Sắp xếp sản phẩm lãi nhiều nhất và sản phẩm đang lỗ.</div>
+
+  <h3>3. Cảnh báo sắp hết hàng</h3>
+  <p>Từ tồn kho hiện tại và tốc độ bán 30 ngày gần nhất, ước tính mỗi mã còn bán được bao nhiêu ngày.</p>
+  <div class="say">Làm tool đọc file tồn kho và file đơn hàng 30 ngày gần nhất, tính mỗi mã sản phẩm bán trung bình bao nhiêu cái một ngày, còn đủ bán bao nhiêu ngày, tô đỏ các mã còn dưới 7 ngày.</div>
+
+  <h3>4. Viết mô tả sản phẩm hàng loạt bằng AI</h3>
+  <p>Tải lên danh sách sản phẩm với vài đặc điểm, bấm nút để AI viết tiêu đề và mô tả theo giọng văn của shop.</p>
+  <div class="say">Làm tool: tôi tải lên file danh sách sản phẩm (tên, chất liệu, kích thước, điểm nổi bật), bấm nút thì dùng AI viết tiêu đề dưới 120 ký tự và mô tả khoảng 150 chữ, giọng thân thiện. Cho sửa từng dòng rồi tải file về.</div>
+
+  <div class="note"><p><strong>Tool số 4 dùng dịch vụ AI</strong> nên cần khoá truy cập (API key) và tính tiền theo lượng dùng của hãng AI. Tool chỉ gọi khi bạn bấm nút. Các tool 1–3 không cần khoá, không tốn phí.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>Câu hỏi thường gặp</h2>
+  <details open><summary>Tool có tự lấy đơn hàng từ các sàn không?</summary>
+    <p>Cách đơn giản và không cần đăng ký gì là tải file đơn hàng (Excel) từ trang quản lý của từng sàn rồi đưa vào tool. Lấy tự động cần API của sàn, thường phải đăng ký tài khoản đối tác; AI sẽ tra tài liệu chính thức của sàn trước khi làm.</p></details>
+  <details><summary>Viết mô tả sản phẩm bằng AI có tốn tiền không?</summary>
+    <p>Phần đó gọi dịch vụ AI qua khoá truy cập (API key) và tính tiền theo lượng dùng của hãng AI. Tool chỉ gọi khi bạn bấm nút, và hiện ô để bạn dán khoá rồi bấm Lưu.</p></details>
+  <details><summary>Mỗi sàn xuất file một kiểu cột khác nhau thì sao?</summary>
+    <p>Gửi cho AI một file mẫu của mỗi sàn. AI viết phần đọc riêng cho từng kiểu file rồi đưa về chung một bảng.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Làm tool bán hàng đầu tiên</h2>
+  <p>Chuẩn bị một công cụ AI viết code và file đơn hàng mẫu, rồi làm theo hướng dẫn 6 bước.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Xem hướng dẫn</a><a class="btn ghost" href="index.html">Về trang chủ</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Trang chủ</a><a href="huong-dan.html">Hướng dẫn cho người mới</a><a href="tool-cho-ke-toan.html">Tool cho kế toán</a><a href="tool-cho-nhan-su.html">Tool cho nhân sự</a><a href="tool-cho-ban-hang-online.html">Tool cho bán hàng online</a><a class="lang" hreflang="en" lang="en" href="en/tools-for-online-sellers.html">English</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit là dự án mã nguồn mở độc lập (giấy phép MIT), không phải sản phẩm chính thức của Streamlit hay Snowflake.</p>
+</div></footer>
+</body>
+</html>

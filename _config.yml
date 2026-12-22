@@ -1,0 +1,4 @@
+# GitHub Pages: trang là HTML tĩnh dựng sẵn bằng _build.py, Jekyll chỉ chép file.
+# File / thư mục bắt đầu bằng "_" (như _pages, _marketing, _build.py) không được đưa lên web.
+exclude:
+  - README.md

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build your own tools with AI when you can&#x27;t code | Streamlit Kit</title>
+<meta name="description" content="A step-by-step beginner guide: pick an AI coding agent, download Streamlit Kit, describe your tool in plain words, open it on Windows or macOS, fix errors and roll back versions.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/en/guide.html">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/guide.html">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/huong-dan.html">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/huong-dan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to build your own tools with AI when you can&#x27;t code | Streamlit Kit">
+<meta property="og:description" content="A step-by-step beginner guide: pick an AI coding agent, download Streamlit Kit, describe your tool in plain words, open it on Windows or macOS, fix errors and roll back versions.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/en/guide.html">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Build a work tool with AI without knowing how to code", "inLanguage": "en", "tool": [{"@type": "HowToTool", "name": "An AI coding agent: Claude Code, Cursor or Codex"}], "step": [{"@type": "HowToStep", "name": "Get an AI coding agent", "text": "Install an AI coding agent that works with folders on your computer — Claude Code, Cursor or Codex — and sign in."}, {"@type": "HowToStep", "name": "Create a projects folder", "text": "On Windows create C:\\Projects, outside OneDrive and Desktop. On macOS any folder works."}, {"@type": "HowToStep", "name": "Ask the AI to create a new tool", "text": "Open the AI tool in that folder and paste: Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, download it into a folder with that name, then follow AGENTS.md inside."}, {"@type": "HowToStep", "name": "Describe the tool", "text": "Tell the AI what the tool should help with, what data it uses and what result you want. The AI writes the code, installs everything and checks its own work."}, {"@type": "HowToStep", "name": "Open the tool", "text": "Windows: double-click run.bat in the tool folder. macOS: run ./run.sh. The tool opens in your browser."}, {"@type": "HowToStep", "name": "Change and extend it", "text": "Open the AI tool inside the tool folder and describe the change. If something breaks, ask it to go back to the previous version."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="../assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="guide.html">Guide</a><a href="./#examples">Examples</a><a href="./#faq">FAQ</a><a class="lang" hreflang="vi" lang="vi" href="../huong-dan.html">Tiếng Việt</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">View on GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="./">Streamlit Kit</a> › Beginner guide</div>
+  <h1>Build tools with AI <br>when <em>you can't code</em></h1>
+  <p class="lead">Step by step, from a blank computer to your first working tool. The first time usually takes 15–30 minutes.</p>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>What you need</h2>
+  <ul>
+    <li>A <strong>Windows 10/11</strong> or <strong>macOS</strong> computer with internet access.</li>
+    <li>An <strong>AI coding agent</strong> that works directly with folders on your computer (not a regular chat page). Pick one:</li>
+  </ul>
+  <table>
+    <tr><th>Tool</th><th>Good for</th><th>Where</th></tr>
+    <tr><td><strong>Claude Code</strong></td><td>People who want to type a request and let the AI do everything. Has a desktop app.</td><td><a href="https://claude.com/product/claude-code" rel="nofollow">claude.com</a></td></tr>
+    <tr><td><strong>Cursor</strong></td><td>People who like to see the files while the AI works.</td><td><a href="https://cursor.com" rel="nofollow">cursor.com</a></td></tr>
+    <tr><td><strong>Codex</strong></td><td>People who already use ChatGPT.</td><td><a href="https://openai.com/codex/" rel="nofollow">openai.com/codex</a></td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:15px">These usually require a paid account with the vendor; check their pricing pages. Streamlit Kit itself is free.</p>
+  <div class="note"><p><strong>Windows:</strong> installing <a href="https://git-scm.com/downloads/win" rel="nofollow">Git</a> is recommended (click Next until done). It lets your tool save versions and receive kit updates. You can skip it — the AI will guide you when needed.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>Build your first tool</h2>
+  <ol class="steps">
+    <li><h3>Create a projects folder</h3>
+      <p><strong>Windows:</strong> create <code>C:\Projects</code>. Avoid Desktop, Documents and OneDrive — synced folders often break installs.<br><strong>macOS:</strong> any folder works.</p></li>
+    <li><h3>Open your AI tool in that folder</h3>
+      <p>Claude Code, Cursor and Codex all let you pick a working folder (usually <em>Open Folder</em>). Choose the one you just created.</p></li>
+    <li><h3>Ask the AI to create a new tool</h3>
+      <p>Paste this exactly:</p>
+      <div class="say">Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, download it into a folder with that name, then follow AGENTS.md inside.</div>
+      <p>The AI asks for a name, downloads the kit into its own folder and sets everything up. If it asks permission to run a command, read it and approve.</p></li>
+    <li><h3>Describe the tool in plain words</h3>
+      <p>The AI only needs three things: <strong>what the tool helps with</strong>, <strong>what data it uses</strong> (typed in, Excel files, links...) and <strong>what you want out</strong> (a table, a chart, a file to download...).</p>
+      <div class="say">I want to upload an Excel list of orders; the tool totals the amount per customer, charts the top 10 customers and lets me download the result.</div>
+      <p>The AI may ask a few follow-up questions. Answer in plain words.</p></li>
+    <li><h3>Open the tool</h3>
+      <p>When the AI says it's done, go to the tool folder:<br><strong>Windows:</strong> double-click <code>run.bat</code>.<br><strong>macOS:</strong> open Terminal in the tool folder and type <code>./run.sh</code>.<br>The first run takes a few minutes to install Python and libraries; later runs open almost instantly. The tool appears in your browser.</p></li>
+    <li><h3>Change and extend it</h3>
+      <p>Next time, open your AI tool <strong>inside the tool folder</strong> and say what you want changed:</p>
+      <div class="say">Add a date range filter and an Excel export button.</div>
+      <div class="say">The tool broke after the last change, go back to the previous version.</div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Tips for good results</h2>
+  <ul>
+    <li><strong>Give sample files, not real data.</strong> Keep the column names and format, replace names, phone numbers and amounts with fake values.</li>
+    <li><strong>Start simple.</strong> Get a working tool first, then add features one at a time.</li>
+    <li><strong>Check once with numbers you know.</strong> If last month was 120,000 by hand, the tool must say 120,000 too.</li>
+    <li><strong>Have rules specific to your job</strong> (tax, insurance, bonus formulas...)? Spell them out or send the document — don't let the AI guess.</li>
+    <li><strong>Tools that need an API key</strong> show a box to paste it and a <strong>Save</strong> button. The AI tells you where to get the key.</li>
+  </ul>
+
+  <h2 style="margin-top:44px">Something went wrong?</h2>
+  <p>Copy the whole error message (from the black window or the tool) and send it to the AI with:</p>
+  <div class="say">Read contexts/rules/environment_setup.md and fix this error.</div>
+  <table>
+    <tr><th>Problem</th><th>What to do</th></tr>
+    <tr><td>Double-clicking <code>run.bat</code> flashes a window that closes</td><td>Right-click the tool folder → <em>Open in Terminal</em>, type <code>.\run.bat</code> to see the error, send it to the AI.</td></tr>
+    <tr><td>Install fails on a company computer</td><td>The company network may block downloads. Tell the AI — the kit has a fallback install path.</td></tr>
+    <tr><td>Folder is inside OneDrive</td><td>Move the tool folder to <code>C:\Projects</code> and run again.</td></tr>
+    <tr><td>The tool runs but results are wrong</td><td>Give the AI one example: which row, what the tool shows, what it should be.</td></tr>
+  </table>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Not sure what to build?</h2>
+  <p>Browse examples by job, or tell the AI: "I don't have an idea yet. Ask me a few questions about my work and suggest a tool."</p>
+  <div class="btns">
+    <a class="btn primary" href="tools-for-accounting.html">Accounting</a>
+    <a class="btn primary" href="tools-for-hr.html">HR</a>
+    <a class="btn primary" href="tools-for-online-sellers.html">Online sellers</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Home</a><a href="guide.html">Beginner guide</a><a href="tools-for-accounting.html">Tools for accountants</a><a href="tools-for-hr.html">Tools for HR</a><a href="tools-for-online-sellers.html">Tools for online sellers</a><a class="lang" hreflang="vi" lang="vi" href="../huong-dan.html">Tiếng Việt</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit is an independent open-source project (MIT license), not an official Streamlit or Snowflake product.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dducnv.github.io/streamlit-kit/sitemap.xml

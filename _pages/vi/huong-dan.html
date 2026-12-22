@@ -1,0 +1,103 @@
+<!--meta
+{
+  "key": "guide",
+  "title": "Hướng dẫn tự làm tool bằng AI cho người không biết code | Streamlit Kit",
+  "description": "Hướng dẫn từng bước cho người mới: chuẩn bị công cụ AI, tải khung Streamlit Kit, mô tả tool bằng lời, mở tool trên máy Windows hoặc macOS, sửa lỗi và quay lại bản cũ.",
+  "out": "huong-dan.html",
+  "og": "og-vi.png",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Tự làm tool cho công việc bằng AI khi không biết code",
+      "inLanguage": "vi",
+      "tool": [{"@type": "HowToTool", "name": "Công cụ AI viết code: Claude Code, Cursor hoặc Codex"}],
+      "step": [
+        {"@type": "HowToStep", "name": "Chuẩn bị công cụ AI", "text": "Cài một công cụ AI viết code làm việc được với thư mục trên máy: Claude Code, Cursor hoặc Codex, và đăng nhập tài khoản."},
+        {"@type": "HowToStep", "name": "Tạo thư mục chứa tool", "text": "Trên Windows tạo thư mục C:\\Projects, không đặt trong OneDrive hay Desktop. Trên macOS dùng thư mục bất kỳ."},
+        {"@type": "HowToStep", "name": "Nhờ AI tạo tool mới", "text": "Mở công cụ AI ở thư mục đó và dán: Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."},
+        {"@type": "HowToStep", "name": "Mô tả tool bằng lời", "text": "Nói cho AI biết tool giúp việc gì, dùng dữ liệu gì và muốn ra kết quả gì. AI viết code, cài đặt và tự kiểm tra."},
+        {"@type": "HowToStep", "name": "Mở tool", "text": "Windows: nháy đúp run.bat trong thư mục tool. macOS: chạy ./run.sh. Tool mở trên trình duyệt."},
+        {"@type": "HowToStep", "name": "Sửa và thêm tính năng", "text": "Mở lại công cụ AI ngay trong thư mục tool, nói thay đổi muốn làm. Hỏng thì nói quay lại bản trước."}
+      ]
+    }
+  ]
+}
+-->
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Streamlit Kit</a> › Hướng dẫn cho người mới</div>
+  <h1>Tự làm tool bằng AI <br>khi <em>không biết code</em></h1>
+  <p class="lead">Hướng dẫn từng bước, từ lúc chưa cài gì đến khi có tool đầu tiên chạy trên máy. Lần đầu thường mất 15–30 phút.</p>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Bạn cần chuẩn bị</h2>
+  <ul>
+    <li>Máy tính <strong>Windows 10/11</strong> hoặc <strong>macOS</strong>, có mạng Internet.</li>
+    <li>Một <strong>công cụ AI viết code</strong> làm việc trực tiếp với thư mục trên máy (không phải trang chat thường). Chọn một trong ba:</li>
+  </ul>
+  <table>
+    <tr><th>Công cụ</th><th>Phù hợp với</th><th>Lấy ở đâu</th></tr>
+    <tr><td><strong>Claude Code</strong></td><td>Người muốn gõ yêu cầu và để AI tự làm hết. Có ứng dụng cho máy tính.</td><td><a href="https://claude.com/product/claude-code" rel="nofollow">claude.com</a></td></tr>
+    <tr><td><strong>Cursor</strong></td><td>Người muốn nhìn thấy các file trong lúc AI làm.</td><td><a href="https://cursor.com" rel="nofollow">cursor.com</a></td></tr>
+    <tr><td><strong>Codex</strong></td><td>Người đã dùng ChatGPT.</td><td><a href="https://openai.com/codex/" rel="nofollow">openai.com/codex</a></td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:15px">Các công cụ này thường cần tài khoản trả phí của hãng; xem giá trên trang của họ. Streamlit Kit thì miễn phí.</p>
+  <div class="note"><p><strong>Windows:</strong> nên cài thêm <a href="https://git-scm.com/downloads/win" rel="nofollow">Git</a> (bấm Next đến hết). Git giúp tool tự lưu phiên bản và tự nhận bản cập nhật. Chưa cài cũng được — AI sẽ hướng dẫn khi cần.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>Các bước làm tool đầu tiên</h2>
+  <ol class="steps">
+    <li><h3>Tạo thư mục chứa các tool</h3>
+      <p><strong>Windows:</strong> tạo thư mục <code>C:\Projects</code>. Đừng đặt trong Desktop, Documents hay OneDrive — các thư mục này hay bị đồng bộ, dễ làm lỗi cài đặt.<br><strong>macOS:</strong> dùng thư mục nào cũng được.</p></li>
+    <li><h3>Mở công cụ AI ở thư mục đó</h3>
+      <p>Trong Claude Code, Cursor hay Codex đều có chỗ chọn thư mục làm việc (thường là <em>Open Folder</em>). Chọn thư mục vừa tạo.</p></li>
+    <li><h3>Nhờ AI tạo tool mới</h3>
+      <p>Dán nguyên câu này:</p>
+      <div class="say">Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong.</div>
+      <p>AI hỏi tên tool, tải khung về thư mục riêng và cài đặt mọi thứ cần thiết. Nếu AI xin phép chạy lệnh, đọc qua rồi đồng ý.</p></li>
+    <li><h3>Mô tả tool bằng lời thường</h3>
+      <p>AI chỉ cần biết 3 điều: <strong>tool giúp việc gì</strong>, <strong>dùng dữ liệu gì</strong> (gõ tay, file Excel, đường link...) và <strong>muốn ra kết quả gì</strong> (bảng, biểu đồ, file tải về...).</p>
+      <div class="say">Tôi muốn tải lên file Excel danh sách đơn hàng, tool tính tổng tiền theo từng khách, vẽ biểu đồ 10 khách mua nhiều nhất và cho tôi tải file kết quả về.</div>
+      <p>AI có thể hỏi lại vài câu. Trả lời bằng lời thường là được.</p></li>
+    <li><h3>Mở tool</h3>
+      <p>Khi AI báo xong, vào thư mục tool:<br><strong>Windows:</strong> nháy đúp <code>run.bat</code>.<br><strong>macOS:</strong> mở Terminal trong thư mục tool, gõ <code>./run.sh</code>.<br>Lần đầu mất vài phút để tự cài Python và thư viện, các lần sau mở gần như ngay. Tool hiện trên trình duyệt.</p></li>
+    <li><h3>Sửa, thêm tính năng</h3>
+      <p>Lần sau, mở công cụ AI <strong>ngay trong thư mục tool</strong> rồi nói điều muốn thay đổi:</p>
+      <div class="say">Thêm bộ lọc theo khoảng ngày và nút xuất file Excel.</div>
+      <div class="say">Tool đang lỗi sau lần sửa vừa rồi, quay lại bản trước giúp tôi.</div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>Mẹo để AI làm đúng ý</h2>
+  <ul>
+    <li><strong>Đưa file mẫu, không đưa dữ liệu thật.</strong> Giữ nguyên tên cột và định dạng, thay tên người, số điện thoại, số tiền bằng dữ liệu giả.</li>
+    <li><strong>Làm bản đơn giản trước.</strong> Có tool chạy được rồi mới thêm dần từng tính năng.</li>
+    <li><strong>Tự kiểm tra một lần bằng số bạn đã biết.</strong> Ví dụ tháng trước tính tay ra 120 triệu thì tool cũng phải ra 120 triệu.</li>
+    <li><strong>Có công thức hay quy định riêng của nghề</strong> (thuế, bảo hiểm, cách tính thưởng...), nói rõ hoặc gửi tài liệu cho AI — đừng để AI tự đoán.</li>
+    <li><strong>Tool cần khoá truy cập (API key)</strong> sẽ hiện ô để dán khoá và nút <strong>Lưu</strong>. AI sẽ chỉ bạn lấy khoá ở đâu.</li>
+  </ul>
+
+  <h2 style="margin-top:44px">Gặp lỗi thì làm gì?</h2>
+  <p>Copy toàn bộ thông báo lỗi (trong cửa sổ đen hoặc trên tool), gửi cho AI kèm câu:</p>
+  <div class="say">Đọc contexts/rules/environment_setup.md và sửa lỗi này giúp tôi.</div>
+  <table>
+    <tr><th>Gặp</th><th>Cách xử lý</th></tr>
+    <tr><td>Nháy đúp <code>run.bat</code> thấy cửa sổ đen tắt ngay</td><td>Chuột phải vào thư mục tool → <em>Open in Terminal</em>, gõ <code>.\run.bat</code> để xem lỗi rồi gửi cho AI.</td></tr>
+    <tr><td>Lỗi khi cài đặt ở máy công ty</td><td>Mạng công ty có thể chặn tải. Báo AI — khung có cách cài dự phòng.</td></tr>
+    <tr><td>Thư mục nằm trong OneDrive</td><td>Chuyển thư mục tool sang <code>C:\Projects</code> rồi chạy lại.</td></tr>
+    <tr><td>Tool chạy nhưng kết quả sai</td><td>Gửi AI một ví dụ: dòng nào, tool ra bao nhiêu, đúng ra phải bao nhiêu.</td></tr>
+  </table>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Chưa biết làm tool gì?</h2>
+  <p>Xem ví dụ theo nghề, hoặc nói với AI: "Tôi chưa có ý tưởng. Hỏi tôi vài câu về công việc rồi gợi ý tool giúp tôi."</p>
+  <div class="btns">
+    <a class="btn primary" href="tool-cho-ke-toan.html">Kế toán</a>
+    <a class="btn primary" href="tool-cho-nhan-su.html">Nhân sự</a>
+    <a class="btn primary" href="tool-cho-ban-hang-online.html">Bán hàng online</a>
+  </div>
+</div></section>

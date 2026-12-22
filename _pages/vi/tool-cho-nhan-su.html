@@ -1,0 +1,68 @@
+<!--meta
+{
+  "key": "hr",
+  "title": "Tool chấm công, tính phép cho nhân sự tự làm bằng AI | Streamlit Kit",
+  "description": "Nhân sự không biết code vẫn tự làm được tool tổng hợp chấm công từ file máy chấm công, tính ngày phép còn lại, kiểm tra hồ sơ thiếu thông tin, làm báo cáo biến động nhân sự. Dữ liệu xử lý trên máy bạn.",
+  "out": "tool-cho-nhan-su.html",
+  "og": "og-vi.png",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Dữ liệu nhân viên có an toàn không?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Tool chạy trên máy bạn, file tải vào được xử lý ngay trên máy. Quy tắc trong Streamlit Kit cấm AI gửi dữ liệu cá nhân ra dịch vụ bên ngoài khi bạn chưa đồng ý, không ghi dữ liệu vào nhật ký và không đưa dữ liệu thật lên Git. Khi nhờ AI làm tool, chỉ đưa file mẫu với tên và số điện thoại giả."}},
+        {"@type": "Question", "name": "Tool có tính lương, bảo hiểm, thuế thu nhập cá nhân được không?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Làm được nếu bạn cung cấp đúng quy định và cách tính của công ty. Các mức đóng, mức giảm trừ thay đổi theo thời gian, nên AI phải tra văn bản chính thức và hỏi lại bạn; bạn nên kiểm tra kết quả với vài trường hợp đã tính tay."}},
+        {"@type": "Question", "name": "Máy chấm công xuất file kiểu khác thì sao?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Gửi cho AI một file mẫu (đã thay tên thật) để AI đọc đúng cột và định dạng của máy chấm công bạn đang dùng."}}
+      ]
+    }
+  ]
+}
+-->
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Streamlit Kit</a> › Tool cho nhân sự</div>
+  <h1>Tool cho <em>nhân sự</em>, <br>tự làm bằng cách nói với AI</h1>
+  <p class="lead">Tổng hợp chấm công, tính ngày phép, kiểm tra hồ sơ thiếu — làm trên máy bạn, dữ liệu nhân viên không phải gửi đi đâu.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Bắt đầu từ đầu</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 tool nhân sự hay làm nhất</h2>
+  <p class="sub">Mỗi tool kèm câu mẫu. Dán cho AI rồi sửa lại cho đúng file của bạn.</p>
+
+  <h3>1. Tổng hợp chấm công từ file máy chấm công</h3>
+  <p>Đọc file giờ vào/ra, tính số công, số lần đi muộn về sớm, giờ làm thêm theo từng người trong tháng.</p>
+  <div class="say">Tôi có file Excel xuất từ máy chấm công, mỗi dòng là một lần quẹt thẻ: Mã NV, Họ tên, Ngày, Giờ. Ca làm 8:00–17:00, nghỉ trưa 12:00–13:00. Làm tool tính cho từng người trong tháng: số ngày công, số lần đi muộn quá 10 phút, số giờ làm thêm sau 17:30, và cho tải bảng tổng hợp.</div>
+
+  <h3>2. Tính ngày phép còn lại</h3>
+  <p>Từ danh sách nhân viên (ngày vào làm) và bảng nghỉ phép đã duyệt, tính số ngày phép được hưởng, đã dùng và còn lại.</p>
+  <div class="say">Làm tool tính phép năm: file 1 là danh sách nhân viên có ngày vào làm, file 2 là các đơn nghỉ phép đã duyệt. Quy định công ty: 12 ngày/năm, cứ đủ 5 năm làm việc được cộng thêm 1 ngày, người vào giữa năm tính theo tháng. Hiện bảng phép còn lại của từng người.</div>
+
+  <h3>3. Kiểm tra hồ sơ thiếu thông tin</h3>
+  <p>Quét danh sách hồ sơ tìm người thiếu số CCCD, số tài khoản, mã số thuế, hợp đồng sắp hết hạn.</p>
+  <div class="say">Tôi tải lên danh sách nhân viên. Tool liệt kê người còn thiếu CCCD, số tài khoản hoặc mã số thuế, và người có hợp đồng hết hạn trong 30 ngày tới. Cho lọc theo phòng ban và tải danh sách về.</div>
+
+  <h3>4. Báo cáo biến động nhân sự</h3>
+  <p>Đếm số người vào, nghỉ việc, tỷ lệ nghỉ việc theo tháng và phòng ban, kèm biểu đồ.</p>
+  <div class="say">Làm tool đọc danh sách nhân viên có ngày vào làm và ngày nghỉ việc, cho chọn khoảng thời gian, tính số người vào, số người nghỉ và tỷ lệ nghỉ việc theo tháng và phòng ban, vẽ biểu đồ.</div>
+
+  <div class="note"><p><strong>Dữ liệu cá nhân:</strong> nói với AI ngay từ đầu rằng file có thông tin nhân viên. Quy tắc trong khung cấm AI gửi dữ liệu đó ra ngoài khi bạn chưa đồng ý. Khi nhờ AI làm tool, chỉ đưa file mẫu với tên, số điện thoại, số giấy tờ giả.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>Câu hỏi thường gặp</h2>
+  <details open><summary>Dữ liệu nhân viên có an toàn không?</summary>
+    <p>Tool chạy trên máy bạn, file tải vào được xử lý ngay trên máy. Quy tắc trong Streamlit Kit cấm AI gửi dữ liệu cá nhân ra dịch vụ bên ngoài khi bạn chưa đồng ý, không ghi dữ liệu vào nhật ký và không đưa dữ liệu thật lên Git. Khi nhờ AI làm tool, chỉ đưa file mẫu với tên và số điện thoại giả.</p></details>
+  <details><summary>Tool có tính lương, bảo hiểm, thuế thu nhập cá nhân được không?</summary>
+    <p>Làm được nếu bạn cung cấp đúng quy định và cách tính của công ty. Các mức đóng, mức giảm trừ thay đổi theo thời gian, nên AI phải tra văn bản chính thức và hỏi lại bạn; bạn nên kiểm tra kết quả với vài trường hợp đã tính tay.</p></details>
+  <details><summary>Máy chấm công xuất file kiểu khác thì sao?</summary>
+    <p>Gửi cho AI một file mẫu (đã thay tên thật) để AI đọc đúng cột và định dạng của máy chấm công bạn đang dùng.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Làm tool nhân sự đầu tiên</h2>
+  <p>Chuẩn bị một công cụ AI viết code và một file mẫu đã thay tên thật, rồi làm theo hướng dẫn 6 bước.</p>
+  <div class="btns"><a class="btn primary" href="huong-dan.html">Xem hướng dẫn</a><a class="btn ghost" href="index.html">Về trang chủ</a></div>
+</div></section>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build HR tools with AI: timesheets, leave balances, records | Streamlit Kit</title>
+<meta name="description" content="HR teams who can&#x27;t code can still build tools to summarise time-clock exports, compute remaining leave, find incomplete employee records and report turnover. Data is processed on your own computer.">
+<link rel="canonical" href="https://dducnv.github.io/streamlit-kit/en/tools-for-hr.html">
+<link rel="alternate" hreflang="en" href="https://dducnv.github.io/streamlit-kit/en/tools-for-hr.html">
+<link rel="alternate" hreflang="vi" href="https://dducnv.github.io/streamlit-kit/tool-cho-nhan-su.html">
+<link rel="alternate" hreflang="x-default" href="https://dducnv.github.io/streamlit-kit/tool-cho-nhan-su.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build HR tools with AI: timesheets, leave balances, records | Streamlit Kit">
+<meta property="og:description" content="HR teams who can&#x27;t code can still build tools to summarise time-clock exports, compute remaining leave, find incomplete employee records and report turnover. Data is processed on your own computer.">
+<meta property="og:url" content="https://dducnv.github.io/streamlit-kit/en/tools-for-hr.html">
+<meta property="og:image" content="https://dducnv.github.io/streamlit-kit/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is employee data safe?", "acceptedAnswer": {"@type": "Answer", "text": "The tool runs on your computer and processes uploaded files locally. Streamlit Kit's rules forbid the AI from sending personal data to outside services without your consent, writing it to logs or committing real data to Git. While building, give the AI sample files with fake names and phone numbers."}}, {"@type": "Question", "name": "Can a tool calculate payroll, social insurance or income tax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you provide the exact rules and your company's method. Rates and allowances change over time, so the AI must check official documents and confirm with you; verify results against a few cases you calculated by hand."}}, {"@type": "Question", "name": "Our time clock exports a different format. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Send the AI one sample export (with real names replaced) so it reads your time clock's columns and format correctly."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="../assets/favicon.svg" alt=""><span>Streamlit <em>Kit</em></span></a>
+  <nav class="nav"><a href="guide.html">Guide</a><a href="./#examples">Examples</a><a href="./#faq">FAQ</a><a class="lang" hreflang="vi" lang="vi" href="../tool-cho-nhan-su.html">Tiếng Việt</a><a class="gh" href="https://github.com/dducnv/streamlit-kit">View on GitHub</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="crumbs"><a href="./">Streamlit Kit</a> › Tools for HR</div>
+  <h1>Tools for <em>HR</em>, <br>built by talking to AI</h1>
+  <p class="lead">Summarise timesheets, compute leave balances, find incomplete records — on your own computer, without sending employee data anywhere.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Start from scratch</a></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <h2>4 popular HR tools</h2>
+  <p class="sub">Each comes with a prompt. Paste it to the AI and adjust it to your files.</p>
+
+  <h3>1. Summarise time-clock exports</h3>
+  <p>Read clock-in/out records and compute workdays, late arrivals, early leaves and overtime per person for the month.</p>
+  <div class="say">I have an Excel export from our time clock, one row per swipe: Employee ID, Name, Date, Time. Shift is 8:00–17:00 with lunch 12:00–13:00. Build a tool that computes per person for the month: workdays, number of arrivals more than 10 minutes late, overtime hours after 17:30, and lets me download the summary.</div>
+
+  <h3>2. Compute remaining leave</h3>
+  <p>From the employee list (start dates) and approved leave requests, compute entitlement, days used and days left.</p>
+  <div class="say">Build an annual leave tool: file 1 is the employee list with start dates, file 2 is approved leave requests. Company policy: 12 days a year, plus 1 day for every 5 full years of service, prorated by month for people who joined mid-year. Show each person's remaining leave.</div>
+
+  <h3>3. Find incomplete employee records</h3>
+  <p>Scan records for missing ID numbers, bank accounts or tax IDs, and contracts about to expire.</p>
+  <div class="say">I upload the employee list. List people missing an ID number, bank account or tax ID, and people whose contract expires in the next 30 days. Let me filter by department and download the list.</div>
+
+  <h3>4. Turnover report</h3>
+  <p>Count hires, leavers and turnover rate by month and department, with charts.</p>
+  <div class="say">Build a tool that reads the employee list with start and end dates, lets me pick a period, computes hires, leavers and turnover rate by month and department, and charts it.</div>
+
+  <div class="note"><p><strong>Personal data:</strong> tell the AI up front that the files contain employee information. The kit's rules forbid sending it out without your consent. While building, use sample files with fake names, phone numbers and ID numbers.</p></div>
+</div></section>
+
+<section class="alt"><div class="wrap narrow">
+  <h2>FAQ</h2>
+  <details open><summary>Is employee data safe?</summary>
+    <p>The tool runs on your computer and processes uploaded files locally. Streamlit Kit's rules forbid the AI from sending personal data to outside services without your consent, writing it to logs or committing real data to Git. While building, give the AI sample files with fake names and phone numbers.</p></details>
+  <details><summary>Can a tool calculate payroll, social insurance or income tax?</summary>
+    <p>Yes, if you provide the exact rules and your company's method. Rates and allowances change over time, so the AI must check official documents and confirm with you; verify results against a few cases you calculated by hand.</p></details>
+  <details><summary>Our time clock exports a different format. Is that a problem?</summary>
+    <p>Send the AI one sample export (with real names replaced) so it reads your time clock's columns and format correctly.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Build your first HR tool</h2>
+  <p>Get an AI coding agent and one sample file with fake names, then follow the 6-step guide.</p>
+  <div class="btns"><a class="btn primary" href="guide.html">Read the guide</a><a class="btn ghost" href="./">Home</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="./">Home</a><a href="guide.html">Beginner guide</a><a href="tools-for-accounting.html">Tools for accountants</a><a href="tools-for-hr.html">Tools for HR</a><a href="tools-for-online-sellers.html">Tools for online sellers</a><a class="lang" hreflang="vi" lang="vi" href="../tool-cho-nhan-su.html">Tiếng Việt</a><a href="https://github.com/dducnv/streamlit-kit">GitHub</a></div>
+  <p>Streamlit Kit is an independent open-source project (MIT license), not an official Streamlit or Snowflake product.</p>
+</div></footer>
+</body>
+</html>
