@@ -32,7 +32,7 @@ Bạn **không cần biết lập trình**. Mở công cụ AI (Claude Code, Cur
 **Bắt đầu nhanh** — mở công cụ AI ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:
 > *"Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
 
-> **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 4 bước.
+> **Mới bắt đầu?** Xem [hướng dẫn từng bước có hình](https://dducnv.github.io/streamlit-kit/huong-dan.html), [ví dụ tool theo nghề](https://dducnv.github.io/streamlit-kit/) hoặc [SETUP-GUIDE.md](SETUP-GUIDE.md) (4 bước).
 
 **Mỗi tool = một bản sao (clone) riêng của khung này.**
 

@@ -32,6 +32,8 @@
 **Quick start** — open your AI tool in the folder where you keep your projects (on Windows, `C:\Projects` works best) and paste:
 > *"Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, clone it into a folder with that name, then follow AGENTS.md inside. Talk to me in English."*
 
+> **New to this?** See the [illustrated step-by-step guide](https://dducnv.github.io/streamlit-kit/en/guide.html) and [example tools by job](https://dducnv.github.io/streamlit-kit/en/).
+
 **Each tool = its own copy (clone) of this kit.**
 
 > The kit's rules for the AI (`AGENTS.md`, `contexts/`) are written in Vietnamese. AI agents read them fine and reply to you in the language you write in.
