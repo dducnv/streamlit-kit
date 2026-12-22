@@ -19,5 +19,7 @@ install.ps1 export-ignore
 .github/social-preview/social-preview.png export-ignore
 .github/social-preview/source.html export-ignore
 evals export-ignore
+.claude-plugin export-ignore
+plugins export-ignore
 .github/ISSUE_TEMPLATE export-ignore
 .github/social-preview export-ignore

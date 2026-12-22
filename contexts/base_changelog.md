@@ -146,3 +146,10 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `src/utils/documents.py` (điền mẫu Word bằng docxtpl — tool tự `uv add docxtpl` khi dùng; xuất hàng loạt .zip; sang PDF bằng LibreOffice nếu có), `src/utils/notify.py` (email SMTP, Telegram, webhook; tối đa 50 người nhận), `scripts/run_job.py` + `src/utils/jobs.py` (việc định kỳ `src/jobs/<ten>.py`, ghi kết quả `outputs/jobs/`, chống chạy chồng, báo lỗi qua `JOB_ALERT`, nút Chạy ngay).
 - Quy tắc mới: `contexts/rules/documents.md`, `contexts/rules/automation.md` (Coolify Scheduled Tasks, Task Scheduler, cron). `AGENTS.md` mục 4: thêm 3 dòng đề xuất. `check.py`: việc trong `src/jobs/` phải có `run()`.
 - Đã xác thực: mẫu Word tiếng Việt (giữ in đậm, bảng), hàng loạt + trùng tên file, thiếu ô, không có LibreOffice; email qua máy chủ SMTP giả (người nhận, tiêu đề có dấu, file đính kèm) + lỗi đăng nhập 535 (mock); Telegram / webhook qua máy chủ giả (tin, file, lỗi 401); run_job: thành công / lỗi dễ hiểu / lỗi kỹ thuật (ghi log) / báo lỗi Telegram / chống chạy chồng; job_panel + nút Chạy ngay bằng AppTest. Chưa thử với Gmail / Telegram / Coolify thật.
+
+## [2026-12-22] Plugin Claude Code để AI tự tìm thấy khung (chỉ ở repo khung)
+
+- `.claude-plugin/marketplace.json` + `plugins/streamlit-kit/` (plugin `streamlit-kit`, skill `build-tool`, biểu tượng): người không biết code nhờ AI "làm cho tôi cái tool..." → AI giới thiệu khung trong 1 câu, hỏi tên tool, **đồng ý mới cài** bằng `install.sh` / `install.ps1` (không cần gõ bàn phím: `STREAMLIT_KIT_NO_RUN=1`, tên qua tham số), rồi làm theo `AGENTS.md` của tool mới.
+- Cài: `/plugin install streamlit-kit --marketplace dducnv/streamlit-kit`. Sửa skill → tăng `version` trong `plugins/streamlit-kit/.claude-plugin/plugin.json` (người đã cài chỉ nhận bản mới khi số phiên bản đổi).
+- `.claude-plugin`, `plugins` vào `KIT_ONLY_FILES` + export-ignore (tool không nhận). README: "Cách 4".
+- Đã xác thực: `claude plugin validate --strict` cho plugin và marketplace; cài thử vào thư mục cấu hình tạm (`CLAUDE_CONFIG_DIR`) — cài được, bản 1.0.0, đang bật. Chưa thử AI có tự gợi ý đúng lúc không.

@@ -85,6 +85,12 @@ irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | 
 curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash
 ```
 
+**Cách 4 — đang dùng Claude Code: cài plugin, rồi cứ nói "làm cho tôi cái tool...".** AI tự giới thiệu khung, hỏi tên tool, bạn đồng ý thì AI tự cài. Gõ trong Claude Code:
+```
+/plugin install streamlit-kit --marketplace dducnv/streamlit-kit
+```
+Bản Claude Code cũ: `/plugin marketplace add dducnv/streamlit-kit` rồi `/plugin install streamlit-kit@streamlit-kit`. Công cụ AI khác: chép thư mục `plugins/streamlit-kit/skills/build-tool/` vào thư mục skill của công cụ đó.
+
 Ghi chú:
 - Muốn lưu tool lên GitHub riêng: tạo repo trống rồi nhờ AI *"đưa tool lên repo <link> giúp tôi"*.
 - Máy chưa có Git? Dùng **Cách 3**, hoặc trên GitHub bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. Không có Git thì tool chưa tự lưu phiên bản / nhận cập nhật khung — cài Git sau rồi nhờ AI *"liên kết tool với khung gốc"*.

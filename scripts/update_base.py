@@ -36,6 +36,8 @@ KIT_ONLY_FILES = (
     ".github/social-preview/social-preview.png",
     ".github/social-preview/source.html",
     "evals",  # bộ bài thử đo quy tắc của khung (cả thư mục)
+    ".claude-plugin",  # plugin Claude Code để AI tự tìm thấy khung (cả thư mục)
+    "plugins",
 )
 LIBRARY_FILES = ("pyproject.toml", "uv.lock", ".python-version")
 

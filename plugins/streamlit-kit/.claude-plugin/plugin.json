@@ -1,0 +1,21 @@
+{
+  "name": "streamlit-kit",
+  "version": "1.0.0",
+  "displayName": "Streamlit Kit",
+  "description": "Build your own web tools just by talking to AI — for people who don't code.",
+  "author": {
+    "name": "dducnv",
+    "url": "https://github.com/dducnv"
+  },
+  "homepage": "https://dducnv.github.io/streamlit-kit/",
+  "repository": "https://github.com/dducnv/streamlit-kit",
+  "license": "MIT",
+  "keywords": [
+    "streamlit",
+    "no-code",
+    "template",
+    "excel",
+    "automation"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

@@ -78,6 +78,12 @@ irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | 
 curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash
 ```
 
+**Option 4 — using Claude Code: install the plugin, then just say "make me a tool that...".** The AI introduces the kit, asks for the tool's name and installs it once you agree. Type in Claude Code:
+```
+/plugin install streamlit-kit --marketplace dducnv/streamlit-kit
+```
+Older Claude Code: `/plugin marketplace add dducnv/streamlit-kit`, then `/plugin install streamlit-kit@streamlit-kit`. Other AI tools: copy the `plugins/streamlit-kit/skills/build-tool/` folder into that tool's skills folder.
+
 Notes:
 - Want to keep your tool on your own GitHub? Create an empty repository, then ask the AI: *"push my tool to <link>"*.
 - No Git on your machine? Use **Option 3**, or click **Code → Download ZIP** on GitHub, unzip it and rename the folder to `my-tool`. Without Git the tool can't save versions or receive kit updates — install Git later and ask the AI to *"link the tool to the base kit"*.

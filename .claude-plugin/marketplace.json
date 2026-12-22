@@ -1,0 +1,14 @@
+{
+  "name": "streamlit-kit",
+  "description": "Build your own web tools just by talking to AI (Streamlit Kit).",
+  "owner": { "name": "dducnv", "url": "https://github.com/dducnv" },
+  "plugins": [
+    {
+      "name": "streamlit-kit",
+      "source": "./plugins/streamlit-kit",
+      "description": "Lets people who don't code get a small tool for their work (combine Excel files, reports, reconciliation, AI helpers...) by chatting: installs the free Streamlit Kit template, then the AI builds the tool.",
+      "category": "productivity",
+      "tags": ["streamlit", "no-code", "template", "excel", "vietnamese"]
+    }
+  ]
+}
