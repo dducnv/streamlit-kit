@@ -5,7 +5,7 @@
 
 Cách làm an toàn — không xoá lịch sử, quay lại lần nữa được:
 1. Có thay đổi chưa lưu -> tự lưu thành 1 bản ("Lưu trước khi quay lại bản cũ").
-2. Chỉ đưa PHẦN CỦA TOOL về bản cũ (app.py, src/, data/, requirements.txt, ...). Quy tắc, script, skill
+2. Chỉ đưa PHẦN CỦA TOOL về bản cũ (app.py, src/, data/, thư viện trong pyproject.toml / uv.lock, ...). Quy tắc, script, skill
    của khung giữ bản hiện tại — nếu không, lần cập nhật khung sau sẽ tưởng đã mới nhất mà file thì cũ.
 3. Lưu kết quả thành 1 bản mới ("Quay lại bản ...").
 Mã thoát: 0 = xong / không có gì đổi; 1 = lỗi.
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOOL_FILES = {"app.py", "requirements.txt", "config/.env.example"}
+TOOL_FILES = {"app.py", "pyproject.toml", "uv.lock", "requirements.txt", "config/.env.example"}
 TOOL_DIRS = ("src/", "data/", "contexts/features/", ".streamlit/")
 KIT_FILES_IN_TOOL_DIRS = {"src/utils/ui.py"}  # nằm trong src/ nhưng thuộc khung
 VERIFY_SCRIPT = re.compile(r"^scripts/verify_[^/]*\.py$")
@@ -91,8 +91,8 @@ def restore(ref: str) -> int:
     print(f"[OK] Đã đưa tool về bản {label} ({len(changed)} file đổi):")
     for name in changed:
         print(f"  - {name}")
-    if "requirements.txt" in changed:
-        print("[TIẾP] requirements.txt đã đổi -> chạy: <python của .venv> -m pip install -r requirements.txt")
+    if "pyproject.toml" in changed or "uv.lock" in changed:
+        print("[TIẾP] Thư viện đã đổi -> chạy: uv sync")
     print("[TIẾP] Chạy scripts/check.py để kiểm tra lại tool")
     return 0
 

@@ -86,3 +86,13 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `scripts/restore_version.py` (mới) + `AGENTS.md` mục 8: liệt kê bản đã lưu, đưa phần của tool về bản cũ (giữ khung bản mới), lưu thành bản mới — không mất lịch sử. `README.md`: câu mẫu "quay lại bản trước".
 - `scripts/code_rules.py` (mới), `scripts/check.py`: LỖI khi `requests` thiếu `timeout`, `file_uploader` thiếu `type`; CẢNH BÁO khi gọi `st.title()` thay `page_header()`, `st.exception()`, hoặc hiện nguyên văn lỗi gốc (`st.error(str(e))` khi bắt lỗi không phải `ValueError`).
 - Đã xác thực: `check.py` đạt trên khung; luật mới bắt đúng 5/5 chỗ sai trong file thử, không báo nhầm chỗ viết đúng; `restore_version.py` và `save_key.py` thử trên bản sao; luật chặn đọc `config/.env` có hiệu lực cả với lệnh Bash (`grep`).
+
+## [2026-12-22] Chuyển sang uv (Python 3.15) + Dependabot
+
+- **uv quản lý thư viện và Python**: `pyproject.toml` (khoảng phiên bản), `uv.lock` (bản đã khoá), `.python-version` = 3.15. `requirements.txt` giờ **tự sinh** từ `uv.lock` (cho Dockerfile và cách cài dự phòng). Thêm thư viện: `uv add "ten"` (tự ghi khoảng theo bản lớn nhờ `add-bounds = "major"`).
+- `run.bat` / `run.sh`: tự cài uv vào `~/.local/bin` (không cần admin, không sửa PATH) → `uv sync` tự tải đúng Python + thư viện, **không cần cài Python trước**. Không tải được uv → tự dùng cách cũ (Python có sẵn + pip). `.venv` cũ do pip tạo được uv tự tạo lại đúng bản.
+- `scripts/uv_lock.py` (mới) + `scripts/check.py`: uv.lock phải khớp pyproject.toml, requirements.txt khớp uv.lock (trên máy tự sửa), Dockerfile cùng bản Python với `.python-version`.
+- `.github/dependabot.yml` (mới, chỉ repo khung): mỗi tuần mở PR cập nhật thư viện, mỗi tháng cập nhật GitHub Actions. `scripts/update_base.py` tự xoá file này khỏi tool.
+- `.github/workflows/check.yml`: dùng uv (`uv sync --locked`); chạy thử run.bat / run.sh với cả cách uv và cách dự phòng pip trên 3 hệ điều hành; bước phát hành tự tạo lại `requirements.txt` (PR của Dependabot chỉ sửa `uv.lock`).
+- `Dockerfile`: `python:3.15-slim`. `AGENTS.md`, `environment_setup.md`, skill `updating-from-base` / `researching-before-building`, `README.md`, `.claude/settings.json`: đổi sang lệnh uv.
+- Đã xác thực (macOS, máy sạch giả lập): run.sh cách uv lần 1 ~45 giây (tự cài uv + Python 3.15 + thư viện), lần 2 ~0,5 giây; cách dự phòng pip chạy 2 lần; chuyển `.venv` pip → uv và ngược lại; mọi thư viện cần biên dịch có bản dựng sẵn cho Python 3.15 trên Windows / Linux / macOS (đối chiếu uv.lock); `update_base.py --init` xoá dependabot.yml. **Chưa chạy thử run.bat trên Windows** — GitHub Actions sẽ chạy khi đẩy lên.

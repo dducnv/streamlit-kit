@@ -11,7 +11,9 @@
    trong code, gọi requests không có timeout, file_uploader không giới hạn type; CẢNH BÁO khi file quá
    ~150 dòng, có emoji, gọi st.title() thay page_header(), hiện nguyên văn lỗi gốc cho người dùng
    (luật đọc cấu trúc code nằm ở scripts/code_rules.py).
-4. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0).
+4. Thư viện & Python (scripts/uv_lock.py): uv.lock khớp pyproject.toml, requirements.txt khớp uv.lock
+   (trên máy: tự sửa; trên GitHub: báo lỗi), Dockerfile dùng cùng bản Python với .python-version.
+5. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0).
 Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
 """
 import ast
@@ -130,12 +132,21 @@ def run_verify_scripts() -> None:
             errors.append(f"{name}: KHÔNG ĐẠT\n      " + "\n      ".join(tail))
 
 
+def check_dependencies() -> None:
+    from scripts.uv_lock import check_lock, check_python_version
+
+    lock_errors, lock_warnings = check_lock(strict=os.getenv("CI") == "true")
+    errors.extend(lock_errors + check_python_version())
+    warnings.extend(lock_warnings)
+
+
 def main() -> int:
     if sys.version_info < (3, 10):
         errors.append("Python quá cũ, cần >= 3.10 (khuyên dùng 3.12)")
     check_syntax()
     if not errors:
         check_rules()
+        check_dependencies()
         use_dummy_keys()
         check_pages()
         run_verify_scripts()

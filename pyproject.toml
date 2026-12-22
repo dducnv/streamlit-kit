@@ -1,0 +1,26 @@
+# Danh sách thư viện của tool — uv quản lý (https://docs.astral.sh/uv/).
+# Thêm thư viện: uv add "ten-thu-vien"   (tự ghi khoảng phiên bản theo bản lớn mới nhất, vd >=1.50,<2)
+# Gỡ thư viện:   uv remove ten-thu-vien
+# uv.lock (phiên bản chính xác) và requirements.txt (cho Docker / cài dự phòng) là file tự sinh — không sửa tay.
+# Bản Python của tool ghi trong .python-version (khung quản lý).
+
+[project]
+name = "streamlit-tool"
+version = "0.1.0"
+# Cách cài dự phòng (máy không có uv) chấp nhận Python có sẵn từ 3.10 trở lên.
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit>=1.60,<2",
+    "pandas>=2.2,<4",
+    # Đọc / ghi file Excel .xlsx bằng pandas
+    "openpyxl>=3.1,<4",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32,<3",
+    "watchdog>=4,<8",
+]
+
+[tool.uv]
+# Đây là một app, không phải thư viện để đóng gói.
+package = false
+# `uv add ten` tự ghi khoảng ">=bản mới nhất,<bản lớn kế tiếp" để không tự nhảy lên bản lớn có thay đổi phá vỡ.
+add-bounds = "major"

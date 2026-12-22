@@ -16,7 +16,7 @@ File này quy định các tiêu chuẩn bảo mật cho tool. Mọi AI Agent v�
 - `st.file_uploader` chỉ cho phép các đuôi file hợp lệ (ví dụ: `["csv", "xlsx"]`).
 
 ## 3. Gọi HTTP & SSL
-- **Dùng thư viện `requests`** (đã có trong `requirements.txt`) thay vì `urllib.request` để tránh lỗi chứng chỉ SSL (`SSL: CERTIFICATE_VERIFY_FAILED`) thường gặp trên macOS.
+- **Dùng thư viện `requests`** (đã có trong `pyproject.toml`) thay vì `urllib.request` để tránh lỗi chứng chỉ SSL (`SSL: CERTIFICATE_VERIFY_FAILED`) thường gặp trên macOS.
 - **Luôn có `timeout`** (ví dụ `timeout=30`; tác vụ chạy lâu có thể lâu hơn) và truyền header xác thực theo tài liệu API.
 - **Không tắt kiểm tra SSL** (`verify=False`). Gặp lỗi chứng chỉ trên mạng công ty: xem `contexts/rules/environment_setup.md`.
 

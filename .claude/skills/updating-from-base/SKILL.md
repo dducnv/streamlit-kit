@@ -22,17 +22,20 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 
 ## 3. Cập nhật
 `PY scripts/update_base.py --apply`
-- `[OK]` → script đã chạy `bootstrap.py`. `requirements.txt` đổi → `PY -m pip install -r requirements.txt`. Chạy `scripts/check.py`; lỗi do bản mới → sửa; không sửa được → `git reset --hard ORIG_HEAD` (huỷ lần cập nhật) và báo người dùng.
+- `[OK]` → script đã chạy `bootstrap.py`. Script báo thư viện / bản Python đổi → `uv sync`. Chạy `scripts/check.py`; lỗi do bản mới → sửa; không sửa được → `git reset --hard ORIG_HEAD` (huỷ lần cập nhật) và báo người dùng.
+- **Lần đầu nhận bản khung dùng uv** (trước đó tool chưa có `pyproject.toml`, thư viện ghi tay trong `requirements.txt`): TRƯỚC khi chạy `check.py`, so `requirements.txt` cũ của tool (`git show ORIG_HEAD:requirements.txt`) với `pyproject.toml`; thư viện riêng của tool → `uv add "ten>=X,<Y"` (giữ khoảng cũ), rồi `uv sync`. Nếu không, `check.py` tạo lại `requirements.txt` từ `uv.lock` và thư viện riêng bị mất.
 - `[XUNG ĐỘT]` → sửa từng file theo bảng, rồi `git add <file>` + `git commit --no-edit`, rồi làm như `[OK]`. Không chắc → `git merge --abort`, báo người dùng.
 
 | File | Giữ bản |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `.claude/settings.json`, `scripts/` (trừ `scripts/verify_*.py`), `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`, quyền tự thêm vào `.claude/settings.json`...) |
-| `app.py`, `scripts/verify_*.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `requirements.txt`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (dòng thư viện mới, key mới, ô mới trong mẫu `project_overview.md`...) |
+| `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `.claude/settings.json`, `.python-version`, `scripts/` (trừ `scripts/verify_*.py`), `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`, quyền tự thêm vào `.claude/settings.json`...) |
+| `app.py`, `scripts/verify_*.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `pyproject.toml`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (thư viện mới / khoảng phiên bản mới trong `pyproject.toml`, key mới, ô mới trong mẫu `project_overview.md`...) |
+| `uv.lock`, `requirements.txt` | **Tạo lại**: `git checkout --ours uv.lock requirements.txt`, sửa xong `pyproject.toml` thì `uv lock` + `uv sync`; `scripts/check.py` tự tạo lại `requirements.txt` |
+| `.github/dependabot.yml` | **Xoá** (`git rm`) — chỉ dùng ở repo khung |
 
 ## 4. Tool tạo theo cách cũ (`[CẬP NHẬT THỦ CÔNG]`: lịch sử không nối với khung)
 1. `git checkout base/stable -- <các file "Khung" trong bảng>`; xem `git diff --cached`, thêm lại phần riêng của tool.
-2. So `requirements.txt`, `config/.env.example` với `git show base/stable:<file>`, thêm dòng mới.
+2. So `pyproject.toml`, `config/.env.example` với `git show base/stable:<file>`, thêm dòng mới; `uv lock` + `uv sync`. Tool cũ còn `requirements.txt` viết tay → chuyển các thư viện riêng của tool sang `uv add`.
 3. `scripts/check.py` đạt → commit "Cập nhật khung".
 4. Nối lịch sử để lần sau cập nhật tự động: `git merge -s ours --allow-unrelated-histories --no-edit base/stable`.
 

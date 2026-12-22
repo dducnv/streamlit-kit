@@ -21,6 +21,9 @@ BASE_REMOTE = "base"
 BASE_BRANCH = "stable"
 TOOL_BRANCH = "main"
 BASE_REF = f"{BASE_REMOTE}/{BASE_BRANCH}"
+# File chỉ dùng ở repo khung -> xoá khỏi tool (vd Dependabot sẽ mở PR lạ trên repo GitHub riêng của người dùng)
+KIT_ONLY_FILES = (".github/dependabot.yml",)
+LIBRARY_FILES = ("pyproject.toml", "uv.lock", ".python-version")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -66,6 +69,21 @@ def pending() -> list[str]:
     return result.stdout.strip().splitlines() if result.returncode == 0 else []
 
 
+def identity() -> list[str]:
+    if git("config", "user.email").stdout.strip():
+        return []
+    return ["-c", "user.name=Streamlit Tool", "-c", "user.email=tool@localhost"]
+
+
+def drop_kit_only_files() -> None:
+    present = [name for name in KIT_ONLY_FILES if (ROOT / name).exists()]
+    if not present:
+        return
+    git("rm", "-q", "--", *present)
+    git(*identity(), "commit", "-q", "-m", "Bỏ file chỉ dành cho repo khung", "--", *present)
+    print(f"[OK] Đã bỏ file chỉ dành cho repo khung: {', '.join(present)}")
+
+
 def linked_history() -> bool:
     return git("merge-base", "HEAD", BASE_REF).returncode == 0
 
@@ -92,6 +110,7 @@ def init() -> int:
         git("reset", "--quiet", BASE_REF)
         git("branch", "-M", TOOL_BRANCH)
         print("[OK] Đã nối lịch sử với khung gốc; file hiện có giữ nguyên")
+    drop_kit_only_files()
     return 0
 
 
@@ -122,10 +141,7 @@ def apply() -> int:
     code = check()
     if code or not pending():
         return code
-    identity = [] if git("config", "user.email").stdout.strip() else [
-        "-c", "user.name=Streamlit Tool", "-c", "user.email=tool@localhost",
-    ]
-    result = git(*identity, "merge", "--no-edit", "-m", "Cập nhật khung từ base", BASE_REF, timeout=120)
+    result = git(*identity(), "merge", "--no-edit", "-m", "Cập nhật khung từ base", BASE_REF, timeout=120)
     if result.returncode != 0:
         conflicts = git("diff", "--name-only", "--diff-filter=U").stdout.split()
         if not conflicts:
@@ -139,9 +155,10 @@ def apply() -> int:
     print(f"[OK] Đã cập nhật khung ({len(changed)} file đổi):")
     for name in changed:
         print(f"  - {name}")
+    drop_kit_only_files()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "bootstrap.py")], cwd=ROOT)
-    if "requirements.txt" in changed:
-        print("[TIẾP] requirements.txt đã đổi -> chạy: <python của .venv> -m pip install -r requirements.txt")
+    if any(name in changed for name in LIBRARY_FILES):
+        print("[TIẾP] Thư viện / bản Python đã đổi -> chạy: uv sync")
     print("[TIẾP] Chạy scripts/check.py để kiểm tra lại tool")
     return 0
 

@@ -53,8 +53,9 @@ Ghi chú:
 | **macOS / Linux** | Mở Terminal tại thư mục, gõ `./run.sh` |
 
 Lần đầu mất vài phút để cài đặt; các lần sau mở gần như ngay. Script tự động:
-- Tìm Python 3.10+ trên máy. Chưa có thì **hỏi bạn** có muốn cài Python 3.12 tự động không (Windows dùng `winget`).
-- Tạo môi trường riêng `.venv` và cài thư viện (chỉ cài lại khi `requirements.txt` thay đổi).
+- Tải công cụ cài đặt **uv** (vào thư mục người dùng, không cần quyền admin) — uv tự tải đúng bản Python cho tool, **không cần cài Python trước**.
+- Tạo môi trường riêng `.venv` và cài đúng các phiên bản thư viện đã khoá (máy nào cũng giống nhau).
+- Mạng công ty chặn tải uv? Script tự dùng Python có sẵn trên máy (chưa có thì hỏi bạn có muốn cài Python 3.12 tự động không).
 - Tạo file cấu hình `config/.env` và mở tool trên trình duyệt.
 
 Gặp lỗi? Copy thông báo lỗi trong cửa sổ đen gửi cho AI kèm câu:
@@ -114,7 +115,9 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 
 ## DÀNH CHO NGƯỜI BẢO TRÌ KHUNG
 
-- Yêu cầu Python ≥ 3.10 (khuyên 3.12), Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
+- Thư viện và Python do **uv** quản lý: `pyproject.toml` (khoảng phiên bản), `uv.lock` (bản đã khoá), `.python-version` (bản Python — hiện là 3.15). `requirements.txt` tự sinh từ `uv.lock` (cho Docker và cách cài dự phòng bằng pip). Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
+- **Cập nhật thư viện:** Dependabot (`.github/dependabot.yml`) mỗi tuần mở PR — bản nhỏ / bản vá gộp 1 PR, bản lớn mỗi thư viện 1 PR. PR chạy qua GitHub Actions; gộp vào `main` → bước phát hành tự tạo lại `requirements.txt` rồi đưa lên `stable`. Tool tự xoá `dependabot.yml` khi tách khỏi khung (không bị PR lạ).
+- **Nâng bản Python:** sửa `.python-version` và dòng `FROM python:X.Y-slim` trong `Dockerfile` (check.py báo lỗi nếu lệch), `uv lock`, chạy thử rồi đẩy lên `main`; tool nhận qua cập nhật khung và `uv sync` tự tạo lại `.venv`.
 - `scripts/bootstrap.py` chép skill đó vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
 - Skill riêng của khung đặt ở `.agents/skills/<ten>/SKILL.md` (lên Git): `researching-before-building` (tra tài liệu API, xác nhận công thức chuyên môn), `verifying-tool-results` (chạy luồng chính với dữ liệu mẫu), `updating-from-base` (tách repo khung, gộp bản mới). Bản chép ở `.claude/skills/` cũng lên Git để clone về mở Claude Code là có skill ngay; `bootstrap.py` tự chép đè từ `.agents/skills/` nên **chỉ sửa skill ở `.agents/skills/`**. Công cụ AI khác đọc theo đường dẫn ghi trong `AGENTS.md`.
 - `scripts/check.py` kiểm tra cú pháp, soát quy tắc (SSL, key viết thẳng, độ dài file...) và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
@@ -123,4 +126,4 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 - **Phát hành:** cứ đẩy lên `main`. GitHub Actions (`.github/workflows/check.yml`) chạy `check.py`; **đạt** thì tự đưa sang nhánh `stable` → các tool nhận ở phiên AI kế tiếp; **không đạt** thì dừng, tool không bị ảnh hưởng. `stable` là nhánh mặc định trên GitHub nên người mới clone cũng nhận bản đã kiểm tra.
 - Đổi địa chỉ repo khung (fork): sửa `BASE_URL` trong `scripts/update_base.py` (hoặc biến môi trường `BASE_REPO_URL`).
 - `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).
-- `.claude/settings.json` (lên Git): quyền cho Claude Code — cho sẵn các lệnh an toàn của khung (chạy `scripts/*.py` bằng Python của `.venv`, `pip install -r`, git đọc / add / commit), **hỏi** trước `git push` / `git reset --hard` / `rm -rf`, **chặn** đọc `config/.env` và file đăng nhập. Tool muốn thêm quyền riêng → `.claude/settings.local.json` (không lên Git) để không xung đột khi cập nhật khung.
+- `.claude/settings.json` (lên Git): quyền cho Claude Code — cho sẵn các lệnh an toàn của khung (chạy `scripts/*.py` bằng Python của `.venv`, `uv sync` / `add` / `remove` / `lock`, git đọc / add / commit), **hỏi** trước `git push` / `git reset --hard` / `rm -rf`, **chặn** đọc `config/.env` và file đăng nhập. Tool muốn thêm quyền riêng → `.claude/settings.local.json` (không lên Git) để không xung đột khi cập nhật khung.

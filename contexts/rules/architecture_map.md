@@ -9,8 +9,12 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── app.py                      --> Điểm khởi chạy: cấu hình trang + danh sách PAGES. Không viết tính năng ở đây
 ├── run.bat / run.sh            --> Người dùng nháy đúp để cài môi trường & mở app trên máy
 ├── .github/workflows/check.yml --> GitHub tự chạy check.py mỗi lần đẩy; ở repo khung: đạt thì đưa main → stable
+├── .github/dependabot.yml      --> (Chỉ repo khung) mỗi tuần mở PR cập nhật thư viện; tool tự xoá file này
 ├── Dockerfile, .dockerignore   --> (Tuỳ chọn) đưa tool lên máy chủ bằng Coolify (cổng $PORT|8501, health /_stcore/health)
-├── requirements.txt            --> Thư viện, luôn kèm khoảng phiên bản
+├── pyproject.toml              --> Danh sách thư viện + khoảng phiên bản (sửa bằng `uv add` / `uv remove`)
+├── uv.lock                     --> Phiên bản chính xác đã khoá (uv tự sinh) — máy nào cài cũng ra cùng một bộ
+├── .python-version             --> Bản Python của tool (khung quản lý; uv tự tải; Dockerfile dùng cùng bản)
+├── requirements.txt            --> TỰ SINH từ uv.lock (check.py) — cho Dockerfile và cách cài dự phòng bằng pip
 ├── config/
 │   ├── settings.py             --> get_config() đọc key; save_config() lưu key; output_dir() lấy thư mục lưu file
 │   ├── .env.example            --> Danh sách TÊN biến cấu hình (lên Git)
@@ -29,6 +33,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   ├── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
 │   ├── restore_version.py      --> Liệt kê bản đã lưu / đưa phần của tool về bản cũ (AGENTS.md mục 8)
 │   ├── save_key.py             --> Ghi 1 khoá vào config/.env mà AI không cần mở file đó
+│   ├── uv_lock.py              --> Giữ uv.lock / requirements.txt khớp pyproject.toml; Dockerfile khớp .python-version
 │   └── code_rules.py           --> Các luật soát code check.py dùng (thiếu timeout, file_uploader thiếu type...)
 ├── contexts/
 │   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify)
@@ -49,5 +54,5 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 2. Giao diện → `src/pages/<ten>.py` (khối dùng lại → `src/components/`)
 3. Màn hình mới → thêm `st.Page(...)` vào `PAGES` trong `app.py`
 4. Dữ liệu phiên mới (kết quả, job id) → thêm vào `DEFAULTS` trong `src/utils/state_manager.py`
-5. Key/API mới → thêm `TEN_KEY=` (để trống) vào `config/.env.example` (tự chép sang `.env`); màn hình gọi `require_config("TEN_KEY", ...)`; thư viện mới → `requirements.txt`
+5. Key/API mới → thêm `TEN_KEY=` (để trống) vào `config/.env.example` (tự chép sang `.env`); màn hình gọi `require_config("TEN_KEY", ...)`; thư viện mới → `uv add "ten"`
 6. Chạy `scripts/check.py` → xác thực luồng chính (skill `verifying-tool-results`) → ghi `contexts/features/feature_log.md`

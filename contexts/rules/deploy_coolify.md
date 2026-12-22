@@ -65,7 +65,7 @@ Từ lần sau: sửa tool → `git push` lên `main` → Coolify tự deploy l�
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Build lỗi `No module named ...` / `Could not find a version` | Thư viện chưa có hoặc sai trong `requirements.txt` → nhờ AI sửa, push lại |
+| Build lỗi `No module named ...` / `Could not find a version` | Thư viện chưa có trong `pyproject.toml` hoặc `requirements.txt` chưa được tạo lại → nhờ AI sửa (chạy `uv add` + `scripts/check.py`), push lại |
 | Mở link báo `No available server` / 404 | App chưa chạy lên được → xem tab **Logs**, copy lỗi gửi cho AI |
 | Trang trắng, chỉ hiện "Please wait..." | Kết nối WebSocket bị chặn → báo người quản trị Coolify kiểm tra proxy |
 | Tool báo thiếu key | Kiểm tra lại **Environment Variables** (đúng tên key), rồi **Restart** |

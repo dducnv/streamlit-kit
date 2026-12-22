@@ -36,8 +36,13 @@ Hướng dẫn đầy đủ + bảng xử lý lỗi: **`contexts/rules/environme
   - Windows (cmd): `.venv\Scripts\python.exe`
   - macOS/Linux: `.venv/bin/python`
 - **Không cần tự mở app** — `scripts/check.py` là đủ để kiểm tra. Nếu bắt buộc phải mở: chạy nền với `-m streamlit run app.py --server.headless true` và tắt đúng tiến trình đó khi xong. Không chạy `run.bat` / `run.sh` (chúng chiếm terminal).
-- Thêm thư viện: ghi vào `requirements.txt` **kèm khoảng phiên bản** (vd `openai>=1.50,<2`), rồi chạy `<python> -m pip install -r requirements.txt`.
-- Cài phần mềm lên máy (Python, ffmpeg...) hoặc đổi cấu hình hệ thống: **hỏi người dùng trước**.
+- **Thư viện và bản Python do `uv` quản lý**: `pyproject.toml` (danh sách thư viện), `uv.lock` (phiên bản đã khoá), `.python-version` (bản Python — khung quản lý, tool không tự đổi). Gọi `uv` nếu có trên PATH, không thì `~/.local/bin/uv` (chỗ `run.bat` / `run.sh` cài; Git Bash trên Windows cũng gọi được như vậy).
+  - Chưa có `.venv` / thư viện lệch: `uv sync` (tự tải đúng bản Python, không cần cài Python trước).
+  - Chưa có `uv`: cài theo `environment_setup.md` mục 2 (vào thư mục người dùng, không cần admin, không sửa PATH) — là một phần thiết lập của khung, không cần hỏi.
+  - Thêm thư viện: `uv add "ten-thu-vien"` (tự ghi khoảng phiên bản theo bản lớn mới nhất, vd `>=1.50,<2`; cần bản cụ thể thì `uv add "openai>=1.50,<2"`). Gỡ: `uv remove ten-thu-vien`. **Không** dùng `pip install`, **không** sửa tay `uv.lock` / `requirements.txt` (`requirements.txt` tự sinh từ `uv.lock` khi chạy `scripts/check.py`, dùng cho Docker và cách cài dự phòng).
+  - Người dùng muốn **cập nhật thư viện**: `uv lock --upgrade` → `uv sync` → `scripts/check.py` + xác thực luồng chính. Đạt → lưu phiên bản "Cập nhật thư viện". Hỏng → `git checkout -- pyproject.toml uv.lock requirements.txt` + `uv sync`, báo người dùng thư viện nào gây lỗi.
+  - Máy không tải được `uv` (mạng công ty chặn): `run.bat` / `run.sh` tự dùng cách dự phòng (Python có sẵn + `pip install -r requirements.txt`). Khi đó thêm thư viện: ghi vào `pyproject.toml` **và** `requirements.txt` (cùng khoảng phiên bản) rồi `<python> -m pip install -r requirements.txt`; ghi chú trong `feature_log.md` để lần sau có `uv` thì chạy `uv lock` (check.py tạo lại `requirements.txt`).
+- Cài phần mềm khác lên máy (Python toàn máy, ffmpeg...) hoặc đổi cấu hình hệ thống: **hỏi người dùng trước**.
 
 ---
 
@@ -137,7 +142,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 Mặc định tool chạy trên máy người dùng. Người dùng thường **không biết** Coolify / Docker: không nhắc tới khi họ không hỏi.
 Khi họ muốn đưa tool lên mạng cho nhiều người dùng → đọc `contexts/rules/deploy_coolify.md` và hướng dẫn từng bước bằng lời thường.
 Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫn trong container (`Dockerfile` có sẵn):
-- **Không** tạo Dockerfile / docker-compose / nixpacks khác; không đổi lệnh chạy và cổng trong `Dockerfile`.
+- **Không** tạo Dockerfile / docker-compose / nixpacks khác; không đổi lệnh chạy và cổng trong `Dockerfile`. `Dockerfile` cài thư viện từ `requirements.txt` (tự sinh từ `uv.lock`) và dùng cùng bản Python với `.python-version` (`check.py` kiểm tra).
 - Cần phần mềm hệ thống (vd `ffmpeg`): thêm vào dòng `apt-get install` trong `Dockerfile` **và** cài trên máy theo `environment_setup.md`.
 - File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên máy chủ thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
 - Nhiều người dùng chung 1 tool trên máy chủ: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
@@ -164,7 +169,7 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
 Người dùng nói "quay lại bản trước", "tool hỏng sau lần sửa vừa rồi", "trả lại như hôm qua"...
 1. `<python> scripts/restore_version.py` → danh sách bản đã lưu (mã, ngày giờ, tên). Kể 3–5 bản gần nhất bằng lời thường (ngày + tính năng). Rõ bản nào ("bản trước", "hôm qua") thì làm luôn; không rõ thì hỏi.
 2. `<python> scripts/restore_version.py <mã>` → tự lưu phần đang sửa dở, đưa **phần của tool** về bản đó (quy tắc / script của khung giữ nguyên), lưu thành bản mới. Lịch sử không mất: muốn bỏ lần quay lại thì chạy lại với mã của bản "Lưu trước khi quay lại bản cũ" hoặc bản ngay trước đó.
-3. Script báo `requirements.txt` đổi → `<python> -m pip install -r requirements.txt`. Chạy `scripts/check.py`.
+3. Script báo thư viện đổi → `uv sync`. Chạy `scripts/check.py`.
 4. Báo: "Đã đưa tool về bản ngày X (tính năng Y). Muốn lấy lại bản vừa rồi cũng được."
 - **Không** dùng `git reset --hard`, `git checkout <mã>` (cả thư mục) hay xoá lịch sử để quay lại.
 - Chỉ muốn bỏ thay đổi **chưa lưu** của phiên này → vẫn dùng script với mã bản mới nhất (phần dở dang được lưu lại trước, không mất).

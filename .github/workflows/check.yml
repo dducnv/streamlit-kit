@@ -1,5 +1,6 @@
 # Tự kiểm tra code mỗi lần đẩy lên GitHub (không cần sửa file này).
 # Ở repo khung: kiểm tra đạt trên nhánh main -> tự đưa sang nhánh stable, các tool nhận cập nhật từ stable.
+# PR của Dependabot (cập nhật thư viện mỗi tuần) cũng chạy qua đây trước khi gộp.
 name: check
 
 on:
@@ -14,17 +15,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: python scripts/bootstrap.py
-      - run: python scripts/check.py
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      # --locked: báo lỗi nếu uv.lock chưa khớp pyproject.toml. uv tự tải đúng bản Python trong .python-version.
+      - run: uv sync --locked
+      - run: .venv/bin/python scripts/bootstrap.py
+      # CI=true -> check.py chỉ kiểm tra, không tự sửa uv.lock / requirements.txt
+      - run: .venv/bin/python scripts/check.py
 
   # Chạy đúng file người dùng nháy đúp (run.bat / run.sh) trên máy thật, chế độ chỉ kiểm tra (không mở app).
-  # Chạy 2 lần: lần 1 tự tạo .venv + cài thư viện, lần 2 phải bỏ qua bước cài.
+  # installer=uv: cách chính (tự cài uv + tải Python). installer=pip: cách dự phòng khi máy không tải được uv.
+  # Chạy 2 lần: lần 1 tự cài đặt, lần 2 phải bỏ qua bước cài.
   # Chỉ chạy ở repo khung (tool không sửa run.bat / run.sh; tránh tốn phút GitHub của repo tool).
   launcher:
     if: github.repository == 'dducnv/streamlit-kit'
@@ -32,24 +33,30 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
+        installer: [uv, pip]
     runs-on: ${{ matrix.os }}
     env:
       TOOL_CHECK_ONLY: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      # Cách dự phòng cần Python có sẵn trên máy; cách uv thì không
+      - uses: actions/setup-python@v7
+        if: matrix.installer == 'pip'
         with:
           python-version: "3.12"
       - name: run.bat (Windows)
         if: runner.os == 'Windows'
         shell: cmd
         run: |
+          if "${{ matrix.installer }}"=="pip" set TOOL_NO_UV=1
           call run.bat < NUL
           if errorlevel 1 exit /b 1
           call run.bat < NUL
       - name: run.sh (macOS / Linux)
         if: runner.os != 'Windows'
-        run: ./run.sh && ./run.sh
+        run: |
+          if [ "${{ matrix.installer }}" = "pip" ]; then export TOOL_NO_UV=1; fi
+          ./run.sh && ./run.sh
 
   release:
     needs: [check, launcher]
@@ -58,7 +65,18 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+      # PR của Dependabot chỉ sửa uv.lock -> tạo lại requirements.txt (dùng cho Docker / cách cài dự phòng)
+      - name: Tạo lại requirements.txt từ uv.lock
+        run: |
+          python3 scripts/uv_lock.py --write-requirements
+          if ! git diff --quiet -- requirements.txt; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: tạo lại requirements.txt từ uv.lock" -- requirements.txt
+            git push origin HEAD:main
+          fi
       - run: git push origin HEAD:refs/heads/stable

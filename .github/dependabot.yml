@@ -1,0 +1,28 @@
+# Dependabot — CHỈ dùng ở repo khung (scripts/update_base.py tự xoá file này khỏi tool).
+# Mỗi tuần mở PR cập nhật thư viện (uv.lock, pyproject.toml); mỗi tháng cập nhật GitHub Actions.
+# PR chạy qua .github/workflows/check.yml (check + run.bat / run.sh trên 3 hệ điều hành).
+# Người bảo trì gộp vào main -> đạt kiểm tra thì tự lên stable -> các tool nhận ở lần cập nhật khung kế tiếp.
+# Bản vá + bản nhỏ gộp chung 1 PR; bản lớn (dễ có thay đổi phá vỡ) mỗi thư viện 1 PR riêng để xem kỹ.
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
+    groups:
+      thu-vien-ban-nho:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]

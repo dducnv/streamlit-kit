@@ -1,6 +1,7 @@
 # (Tuỳ chọn) Image để đưa tool lên máy chủ bằng Coolify (Build pack: Dockerfile). Không cần sửa file này,
 # trừ khi tool cần phần mềm hệ thống (vd ffmpeg) — thêm vào dòng apt-get bên dưới.
-FROM python:3.12-slim
+# Bản Python phải giống .python-version (scripts/check.py kiểm tra).
+FROM python:3.15-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -17,6 +18,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+# requirements.txt tự sinh từ uv.lock -> cài đúng các phiên bản đã khoá
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
