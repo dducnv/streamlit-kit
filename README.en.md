@@ -32,6 +32,8 @@
   - **Tool doctor**: the AI checks up on the tool (outdated libraries, AI models about to be retired, whether calculations still hold) and fixes things before they break.
   - **Share with your team**: turn on sign-in, one account per person, and an activity log for the administrator.
   - **AI inside the tool with a spending cap**: a daily budget, anonymizing data before sending it, or a local AI for sensitive data.
+  - **Documents from your own Word templates**: contracts, payslips, letters — in bulk.
+  - **Send and run on a schedule**: send results by email / Telegram, "build the report every morning at 8".
 - The AI talks to you and builds the interface **in your language**. Want your whole team to use it? A `Dockerfile` is included for deploying to a server.
 
 **Quick start** — open your AI tool in the folder where you keep your projects (on Windows, `C:\Projects` works best) and paste:

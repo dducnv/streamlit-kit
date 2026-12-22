@@ -140,3 +140,9 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `data/sources.json` + `show_sources()` trong `src/utils/trust.py` (thanh bên "Nguồn tài liệu", ai duyệt, dòng lưu ý); `scripts/doctor.py` nhắc nguồn quá hạn `review_before`.
 - `AGENTS.md` mục 4: thêm dòng vào bảng "Tính năng có sẵn — CHỈ ĐỀ XUẤT".
 - Đã xác thực: AppTest thanh bên với 2 nguồn (1 đã duyệt, 1 chưa) + dòng lưu ý; doctor báo đúng nguồn quá hạn.
+
+## [2026-12-22] Đề xuất: xuất file theo mẫu, gửi thông báo, tự chạy theo giờ
+
+- `src/utils/documents.py` (điền mẫu Word bằng docxtpl — tool tự `uv add docxtpl` khi dùng; xuất hàng loạt .zip; sang PDF bằng LibreOffice nếu có), `src/utils/notify.py` (email SMTP, Telegram, webhook; tối đa 50 người nhận), `scripts/run_job.py` + `src/utils/jobs.py` (việc định kỳ `src/jobs/<ten>.py`, ghi kết quả `outputs/jobs/`, chống chạy chồng, báo lỗi qua `JOB_ALERT`, nút Chạy ngay).
+- Quy tắc mới: `contexts/rules/documents.md`, `contexts/rules/automation.md` (Coolify Scheduled Tasks, Task Scheduler, cron). `AGENTS.md` mục 4: thêm 3 dòng đề xuất. `check.py`: việc trong `src/jobs/` phải có `run()`.
+- Đã xác thực: mẫu Word tiếng Việt (giữ in đậm, bảng), hàng loạt + trùng tên file, thiếu ô, không có LibreOffice; email qua máy chủ SMTP giả (người nhận, tiêu đề có dấu, file đính kèm) + lỗi đăng nhập 535 (mock); Telegram / webhook qua máy chủ giả (tin, file, lỗi 401); run_job: thành công / lỗi dễ hiểu / lỗi kỹ thuật (ghi log) / báo lỗi Telegram / chống chạy chồng; job_panel + nút Chạy ngay bằng AppTest. Chưa thử với Gmail / Telegram / Coolify thật.

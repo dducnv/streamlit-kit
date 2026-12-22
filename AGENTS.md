@@ -104,6 +104,9 @@ Khi `project_overview.md` vẫn là mẫu trống:
 | Dữ liệu nằm ở Google Sheets, cơ sở dữ liệu, phần mềm khác | Đọc thẳng từ nguồn (khỏi tải file mỗi lần) | `contexts/rules/data_sources.md` |
 | "Số có đúng không", đưa tool cho người khác dùng | Hiện "Đã kiểm tra kết quả: 5/5 đạt" trên tool (người dùng yên tâm) | Thêm `show_verification()` (`src/utils/trust.py`) vào `app.py` |
 | Sức khoẻ, dinh dưỡng, thuốc, pháp luật, thuế, tài chính, an toàn — số liệu cần kiểm chứng | Hỏi nguồn: họ gửi tài liệu hay AI tìm nguồn chính thống để họ duyệt; rồi các lớp kiểm chứng (hiện nguồn, lưu ý, chuyên gia duyệt...) | Skill `researching-before-building` mục 3 |
+| Hợp đồng, phiếu lương, công văn, báo cáo "theo mẫu" | Điền vào mẫu Word của chính họ (giữ nguyên định dạng, xuất hàng loạt) | `contexts/rules/documents.md` |
+| Gửi email / Telegram / Zalo, "báo cho ai đó" | Tool tự gửi kết quả (khỏi chép tay) | `contexts/rules/automation.md` mục 1 |
+| "Mỗi ngày / mỗi tuần tự làm", "8h sáng gửi báo cáo" | Hẹn giờ tự chạy + báo khi lỗi (không cần ai bấm) | `contexts/rules/automation.md` mục 2 |
 | Tool lỗi, chạy sai, lâu không dùng | Khám tool (bắt thư viện / model AI sắp hỏng trước khi lỗi) | Skill `maintaining-tool` |
 - Mỗi file dưới ~150 dòng; dài hơn thì tách sang `components/` hoặc `services/`.
 

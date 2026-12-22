@@ -32,11 +32,15 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │       ├── ai_client.py        --> ask_ai(): gọi AI (dịch vụ ngoài hoặc Ollama trên máy) có hạn mức chi phí
 │       ├── ai_budget.py        --> Hạn mức AI_DAILY_LIMIT_USD, sổ chi phí outputs/ai_usage/, ai_usage_caption()
 │       ├── privacy.py          --> anonymize() / anonymize_table(): ẩn danh trước khi gửi ra ngoài
-│       └── data_sources.py     --> read_google_sheet() — nguồn khác xem rules/data_sources.md
+│       ├── data_sources.py     --> read_google_sheet() — nguồn khác xem rules/data_sources.md
+│       ├── documents.py        --> (Đề xuất) điền mẫu Word, xuất hàng loạt .zip, sang PDF — rules/documents.md
+│       ├── notify.py           --> (Đề xuất) gửi email / Telegram / webhook — rules/automation.md
+│       └── jobs.py             --> (Đề xuất) job_panel(): lần chạy gần nhất + nút Chạy ngay
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
 │   ├── check.py                --> Kiểm tra cú pháp, soát quy tắc, mở thử mọi màn hình (bắt buộc trước khi bàn giao)
 │   ├── expect.py               --> Viết scripts/verify_<ten>.py ngắn gọn (Case, run_cases) + ghi kết quả cho tool hiện
+│   ├── run_job.py              --> (Đề xuất) chạy việc định kỳ src/jobs/<ten>.py, ghi kết quả, báo lỗi (JOB_ALERT)
 │   ├── doctor.py               --> "Bác sĩ tool": khám check.py, thư viện cũ, model AI, khung mới (skill maintaining-tool)
 │   ├── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
 │   ├── restore_version.py      --> Liệt kê bản đã lưu / đưa phần của tool về bản cũ (AGENTS.md mục 8)
@@ -45,7 +49,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   └── code_rules.py           --> Các luật soát code check.py dùng (thiếu timeout, file_uploader thiếu type...)
 ├── contexts/
 │   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify,
-│   │                               ai_in_tool, data_sources, team_sharing)
+│   │                               ai_in_tool, data_sources, team_sharing, documents, automation)
 │   ├── features/               --> project_overview.md + feature_log.md (AI cập nhật cho tool) + health_log.md (doctor.py ghi)
 │   └── base_changelog.md       --> Nhật ký thay đổi của khung (chỉ người bảo trì khung ghi)
 ├── data/                       --> Dữ liệu tĩnh / dữ liệu mẫu

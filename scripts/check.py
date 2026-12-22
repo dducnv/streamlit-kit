@@ -154,6 +154,16 @@ def check_auth_pages() -> None:
         print("[OK] Đăng nhập + màn hình Người dùng chạy không lỗi")
 
 
+def check_jobs() -> None:
+    """Việc định kỳ src/jobs/<ten>.py phải có hàm run() để scripts/run_job.py gọi được."""
+    for path in sorted((ROOT / "src" / "jobs").glob("*.py")):
+        if path.name == "__init__.py":
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        if not any(isinstance(node, ast.FunctionDef) and node.name == "run" for node in tree.body):
+            errors.append(f"src/jobs/{path.name}: thiếu hàm run() (scripts/run_job.py gọi hàm này)")
+
+
 def run_verify_scripts() -> None:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     services = [p for p in (ROOT / "src" / "services").glob("*.py") if p.name != "__init__.py"]
@@ -201,6 +211,7 @@ def main() -> int:
         check_kit_only_files()
         use_dummy_keys()
         check_pages()
+        check_jobs()
         if "require_login(" in (ROOT / "app.py").read_text(encoding="utf-8"):  # tool đã bật đăng nhập
             check_auth_pages()
         run_verify_scripts()

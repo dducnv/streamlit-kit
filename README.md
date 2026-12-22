@@ -32,6 +32,8 @@ Bạn **không cần biết lập trình**. Mở công cụ AI (Claude Code, Cur
   - **Bác sĩ tool**: AI khám tool (thư viện cũ, model AI sắp bị ngừng, phép tính còn đúng không) và sửa trước khi hỏng.
   - **Chia sẻ cho cả phòng**: bật đăng nhập, mỗi người một tài khoản, quản trị viên xem nhật ký ai làm gì.
   - **AI trong tool có giới hạn chi phí**: hạn mức tiền mỗi ngày, ẩn danh dữ liệu trước khi gửi, hoặc dùng AI chạy ngay trên máy cho dữ liệu nhạy cảm.
+  - **Xuất file theo mẫu Word của bạn**: hợp đồng, phiếu lương, công văn — xuất hàng loạt.
+  - **Tự gửi và tự chạy theo giờ**: gửi kết quả qua email / Telegram, "8h sáng tự làm báo cáo".
 - AI trả lời và làm giao diện **bằng ngôn ngữ của bạn**. Muốn cho cả nhóm dùng: có sẵn `Dockerfile` để đưa lên máy chủ.
 
 **Bắt đầu nhanh** — mở công cụ AI ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:
