@@ -35,6 +35,7 @@ KIT_ONLY_FILES = (
     ".github/workflows/pr-base.yml",
     ".github/social-preview/social-preview.png",
     ".github/social-preview/source.html",
+    "evals",  # bộ bài thử đo quy tắc của khung (cả thư mục)
 )
 LIBRARY_FILES = ("pyproject.toml", "uv.lock", ".python-version")
 
@@ -90,11 +91,12 @@ def identity() -> list[str]:
 
 def drop_kit_only_files() -> None:
     # Còn trong Git hoặc còn trên máy (tải bản nén thì file đã bị bỏ sẵn nhưng lịch sử khung vẫn có)
-    tracked = set(git("ls-files", "--", *KIT_ONLY_FILES).stdout.split())
-    present = [name for name in KIT_ONLY_FILES if name in tracked or (ROOT / name).exists()]
+    tracked = git("ls-files", "--", *KIT_ONLY_FILES).stdout.splitlines()
+    present = [name for name in KIT_ONLY_FILES
+               if (ROOT / name).exists() or any(t == name or t.startswith(name + "/") for t in tracked)]
     if not present:
         return
-    git("rm", "-q", "-f", "--ignore-unmatch", "--", *present)
+    git("rm", "-r", "-q", "-f", "--ignore-unmatch", "--", *present)
     git(*identity(), "commit", "-q", "-m", "Bỏ file chỉ dành cho repo khung", "--", *present)
     print(f"[OK] Đã bỏ file chỉ dành cho repo khung: {', '.join(present)}")
 

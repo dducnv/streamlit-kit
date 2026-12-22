@@ -112,3 +112,11 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Bảo mật repo khung: khoá nhánh `stable` / `main` (cấm xoá, cấm ghi đè lịch sử), bật cảnh báo thư viện có lỗ hổng, báo lỗ hổng riêng tư, quét mã CodeQL; người lạ gửi PR phải được duyệt mới chạy GitHub Actions. `SECURITY.md` (chỉ dùng ở repo khung).
 - Đón người đóng góp: `CONTRIBUTING.md`, mẫu báo lỗi / đề xuất ý tưởng, mẫu Pull Request, bot tự chuyển PR gửi nhầm vào `stable` sang `main` (`pr-base.yml`), bật Discussions. Tất cả chỉ dùng ở repo khung.
 - Bộ cài một dòng lệnh, không cần Git: `install.sh` (macOS / Linux, `curl ... | bash`) và `install.ps1` (Windows, `irm ... | iex`) — có Git thì clone, không thì tải bản nén; GitHub Actions chạy thử trên 3 hệ điều hành trước khi phát hành. `update_base.py` / `restore_version.py` báo lời thường khi máy không có lệnh git (trước đây lỗi kỹ thuật).
+
+## [2026-12-22] Bộ bài thử đo quy tắc (`evals/`, chỉ ở repo khung)
+
+- Mục tiêu: đo xem AGENTS.md + skill có thật sự giúp AI làm tool đúng hơn không. Cho AI làm 4 bài như người dùng thật (gộp Excel, đối chiếu công nợ, chấm công, phân loại phản hồi bằng AI), rồi chấm tự động: con số đúng với dữ liệu ẩn, file sai mẫu báo lỗi dễ hiểu, khoá API đúng cách, tuân thủ quy tắc khung. So sánh khung đầy đủ / bỏ quy tắc / bỏ skill.
+- File đã tạo/sửa: `evals/` (mới), `scripts/update_base.py` (`evals` vào `KIT_ONLY_FILES`, bỏ được cả thư mục), `.gitattributes`, `.gitignore` (`evals/results/`), `.agents/skills/updating-from-base/SKILL.md`.
+- Session state mới: không có. Cấu hình cần có: không.
+- Tool **không** nhận thư mục `evals/` (bị bỏ khi tách / cập nhật khung, không có trong bản nén tải về).
+- Đã xác thực: `evals/run.py --selftest` — 4 lời giải mẫu đạt, 4 khung trống trượt.

@@ -18,5 +18,6 @@ install.ps1 export-ignore
 .github/workflows/pr-base.yml export-ignore
 .github/social-preview/social-preview.png export-ignore
 .github/social-preview/source.html export-ignore
+evals export-ignore
 .github/ISSUE_TEMPLATE export-ignore
 .github/social-preview export-ignore

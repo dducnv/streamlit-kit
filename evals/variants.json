@@ -1,0 +1,20 @@
+{
+  "kit": {
+    "about": "Khung đầy đủ: AGENTS.md, quy tắc trong contexts/, skill.",
+    "remove": [],
+    "write": {}
+  },
+  "bare": {
+    "about": "Giữ nguyên code của khung, bỏ hết quy tắc cho AI (đo giá trị của quy tắc).",
+    "remove": ["AGENTS.md", "CLAUDE.md", "SETUP-GUIDE.md", "contexts", ".agents/skills", ".claude/skills"],
+    "write": {
+      "AGENTS.md": "Build the tool the user describes, using Streamlit, in this folder. Reply in the user's language.\n",
+      "CLAUDE.md": "@AGENTS.md\n"
+    }
+  },
+  "no-skills": {
+    "about": "Khung đầy đủ nhưng bỏ skill (đo giá trị của skill).",
+    "remove": [".agents/skills", ".claude/skills"],
+    "write": {}
+  }
+}

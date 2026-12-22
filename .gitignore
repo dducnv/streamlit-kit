@@ -47,3 +47,6 @@ token.json
 
 # File của tiện ích trong trình soạn code (WakaTime...)
 .wakatime-project
+
+# Kết quả bài thử (evals/run.py)
+evals/results/
