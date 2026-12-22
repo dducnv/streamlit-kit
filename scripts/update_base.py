@@ -22,7 +22,11 @@ BASE_BRANCH = "stable"
 TOOL_BRANCH = "main"
 BASE_REF = f"{BASE_REMOTE}/{BASE_BRANCH}"
 # File chỉ dùng ở repo khung -> xoá khỏi tool (vd Dependabot sẽ mở PR lạ trên repo GitHub riêng của người dùng)
-KIT_ONLY_FILES = (".github/dependabot.yml",)
+KIT_ONLY_FILES = (
+    ".github/dependabot.yml",
+    ".github/social-preview/social-preview.png",
+    ".github/social-preview/source.html",
+)
 LIBRARY_FILES = ("pyproject.toml", "uv.lock", ".python-version")
 
 if hasattr(sys.stdout, "reconfigure"):
