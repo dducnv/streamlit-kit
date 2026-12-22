@@ -96,3 +96,10 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `.github/workflows/check.yml`: dùng uv (`uv sync --locked`); chạy thử run.bat / run.sh với cả cách uv và cách dự phòng pip trên 3 hệ điều hành; bước phát hành tự tạo lại `requirements.txt` (PR của Dependabot chỉ sửa `uv.lock`).
 - `Dockerfile`: `python:3.15-slim`. `AGENTS.md`, `environment_setup.md`, skill `updating-from-base` / `researching-before-building`, `README.md`, `.claude/settings.json`: đổi sang lệnh uv.
 - Đã xác thực (macOS, máy sạch giả lập): run.sh cách uv lần 1 ~45 giây (tự cài uv + Python 3.15 + thư viện), lần 2 ~0,5 giây; cách dự phòng pip chạy 2 lần; chuyển `.venv` pip → uv và ngược lại; mọi thư viện cần biên dịch có bản dựng sẵn cho Python 3.15 trên Windows / Linux / macOS (đối chiếu uv.lock); `update_base.py --init` xoá dependabot.yml. **Chưa chạy thử run.bat trên Windows** — GitHub Actions sẽ chạy khi đẩy lên.
+
+## [2026-12-22] README song ngữ
+
+- `README.md` (tiếng Việt, bản chính): phần đầu viết lại — cách hoạt động, ví dụ tool, điểm khác biệt, bắt đầu nhanh, huy hiệu kiểm tra / giấy phép / Python; dòng chuyển ngôn ngữ.
+- `README.en.md` (mới): bản tiếng Anh đầy đủ. Thêm ngôn ngữ khác: `README.<mã>.md` + thêm vào dòng chuyển ngôn ngữ.
+- Gộp `LICENSE` (MIT, tạo trên GitHub ở nhánh `stable`) vào `main` để bước phát hành không bị từ chối.
+- Mô tả repo (song ngữ) và topics trên GitHub.

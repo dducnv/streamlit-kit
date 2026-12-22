@@ -1,14 +1,40 @@
-# STREAMLIT STARTER KIT — KHUNG XÂY TOOL BẰNG AI
+**Tiếng Việt** | [English](README.en.md)
 
-Khung dự án để **người không chuyên lập trình, ở bất kỳ lĩnh vực nào,** tự xây công cụ web (xử lý file Excel, báo cáo, thu thập dữ liệu, gọi API...) bằng cách **nói chuyện với AI** (Claude Code, Cursor, Codex, Antigravity...). AI viết code, cài môi trường và sửa lỗi; bạn chỉ mô tả ý tưởng.
+# Streamlit Kit — tự làm tool web bằng cách nói chuyện với AI
 
-**Mỗi tool = một bản sao (clone) riêng của khung này.**
+[![check](https://github.com/dducnv/streamlit-kit/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/dducnv/streamlit-kit/actions/workflows/check.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.15](https://img.shields.io/badge/python-3.15-blue.svg)
 
-> **English quick start** — Open your AI coding tool (Claude Code, Cursor...) in your projects folder and paste:
-> *"Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, clone it into a folder with that name, then follow AGENTS.md inside. Talk to me in English."*
-> The AI replies and builds the tool in your language. To run it: double-click `run.bat` (Windows) or run `./run.sh` (macOS).
+Bạn **không cần biết lập trình**. Mở công cụ AI (Claude Code, Cursor, Codex...), mô tả bằng lời công việc bạn muốn tự động hoá, AI làm ra một **tool web chạy ngay trên máy bạn**: viết code, cài đặt, tự kiểm tra và sửa lỗi.
+
+**Cách hoạt động:**
+1. Dán một câu cho AI → AI tải khung về và hỏi bạn vài câu về tool.
+2. AI xây tool, tự kiểm tra từng màn hình và kết quả tính toán.
+3. Nháy đúp `run.bat` (Windows) hoặc chạy `./run.sh` (macOS) → tool mở trên trình duyệt.
+
+**Ví dụ tool bạn có thể làm:**
+- Gộp và tổng hợp hàng chục file Excel, xuất báo cáo theo mẫu.
+- Tải file lên → kiểm tra dữ liệu thiếu / sai → tải file đã làm sạch về.
+- Tra cứu, lọc, vẽ biểu đồ từ dữ liệu của phòng ban.
+- Gọi dịch vụ AI để viết nội dung, tóm tắt tài liệu, phân loại phản hồi khách hàng.
+- Thu thập dữ liệu từ trang web / API rồi xuất CSV.
+
+**Khác gì tự viết Streamlit:**
+- **Quy tắc sẵn cho AI** (`AGENTS.md` + skill): AI hỏi đúng câu, đặt code đúng chỗ, tra tài liệu trước khi gọi API, không bịa công thức.
+- **Không cần cài Python trước**: lần đầu chạy tự cài mọi thứ, máy nào cũng ra cùng một bộ thư viện.
+- **Tự kiểm tra trước khi bàn giao**: mở thử từng màn hình, soát lỗi hay gặp (thiếu timeout, lộ khoá...), chạy lại phép tính với dữ liệu mẫu.
+- **Ô nhập khoá ngay trên tool**: dán API key vào ô, bấm Lưu — không phải sửa file cấu hình.
+- **Mỗi lần xong tính năng đều lưu phiên bản**: hỏng thì nói "quay lại bản trước".
+- **Tự nhận bản mới của khung**: quy tắc, script được cải tiến thì mọi tool tự cập nhật.
+- AI trả lời và làm giao diện **bằng ngôn ngữ của bạn**. Muốn cho cả nhóm dùng: có sẵn `Dockerfile` để đưa lên máy chủ.
+
+**Bắt đầu nhanh** — mở công cụ AI ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:
+> *"Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong."*
 
 > **Mới bắt đầu? Đọc [SETUP-GUIDE.md](SETUP-GUIDE.md)** — 4 bước.
+
+**Mỗi tool = một bản sao (clone) riêng của khung này.**
 
 ---
 
@@ -118,7 +144,7 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 - Thư viện và Python do **uv** quản lý: `pyproject.toml` (khoảng phiên bản), `uv.lock` (bản đã khoá), `.python-version` (bản Python — hiện là 3.15). `requirements.txt` tự sinh từ `uv.lock` (cho Docker và cách cài dự phòng bằng pip). Streamlit ≥ 1.60 (bản có sẵn skill `developing-with-streamlit` cho AI).
 - **Cập nhật thư viện:** Dependabot (`.github/dependabot.yml`) mỗi tuần mở PR — bản nhỏ / bản vá gộp 1 PR, bản lớn mỗi thư viện 1 PR. PR chạy qua GitHub Actions; gộp vào `main` → bước phát hành tự tạo lại `requirements.txt` rồi đưa lên `stable`. Tool tự xoá `dependabot.yml` khi tách khỏi khung (không bị PR lạ).
 - **Nâng bản Python:** sửa `.python-version` và dòng `FROM python:X.Y-slim` trong `Dockerfile` (check.py báo lỗi nếu lệch), `uv lock`, chạy thử rồi đẩy lên `main`; tool nhận qua cập nhật khung và `uv sync` tự tạo lại `.venv`.
-- `scripts/bootstrap.py` chép skill đó vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
+- `scripts/bootstrap.py` chép skill `developing-with-streamlit` (đi kèm thư viện Streamlit) vào `.claude/skills/` và `.agents/skills/` (chép thật, không symlink để chạy được trên Windows).
 - Skill riêng của khung đặt ở `.agents/skills/<ten>/SKILL.md` (lên Git): `researching-before-building` (tra tài liệu API, xác nhận công thức chuyên môn), `verifying-tool-results` (chạy luồng chính với dữ liệu mẫu), `updating-from-base` (tách repo khung, gộp bản mới). Bản chép ở `.claude/skills/` cũng lên Git để clone về mở Claude Code là có skill ngay; `bootstrap.py` tự chép đè từ `.agents/skills/` nên **chỉ sửa skill ở `.agents/skills/`**. Công cụ AI khác đọc theo đường dẫn ghi trong `AGENTS.md`.
 - `scripts/check.py` kiểm tra cú pháp, soát quy tắc (SSL, key viết thẳng, độ dài file...) và chạy thử mọi màn hình bằng `streamlit.testing` — chạy trước khi phát hành khung.
 - Deploy (tuỳ chọn) bằng Coolify + `Dockerfile`: hướng dẫn cho AI ở `contexts/rules/deploy_coolify.md`. `Dockerfile` đặt `APP_DEPLOYED=true` để `require_config()` biết đang chạy trên máy chủ (không hiện ô nhập khoá).
