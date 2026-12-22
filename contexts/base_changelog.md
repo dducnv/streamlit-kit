@@ -153,3 +153,7 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Cài: `/plugin install streamlit-kit --marketplace dducnv/streamlit-kit`. Sửa skill → tăng `version` trong `plugins/streamlit-kit/.claude-plugin/plugin.json` (người đã cài chỉ nhận bản mới khi số phiên bản đổi).
 - `.claude-plugin`, `plugins` vào `KIT_ONLY_FILES` + export-ignore (tool không nhận). README: "Cách 4".
 - Đã xác thực: `claude plugin validate --strict` cho plugin và marketplace; cài thử vào thư mục cấu hình tạm (`CLAUDE_CONFIG_DIR`) — cài được, bản 1.0.0, đang bật. Chưa thử AI có tự gợi ý đúng lúc không.
+
+## [2026-12-22] `.gitignore` / `.dockerignore` chặn cả liên kết `.venv`
+
+- `.venv/` → `.venv` (và `venv`): trước đây chỉ chặn thư mục, nên một liên kết (symlink) tên `.venv` lọt vào Git và khi gộp nhánh, Git xoá mất thư mục `.venv` thật.

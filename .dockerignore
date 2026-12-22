@@ -1,6 +1,6 @@
 # Không đưa vào image: môi trường máy cá nhân, key thật, file kết quả, file đăng nhập
-.venv/
-venv/
+.venv
+venv
 .git/
 .github/
 .claude/
