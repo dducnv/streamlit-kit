@@ -6,7 +6,7 @@
 2. Thư viện có bản mới (uv): trong khoảng phiên bản đang cho phép / bản lớn mới (số đầu tăng).
 3. Khung có bản mới (scripts/update_base.py).
 4. Tên model AI và địa chỉ API trong code — dịch vụ hay bỏ model cũ, AI đối chiếu tài liệu chính thức.
-5. Lần xác thực kết quả gần nhất (data/samples/ket_qua_kiem_tra.json).
+5. Lần xác thực kết quả gần nhất (data/samples/ket_qua_kiem_tra.json) + nguồn tài liệu quá hạn xem lại (data/sources.json).
 Ghi một dòng tóm tắt vào cuối contexts/features/health_log.md (AI đọc ở đầu phiên để biết lần khám gần nhất).
 """
 import json
@@ -23,6 +23,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 HEALTH_LOG = ROOT / "contexts" / "features" / "health_log.md"
 RESULT_FILE = ROOT / "data" / "samples" / "ket_qua_kiem_tra.json"
+SOURCES_FILE = ROOT / "data" / "sources.json"
 MODEL = re.compile(r"""["']((?:gpt|o\d|chatgpt|claude|gemini|gemma|llama|qwen|mistral|deepseek|grok|sonar)[\w.:/-]*)["']""",
                    re.IGNORECASE)
 API_HOST = re.compile(r"https://([a-z0-9.-]+\.[a-z]{2,})(/[\w./-]*)?", re.IGNORECASE)
@@ -97,6 +98,16 @@ def last_verification() -> tuple[str, bool]:
     return f"{passed}/{total} đạt, ngày {oldest}", stale
 
 
+def overdue_sources() -> list[str]:
+    try:
+        sources = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    today = date.today().isoformat()
+    return [f"{s.get('title', '?')} (hạn {s['review_before']})" for s in sources
+            if isinstance(s, dict) and s.get("review_before") and s["review_before"] < today]
+
+
 def main() -> int:
     print("Đang khám tool (mất 1–3 phút)...\n")
     ok, detail = check_tool()
@@ -119,6 +130,11 @@ def main() -> int:
     for line in found or ["      (không có)"]:
         print(f"      {line}")
     print(f"[{'CŨ' if stale else 'OK'}] Xác thực kết quả gần nhất: {verification}")
+    overdue = overdue_sources()
+    if overdue:
+        print(f"[CŨ] Nguồn tài liệu quá hạn xem lại (tra bản mới, hỏi người dùng trước khi đổi số): {len(overdue)}")
+        for line in overdue:
+            print(f"      {line}")
 
     summary = (f"- {date.today().isoformat()}: check.py {'đạt' if ok else 'KHÔNG đạt'}; "
                f"{len(in_range)} thư viện có bản mới, {len(major)} bản lớn; {len(found)} model/API cần đối chiếu; "

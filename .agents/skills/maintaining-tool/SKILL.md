@@ -20,6 +20,7 @@ Chạy `<python của .venv> scripts/doctor.py`. Script chỉ xem, không sửa;
 | Thư viện có **bản lớn** mới | Có cả ở danh sách "trong khoảng" → được nâng cùng lượt trên, nhưng đọc ghi chú phát hành (release notes) và thử kỹ luồng chính. Chỉ có ở danh sách bản lớn (ngoài khoảng) → không tự nâng; đáng nâng thì báo người dùng 1 câu + hỏi |
 | Khung có bản mới | Làm theo skill `updating-from-base` |
 | Model AI / API trong code | Tra **tài liệu chính thức** của dịch vụ (skill `researching-before-building`): model còn dùng được không, có ngày ngừng không. Sắp / đã ngừng → đổi sang model dịch vụ khuyên dùng thay thế, cập nhật giá trong code, chạy lại xác thực. Giá mới khác nhiều → **báo người dùng trước khi đổi** |
+| Nguồn tài liệu quá hạn xem lại | Tra xem tổ chức ban hành có bản mới không (skill `researching-before-building` mục 3). Có thay đổi số → gửi người dùng duyệt trước khi đổi; không đổi → cập nhật `review_before` |
 | Xác thực kết quả cũ / chưa có | Chưa có → viết theo skill `verifying-tool-results`. Cũ hơn 90 ngày → chạy lại `check.py` là đủ (script xác thực tự ghi lại ngày) |
 
 Không chắc một thay đổi có an toàn không → hỏi người dùng, đừng đoán.

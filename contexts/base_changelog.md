@@ -133,3 +133,10 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Session state mới: `auth_user` (dict tên + quyền, do `src/auth/` quản lý).
 - Cấu hình mới (chỉ khi bật): `APP_AUTH`, `APP_ADMIN_USER`, `APP_ADMIN_PASSWORD`, `AI_BASE_URL`, `AI_API_KEY`, `AI_DAILY_LIMIT_USD`.
 - Đã xác thực: AppTest toàn bộ luồng đăng nhập (sai mật khẩu, quản trị, tạo tài khoản, người dùng thường không thấy màn hình quản trị, khoá tài khoản, chặn sau 5 lần sai, đăng xuất, nhật ký); `ask_ai()` với máy chủ AI giả (hạn mức, lỗi 404, mất mạng, sổ chi phí); `read_google_sheet()` với sheet công khai thật; `expect.py` + thanh bên với một tool thử (có trường hợp cố ý sai); `doctor.py` với thư viện bị hạ bản.
+
+## [2026-12-22] Đề xuất cho lĩnh vực cần kiểm chứng (sức khoẻ, dinh dưỡng, thuốc, pháp luật, tài chính...)
+
+- Skill `researching-before-building` mục 3: trước khi dùng số liệu chuyên môn, AI **hỏi nguồn** (người dùng gửi tài liệu / AI tìm nguồn chính thống để họ duyệt / cả hai), rồi liệt kê các lớp kiểm chứng để người dùng chọn: hiện nguồn trên tool, dòng lưu ý, chuyên gia duyệt, phép thử từ ví dụ trong tài liệu, cảnh báo vượt ngưỡng, hẹn ngày xem lại nguồn. Số chưa có nguồn được duyệt không đưa vào tool như số thật.
+- `data/sources.json` + `show_sources()` trong `src/utils/trust.py` (thanh bên "Nguồn tài liệu", ai duyệt, dòng lưu ý); `scripts/doctor.py` nhắc nguồn quá hạn `review_before`.
+- `AGENTS.md` mục 4: thêm dòng vào bảng "Tính năng có sẵn — CHỈ ĐỀ XUẤT".
+- Đã xác thực: AppTest thanh bên với 2 nguồn (1 đã duyệt, 1 chưa) + dòng lưu ý; doctor báo đúng nguồn quá hạn.

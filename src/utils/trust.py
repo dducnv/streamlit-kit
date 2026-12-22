@@ -1,5 +1,7 @@
-"""Cho người dùng thấy tool đã được kiểm tra thế nào: đọc data/samples/ket_qua_kiem_tra.json
-(do scripts/verify_*.py ghi qua scripts/expect.py) và hiện ở thanh bên. Chưa có file -> không hiện gì."""
+"""Cho người dùng thấy vì sao tin được tool (ĐỀ XUẤT — chỉ thêm vào app.py khi người dùng đồng ý, AGENTS.md mục 4):
+- show_verification(): kết quả kiểm tra với dữ liệu mẫu (data/samples/ket_qua_kiem_tra.json, do scripts/expect.py ghi).
+- show_sources(): nguồn tài liệu của công thức / ngưỡng (data/sources.json) + dòng lưu ý.
+Chưa có file -> không hiện gì."""
 import json
 from datetime import date
 
@@ -9,11 +11,12 @@ from config.settings import DATA_DIR
 from src.utils.ui import text
 
 RESULT_FILE = DATA_DIR / "samples" / "ket_qua_kiem_tra.json"
+SOURCES_FILE = DATA_DIR / "sources.json"
 
 
-def _load() -> dict:
+def _load(path=RESULT_FILE):
     try:
-        return json.loads(RESULT_FILE.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
@@ -37,3 +40,23 @@ def show_verification() -> None:
         rows = [{cols[0]: c["name"], cols[1]: c["expected"], cols[2]: c["actual"], cols[3]: c["ok"]}
                 for record in records.values() for c in record.get("cases", [])]
         st.dataframe(rows, hide_index=True, width="stretch")
+
+
+def show_sources(disclaimer: str = "") -> None:
+    """Thanh bên: "Nguồn tài liệu (3)" — tên, tổ chức, năm, dùng cho gì, link, ai đã duyệt. disclaimer: dòng lưu ý."""
+    sources = _load(SOURCES_FILE)
+    if disclaimer:
+        st.sidebar.caption(f":material/info: {disclaimer}")
+    if not isinstance(sources, list) or not sources:
+        return
+    with st.sidebar.expander(text("sources", n=str(len(sources))), icon=":material/menu_book:"):
+        for item in sources:
+            title = f"[{item.get('title', '?')}]({item['url']})" if item.get("url") else item.get("title", "?")
+            meta = ", ".join(str(x) for x in (item.get("org"), item.get("year")) if x)
+            st.markdown(f"**{title}**" + (f" — {meta}" if meta else ""))
+            if item.get("used_for"):
+                st.caption(f"{text('used_for')}: {item['used_for']}")
+            if item.get("reviewed_by"):
+                st.caption(text("reviewed", who=item["reviewed_by"], day=item.get("reviewed_on", "?")))
+            else:
+                st.caption(text("not_reviewed"))

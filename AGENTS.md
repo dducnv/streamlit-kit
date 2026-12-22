@@ -103,6 +103,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 | Gửi dữ liệu về con người cho AI / dịch vụ ngoài | Ẩn danh trước khi gửi, hoặc AI chạy ngay trên máy (dữ liệu không rời máy) | `contexts/rules/ai_in_tool.md` mục 2 |
 | Dữ liệu nằm ở Google Sheets, cơ sở dữ liệu, phần mềm khác | Đọc thẳng từ nguồn (khỏi tải file mỗi lần) | `contexts/rules/data_sources.md` |
 | "Số có đúng không", đưa tool cho người khác dùng | Hiện "Đã kiểm tra kết quả: 5/5 đạt" trên tool (người dùng yên tâm) | Thêm `show_verification()` (`src/utils/trust.py`) vào `app.py` |
+| Sức khoẻ, dinh dưỡng, thuốc, pháp luật, thuế, tài chính, an toàn — số liệu cần kiểm chứng | Hỏi nguồn: họ gửi tài liệu hay AI tìm nguồn chính thống để họ duyệt; rồi các lớp kiểm chứng (hiện nguồn, lưu ý, chuyên gia duyệt...) | Skill `researching-before-building` mục 3 |
 | Tool lỗi, chạy sai, lâu không dùng | Khám tool (bắt thư viện / model AI sắp hỏng trước khi lỗi) | Skill `maintaining-tool` |
 - Mỗi file dưới ~150 dòng; dài hơn thì tách sang `components/` hoặc `services/`.
 

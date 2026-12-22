@@ -34,9 +34,40 @@ Người dùng là chuyên gia trong ngành của họ; AI thì không. Sai côn
 3. **Xác nhận với người dùng trước khi dùng**: viết lại công thức bằng lời thường + **một ví dụ tính tay** (vd "dòng 1: A = 10, B = 4 → kết quả 2,5"), chờ họ đồng ý.
 4. **Ghi nguồn**: comment ngay trên hàm trong `src/services/` (`# Nguồn: <tên tài liệu>, <năm>, <link>`) và trong `project_overview.md`.
 5. **Đặt hằng số có tên** ở đầu file service (vd `NGUONG_CANH_BAO = 7.0`), không rải số trong code → dễ sửa khi quy định đổi.
-6. **Trên giao diện**: ghi cách tính / nguồn bằng `st.caption(...)` hoặc `help=` của widget. Kết quả dùng để ra quyết định quan trọng → thêm dòng: "Kết quả chỉ để tham khảo, không thay thế đánh giá của chuyên gia."
+6. **Trên giao diện**: ghi cách tính / nguồn bằng `st.caption(...)` hoặc `help=` của widget. Kết quả dùng để ra quyết định quan trọng → đề xuất thêm dòng lưu ý "chỉ để tham khảo, không thay thế chuyên gia" (mục 3).
 
-## 3. Báo lại cho người dùng
+## 3. Lĩnh vực cần kiểm chứng (sức khoẻ, dinh dưỡng, thuốc, pháp luật, thuế, tài chính, an toàn...)
+
+Số sai ở đây có thể gây hại thật (vd tool tính calo, tool cho người bệnh thận). **Không tự chọn nguồn, không tự quyết** — mọi thứ dưới đây là đề xuất, người dùng chọn.
+
+**Bước 1 — hỏi nguồn** (một tin nhắn, trước khi viết công thức / ngưỡng nào):
+> Tool này cần số liệu chuyên môn (vd nhu cầu calo, giới hạn đạm / kali / natri cho người bệnh thận). Bạn muốn lấy từ đâu?
+> 1. **Bạn gửi tài liệu** (hướng dẫn của bác sĩ, bệnh viện, quy định nội bộ) — sát với trường hợp của bạn nhất.
+> 2. **Mình tìm nguồn chính thống** rồi gửi bạn duyệt trước khi dùng.
+> 3. Cả hai.
+
+Chọn 2 → tìm cơ quan / tổ chức chuyên ngành (vd Bộ Y tế, Viện Dinh dưỡng Quốc gia, WHO; bệnh thận: KDIGO, National Kidney Foundation; thực phẩm: USDA FoodData Central), gửi lại **danh sách nguồn + con số sẽ dùng + ví dụ tính tay**, chờ đồng ý. Nguồn mâu thuẫn nhau → nêu khác biệt, để người dùng chọn. Không tra web được → xin người dùng tài liệu.
+
+**Bước 2 — đề xuất lớp kiểm chứng** (liệt kê ngắn, người dùng chọn cái nào làm):
+
+| Đề xuất | Lợi ích | Cách làm |
+|---|---|---|
+| Hiện nguồn ngay trên tool | Ai dùng cũng biết số lấy từ đâu, năm nào | Ghi `data/sources.json`, thêm `show_sources(...)` (`src/utils/trust.py`) vào `app.py` |
+| Dòng lưu ý "chỉ để tham khảo, không thay thế bác sĩ / chuyên gia" (**khuyên dùng** với sức khoẻ, thuốc) | Người dùng không hiểu nhầm là lời khuyên cá nhân | `show_sources(disclaimer=...)` hoặc `st.caption` cạnh kết quả |
+| Nhờ chuyên gia duyệt bảng số trước khi dùng | Có người chịu trách nhiệm chuyên môn | Xuất bảng ngưỡng / công thức ra file cho họ xem; ghi `reviewed_by`, `reviewed_on` trong `data/sources.json` |
+| Phép thử bằng ví dụ có sẵn trong tài liệu nguồn | Chứng minh tool tính đúng như tài liệu | `scripts/verify_<ten>.py` (skill `verifying-tool-results`), ghi trang / mục của ví dụ trong tên phép thử |
+| Cảnh báo khi số nhập / kết quả vượt ngưỡng an toàn | Bắt lỗi gõ nhầm và trường hợp nguy hiểm | Ngưỡng lấy từ nguồn đã duyệt, hiện `st.warning` |
+| Hẹn ngày xem lại nguồn | Hướng dẫn chuyên môn được cập nhật vài năm một lần | `review_before` trong `data/sources.json`; `scripts/doctor.py` nhắc khi quá hạn |
+
+Luôn giữ (không phải đề xuất): số chưa có nguồn được duyệt thì **không** đưa vào tool như số thật — để trống / ghi rõ "chưa kiểm chứng". Tool đi vào chẩn đoán, liều thuốc cho từng người → nói rõ rủi ro trong 1 câu và đề xuất chuyên gia duyệt; người dùng vẫn là người quyết định. Dữ liệu sức khoẻ là dữ liệu nhạy cảm → `security_rules.md` mục 5.
+
+`data/sources.json` (lên Git):
+```json
+[{"title": "Tên tài liệu", "org": "Tổ chức ban hành", "year": 2020, "url": "https://...",
+  "used_for": "Giới hạn kali, đạm", "reviewed_by": "", "reviewed_on": "", "review_before": "2027-12-31"}]
+```
+
+## 4. Báo lại cho người dùng
 
 - Đã xác nhận điều gì, từ nguồn nào (kèm link).
 - Điều gì còn là **giả định** và cần họ kiểm tra lại.

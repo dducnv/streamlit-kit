@@ -28,7 +28,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   └── utils/
 │       ├── state_manager.py    --> DEFAULTS (dữ liệu phiên, không phải key widget) + init_session_state()
 │       ├── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo người quản lý)
-│       ├── trust.py            --> Thanh bên "Đã kiểm tra kết quả: 5/5 đạt" (đọc data/samples/ket_qua_kiem_tra.json)
+│       ├── trust.py            --> (Đề xuất) thanh bên "Đã kiểm tra: 5/5 đạt" + nguồn tài liệu (data/sources.json)
 │       ├── ai_client.py        --> ask_ai(): gọi AI (dịch vụ ngoài hoặc Ollama trên máy) có hạn mức chi phí
 │       ├── ai_budget.py        --> Hạn mức AI_DAILY_LIMIT_USD, sổ chi phí outputs/ai_usage/, ai_usage_caption()
 │       ├── privacy.py          --> anonymize() / anonymize_table(): ẩn danh trước khi gửi ra ngoài

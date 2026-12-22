@@ -19,6 +19,8 @@ TEXTS = {
         "verified_bad": "Có phép thử chưa đạt: {passed}/{total}",
         "verified_note": "Lần gần nhất: {day}. Tool được chạy với dữ liệu mẫu có đáp án biết trước{sample}.",
         "verified_cols": "Phép thử|Mong đợi|Tool ra|Đạt",
+        "sources": "Nguồn tài liệu ({n})", "used_for": "Dùng cho", "reviewed": "Đã được {who} duyệt ngày {day}",
+        "not_reviewed": "Chưa có chuyên gia duyệt",
     },
     "en": {
         "server_missing": "This tool is missing: {names}. Ask the tool's administrator to add it to the "
@@ -34,6 +36,8 @@ TEXTS = {
         "verified_bad": "Some checks failed: {passed}/{total}",
         "verified_note": "Last run: {day}. The tool was run on sample data with known answers{sample}.",
         "verified_cols": "Check|Expected|Tool gave|Passed",
+        "sources": "Sources ({n})", "used_for": "Used for", "reviewed": "Reviewed by {who} on {day}",
+        "not_reviewed": "Not yet reviewed by an expert",
     },
 }
 
