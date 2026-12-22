@@ -7,12 +7,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Khám định kỳ (job health): ngày 1 hằng tháng thử nâng thư viện lên bản mới nhất. Bấm "Run workflow" để chạy ngay.
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   check:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,7 +33,7 @@ jobs:
   # Chạy 2 lần: lần 1 tự cài đặt, lần 2 phải bỏ qua bước cài.
   # Chỉ chạy ở repo khung (tool không sửa run.bat / run.sh; tránh tốn phút GitHub của repo tool).
   launcher:
-    if: github.repository == 'dducnv/streamlit-kit'
+    if: github.repository == 'dducnv/streamlit-kit' && github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +66,7 @@ jobs:
   # Bộ cài một dòng lệnh (install.sh / install.ps1): tải khung từ nhánh stable bằng Git hoặc bản nén.
   # Tên có dấu phải ra đúng tên thư mục; bản nén phải giữ cả thư mục ẩn (.claude, .agents...).
   installer:
-    if: github.repository == 'dducnv/streamlit-kit'
+    if: github.repository == 'dducnv/streamlit-kit' && github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
@@ -107,6 +112,23 @@ jobs:
           if [ "${{ matrix.mode }}" = git ]; then git -C "$t" rev-parse HEAD; fi
           # Thư mục đã có -> phải báo lỗi, không ghi đè
           if bash install.sh "tool-bao-cao-don-hang" < /dev/null; then exit 1; fi
+
+  # "Bác sĩ tool" trên GitHub: thử nâng mọi thư viện (không lưu gì vào repo) rồi chạy check.py + script xác thực.
+  # Thất bại = bản mới của thư viện sẽ làm hỏng tool -> GitHub gửi email; mở tool, nhờ AI "khám tool" (skill maintaining-tool).
+  # Repo không có hoạt động 60 ngày thì GitHub tự tắt lịch này; đẩy code lên lại là chạy tiếp.
+  health:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv lock --upgrade
+      - run: uv sync
+      - run: .venv/bin/python scripts/bootstrap.py
+      # CI=false: check.py tự tạo lại requirements.txt theo uv.lock vừa nâng thay vì báo lệch
+      - run: .venv/bin/python scripts/check.py
+        env:
+          CI: "false"
 
   release:
     needs: [check, launcher, installer]

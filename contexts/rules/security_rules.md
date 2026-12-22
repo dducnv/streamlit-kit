@@ -22,12 +22,12 @@ File này quy định các tiêu chuẩn bảo mật cho tool. Mọi AI Agent v�
 
 ## 4. (Tuỳ chọn) Khi Đưa Tool Lên Máy Chủ Cho Nhiều Người Dùng (Coolify)
 - Key đặt trong **Environment Variables** của ứng dụng trên Coolify (đọc qua `get_config`). Trên máy chủ, `require_config` không hiện ô nhập khoá mà báo nhờ người quản lý (vì file trong container mất khi deploy lại và mọi người dùng chung).
-- Ai có link cũng dùng được tool (và tiêu tiền API) → bật **HTTP Basic Authentication** của Coolify (General → Security → Authentication) trước khi chia sẻ link. Xem `contexts/rules/deploy_coolify.md`.
+- Ai có link cũng dùng được tool (và tiêu tiền API) → **bắt buộc** bật đăng nhập trước khi chia sẻ link: `APP_AUTH=password` (mỗi người một tài khoản, có nhật ký — `contexts/rules/team_sharing.md`) hoặc HTTP Basic Authentication của Coolify + `APP_AUTH=proxy`. Xem `contexts/rules/deploy_coolify.md`.
 
 ## 5. Dữ liệu cá nhân / nhạy cảm
 Ví dụ: họ tên, số điện thoại, địa chỉ, email, số giấy tờ tuỳ thân, và mọi dữ liệu người dùng coi là riêng tư.
 - **Hỏi khi khởi tạo**: đầu vào là dữ liệu về con người mà chưa rõ có nhạy cảm không → hỏi người dùng. Ghi kết quả vào `project_overview.md`.
-- **Không gửi ra ngoài khi chưa được đồng ý**: không gửi dữ liệu nhạy cảm tới API bên ngoài (kể cả dịch vụ AI) nếu người dùng chưa đồng ý rõ ràng. Nên ẩn danh hoá trước (bỏ / che tên, SĐT, địa chỉ, số giấy tờ) và chỉ gửi các cột thật sự cần.
+- **Không gửi ra ngoài khi chưa được đồng ý**: không gửi dữ liệu nhạy cảm tới API bên ngoài (kể cả dịch vụ AI) nếu người dùng chưa đồng ý rõ ràng. Nên ẩn danh hoá trước bằng `anonymize()` / `anonymize_table()` trong `src/utils/privacy.py` (bỏ cột tên, che SĐT, email, số giấy tờ) và chỉ gửi các cột thật sự cần. Quá nhạy cảm → AI chạy trên máy (`contexts/rules/ai_in_tool.md` mục 2).
 - **Không lưu thừa**: xử lý file tải lên trong bộ nhớ; chỉ ghi ra `outputs/` khi tính năng cần, và đặt tên file theo phiên để người dùng khác không mở được nhầm.
 - **Không để lộ**: không in nội dung dữ liệu ra log / terminal; thông báo lỗi chỉ nói lỗi gì, không kèm dữ liệu.
 - **Không đưa lên Git**: dữ liệu thật không đặt trong `data/` (chỉ dữ liệu mẫu đã ẩn danh). Cần thì thêm tên file vào `.gitignore`.

@@ -27,6 +27,10 @@ Bạn **không cần biết lập trình**. Mở công cụ AI (Claude Code, Cur
 - **Ô nhập khoá ngay trên tool**: dán API key vào ô, bấm Lưu — không phải sửa file cấu hình.
 - **Mỗi lần xong tính năng đều lưu phiên bản**: hỏng thì nói "quay lại bản trước".
 - **Tự nhận bản mới của khung**: quy tắc, script được cải tiến thì mọi tool tự cập nhật.
+- **Người dùng thấy tool đã được kiểm tra**: thanh bên hiện "Đã kiểm tra kết quả: 5/5 đạt", mở ra xem từng phép thử với dữ liệu mẫu.
+- **Bác sĩ tool**: AI định kỳ khám tool (thư viện cũ, model AI sắp bị ngừng, phép tính còn đúng không) và sửa trước khi hỏng.
+- **Chia sẻ cho cả phòng**: bật đăng nhập, mỗi người một tài khoản, quản trị viên xem nhật ký ai làm gì.
+- **AI trong tool có giới hạn chi phí**: hạn mức tiền mỗi ngày, ẩn danh dữ liệu trước khi gửi, hoặc dùng AI chạy ngay trên máy cho dữ liệu nhạy cảm.
 - AI trả lời và làm giao diện **bằng ngôn ngữ của bạn**. Muốn cho cả nhóm dùng: có sẵn `Dockerfile` để đưa lên máy chủ.
 
 **Bắt đầu nhanh** — mở công cụ AI ở thư mục chứa các dự án (Windows nên dùng `C:\Projects`), dán:

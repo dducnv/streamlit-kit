@@ -25,7 +25,17 @@ description: "Dùng sau khi viết xong hoặc sửa luồng chính của tool (
 3. **Trường hợp lỗi**: service phải `raise` lỗi rõ ràng (vd "file thiếu cột Ngày"), **không** im lặng trả kết quả sai.
 4. **Cần thao tác trên giao diện** → dùng `streamlit.testing.v1.AppTest`: bấm nút `at.button(key="...").click().run()`; tải file `at.file_uploader[0].upload("mau.csv", du_lieu_bytes, "text/csv").run()` (thứ tự: tên file, nội dung, loại file); chọn `at.selectbox(key="...").set_value(...).run()`. Hoặc chạy nền app như `AGENTS.md` mục 2.
 5. **API trả phí** → chỉ gọi thật khi người dùng đồng ý, mặc định thử với 1 mục nhỏ nhất. Chưa có khoá → ghi "chưa thử được với API thật".
-6. **Lưu phần kiểm tra thành `scripts/verify_<ten>.py`**: in ĐẠT / KHÔNG ĐẠT từng trường hợp, thoát mã 1 nếu có trường hợp không đạt. `check.py` tự chạy mọi `scripts/verify_*.py` → lần sửa sau làm hỏng phép tính sẽ bị phát hiện ngay.
+6. **Lưu phần kiểm tra thành `scripts/verify_<ten>.py`** bằng `scripts/expect.py` (mỗi trường hợp: tên dễ hiểu với người dùng, hàm, kết quả mong đợi hoặc `raises=ValueError`):
+   ```python
+   from expect import Case, run_cases              # dòng đầu tiên
+   from src.services.report_service import summarize
+
+   run_cases("Báo cáo doanh thu", [
+       Case("Tổng doanh thu file mẫu", lambda: summarize("data/samples/mau.xlsx")["Tổng"], 12_500_000),
+       Case("File thiếu cột Đơn giá phải báo lỗi", lambda: summarize("data/samples/thieu_cot.xlsx"), raises=ValueError),
+   ], sample="data/samples/mau.xlsx")
+   ```
+   `check.py` tự chạy mọi `scripts/verify_*.py` → lần sửa sau làm hỏng phép tính sẽ bị phát hiện ngay. Kết quả được ghi vào `data/samples/ket_qua_kiem_tra.json` (lên Git) và tool **hiện cho người dùng** ở thanh bên ("Đã kiểm tra kết quả: 5/5 đạt", mở ra xem từng phép thử) — nên đặt tên trường hợp bằng lời người dùng hiểu.
 
 ## 3. Báo cho người dùng
 

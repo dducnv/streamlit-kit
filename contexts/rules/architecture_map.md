@@ -24,25 +24,34 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 │   │   └── home.py             --> Màn hình chính (thay bằng giao diện tool thật)
 │   ├── components/             --> Khối giao diện dùng lại nhiều lần
 │   ├── services/               --> Gọi API, xử lý dữ liệu, tạo file (không dùng widget Streamlit)
+│   ├── auth/                   --> (Khung) đăng nhập APP_AUTH, require_role(), log_activity(), màn hình "Người dùng"
 │   └── utils/
 │       ├── state_manager.py    --> DEFAULTS (dữ liệu phiên, không phải key widget) + init_session_state()
-│       └── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo người quản lý)
+│       ├── ui.py               --> page_header(), require_config() (thiếu key → ô nhập khoá / báo người quản lý)
+│       ├── trust.py            --> Thanh bên "Đã kiểm tra kết quả: 5/5 đạt" (đọc data/samples/ket_qua_kiem_tra.json)
+│       ├── ai_client.py        --> ask_ai(): gọi AI (dịch vụ ngoài hoặc Ollama trên máy) có hạn mức chi phí
+│       ├── ai_budget.py        --> Hạn mức AI_DAILY_LIMIT_USD, sổ chi phí outputs/ai_usage/, ai_usage_caption()
+│       ├── privacy.py          --> anonymize() / anonymize_table(): ẩn danh trước khi gửi ra ngoài
+│       └── data_sources.py     --> read_google_sheet() — nguồn khác xem rules/data_sources.md
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
 │   ├── check.py                --> Kiểm tra cú pháp, soát quy tắc, mở thử mọi màn hình (bắt buộc trước khi bàn giao)
+│   ├── expect.py               --> Viết scripts/verify_<ten>.py ngắn gọn (Case, run_cases) + ghi kết quả cho tool hiện
+│   ├── doctor.py               --> "Bác sĩ tool": khám check.py, thư viện cũ, model AI, khung mới (skill maintaining-tool)
 │   ├── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
 │   ├── restore_version.py      --> Liệt kê bản đã lưu / đưa phần của tool về bản cũ (AGENTS.md mục 8)
 │   ├── save_key.py             --> Ghi 1 khoá vào config/.env mà AI không cần mở file đó
 │   ├── uv_lock.py              --> Giữ uv.lock / requirements.txt khớp pyproject.toml; Dockerfile khớp .python-version
 │   └── code_rules.py           --> Các luật soát code check.py dùng (thiếu timeout, file_uploader thiếu type...)
 ├── contexts/
-│   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify)
-│   ├── features/               --> project_overview.md + feature_log.md (AI cập nhật cho tool)
+│   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify,
+│   │                               ai_in_tool, data_sources, team_sharing)
+│   ├── features/               --> project_overview.md + feature_log.md (AI cập nhật cho tool) + health_log.md (doctor.py ghi)
 │   └── base_changelog.md       --> Nhật ký thay đổi của khung (chỉ người bảo trì khung ghi)
 ├── data/                       --> Dữ liệu tĩnh / dữ liệu mẫu
 ├── outputs/                    --> File tool sinh ra (KHÔNG lên Git)
 ├── .streamlit/config.toml      --> Tự reload khi lưu code, giới hạn upload, theme
-├── .agents/skills/<ten>/SKILL.md --> Skill của khung (BẢN GỐC — sửa ở đây): researching-before-building, verifying-tool-results, updating-from-base
+├── .agents/skills/<ten>/SKILL.md --> Skill của khung (BẢN GỐC — sửa ở đây): researching-before-building, verifying-tool-results, updating-from-base, maintaining-tool
 ├── .claude/settings.json       --> Quyền cho Claude Code: cho sẵn lệnh an toàn, hỏi trước khi push / xoá, chặn đọc config/.env
 ├── .claude/skills/<ten>/       --> Bản chép cho Claude Code, bootstrap.py tự chép đè từ .agents/skills (cùng lên Git)
 │                                   developing-with-streamlit ở cả 2 nơi do bootstrap.py chép từ thư viện (KHÔNG lên Git)

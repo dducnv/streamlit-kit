@@ -15,6 +15,10 @@ TEXTS = {
         "save_failed": "Không lưu được vào config/.env: {error}",
         "saved_where": "Khoá được lưu trong file `config/.env` trên máy này, không đưa lên Git.",
         "ready": "Ứng dụng đã sẵn sàng. Hãy mô tả công cụ bạn muốn cho AI để bắt đầu xây dựng.",
+        "verified_ok": "Đã kiểm tra kết quả: {passed}/{total} đạt",
+        "verified_bad": "Có phép thử chưa đạt: {passed}/{total}",
+        "verified_note": "Lần gần nhất: {day}. Tool được chạy với dữ liệu mẫu có đáp án biết trước{sample}.",
+        "verified_cols": "Phép thử|Mong đợi|Tool ra|Đạt",
     },
     "en": {
         "server_missing": "This tool is missing: {names}. Ask the tool's administrator to add it to the "
@@ -26,14 +30,19 @@ TEXTS = {
         "save_failed": "Could not save to config/.env: {error}",
         "saved_where": "The key is stored in `config/.env` on this computer and is never uploaded to Git.",
         "ready": "The app is ready. Describe the tool you want to your AI assistant to start building.",
+        "verified_ok": "Results checked: {passed}/{total} passed",
+        "verified_bad": "Some checks failed: {passed}/{total}",
+        "verified_note": "Last run: {day}. The tool was run on sample data with known answers{sample}.",
+        "verified_cols": "Check|Expected|Tool gave|Passed",
     },
 }
 
 
-def text(key: str, **values: str) -> str:
-    """Chữ có sẵn của kit theo APP_LANG (mặc định vi; ngôn ngữ chưa có trong TEXTS dùng en)."""
+def text(key: str, table: dict | None = None, **values: str) -> str:
+    """Chữ có sẵn của kit theo APP_LANG (mặc định vi; ngôn ngữ chưa có dùng en). table: bảng chữ khác cùng kiểu TEXTS."""
+    table = table or TEXTS
     lang = get_config("APP_LANG", "vi").strip().lower()
-    return TEXTS.get(lang, TEXTS["en"])[key].format(**values)
+    return table.get(lang, table["en"])[key].format(**values)
 
 
 def page_header(title: str, icon: str, description: str = "") -> None:

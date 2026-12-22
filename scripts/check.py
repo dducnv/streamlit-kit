@@ -13,7 +13,9 @@
    (luật đọc cấu trúc code nằm ở scripts/code_rules.py).
 4. Thư viện & Python (scripts/uv_lock.py): uv.lock khớp pyproject.toml, requirements.txt khớp uv.lock
    (trên máy: tự sửa; trên GitHub: báo lỗi), Dockerfile dùng cùng bản Python với .python-version.
-5. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0).
+5. Mở thử màn hình đăng nhập + màn hình "Người dùng" của quản trị viên (src/auth/, khi APP_AUTH=password).
+6. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0); có code trong
+   src/services/ mà chưa có script nào -> CẢNH BÁO (skill verifying-tool-results).
 Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
 """
 import ast
@@ -119,8 +121,45 @@ def check_rules() -> None:
             warnings.append(f"{name}: dài {len(lines)} dòng (nên dưới ~{MAX_LINES}) — tách sang components/ hoặc services/")
 
 
+def check_auth_pages() -> None:
+    """Đăng nhập bật (APP_AUTH=password): màn hình đăng nhập và màn hình quản trị phải mở được."""
+    import tempfile
+
+    import config.settings as settings
+    from streamlit.testing.v1 import AppTest
+
+    saved = settings._ENV_FILES, settings.OUTPUTS_DIR, {k: os.environ.get(k) for k in ("APP_AUTH", "APP_ADMIN_PASSWORD")}
+    with tempfile.TemporaryDirectory() as temp:
+        settings._ENV_FILES, settings.OUTPUTS_DIR = (), Path(temp)  # không đụng config/.env và outputs/ thật
+        os.environ.update(APP_AUTH="password", APP_ADMIN_PASSWORD="check-dummy-value")
+        try:
+            at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+            at.run()
+            problems = [f"màn hình đăng nhập: {e.message}" for e in at.exception]
+            if not at.exception and not at.form_submit_button:
+                problems.append("APP_AUTH=password nhưng không hiện ô đăng nhập (app.py cần gọi require_login())")
+            at.session_state["auth_user"] = {"name": "admin", "role": "admin"}
+            at.run()
+            at.switch_page("src/auth/admin_page.py")
+            at.run()
+            problems += [f"src/auth/admin_page.py: {e.message}" for e in at.exception]
+        except Exception as exc:  # noqa: BLE001
+            problems = [f"đăng nhập: {exc}"]
+        finally:
+            settings._ENV_FILES, settings.OUTPUTS_DIR = saved[0], saved[1]
+            for key, value in saved[2].items():
+                os.environ.pop(key, None) if value is None else os.environ.__setitem__(key, value)
+    errors.extend(problems)
+    if not problems:
+        print("[OK] Đăng nhập + màn hình Người dùng chạy không lỗi")
+
+
 def run_verify_scripts() -> None:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    services = [p for p in (ROOT / "src" / "services").glob("*.py") if p.name != "__init__.py"]
+    if services and not list((ROOT / "scripts").glob("verify_*.py")):
+        warnings.append("src/services/ đã có code nhưng chưa có scripts/verify_*.py — kiểm tra kết quả với dữ liệu "
+                        "mẫu theo skill verifying-tool-results (người dùng sẽ thấy \"đã kiểm tra\" trên tool)")
     for script in sorted((ROOT / "scripts").glob("verify_*.py")):
         name = script.relative_to(ROOT).as_posix()
         result = subprocess.run([sys.executable, str(script)], cwd=ROOT, capture_output=True, text=True,
@@ -162,6 +201,8 @@ def main() -> int:
         check_kit_only_files()
         use_dummy_keys()
         check_pages()
+        if (ROOT / "src" / "auth" / "admin_page.py").exists():
+            check_auth_pages()
         run_verify_scripts()
     if warnings:
         print("\n[CẢNH BÁO] Nên sửa:")

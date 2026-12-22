@@ -27,6 +27,10 @@
 - **Key input right in the tool**: paste your API key into a box and click Save — no config files to edit.
 - **A saved version after every feature**: if something breaks, just say "go back to the previous version".
 - **Automatic kit updates**: when the rules and scripts improve, every tool picks up the new version.
+- **Users can see the tool was checked**: the sidebar shows "Results checked: 5/5 passed", with every check on sample data listed.
+- **Tool doctor**: the AI regularly checks up on the tool (outdated libraries, AI models about to be retired, whether calculations still hold) and fixes things before they break.
+- **Share with your team**: turn on sign-in, one account per person, and an activity log for the administrator.
+- **AI inside the tool with a spending cap**: a daily budget, anonymizing data before sending it, or a local AI for sensitive data.
 - The AI talks to you and builds the interface **in your language**. Want your whole team to use it? A `Dockerfile` is included for deploying to a server.
 
 **Quick start** — open your AI tool in the folder where you keep your projects (on Windows, `C:\Projects` works best) and paste:

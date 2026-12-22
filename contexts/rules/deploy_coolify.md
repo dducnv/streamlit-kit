@@ -49,10 +49,12 @@ OPENAI_API_KEY=sk-...
 
 Không làm bước này thì file trong `outputs/` sẽ mất mỗi lần deploy lại.
 
-## Bước 5. (Khuyên dùng) Đặt mật khẩu cho tool
+## Bước 5. (Bắt buộc) Đặt đăng nhập cho tool
 
-**General → Security → Authentication** → chọn **HTTP Basic Authentication** → điền Username, Password → Save.
-Không đặt thì ai biết link cũng dùng được tool (và tiêu tiền API của bạn).
+Không đặt thì ai biết link cũng dùng được tool (và tiêu tiền API của bạn). Chọn một trong hai:
+
+- **Mỗi người một tài khoản (khuyên dùng):** thêm vào Environment Variables `APP_AUTH=password` và `APP_ADMIN_PASSWORD=<mật khẩu mạnh>` (cùng dòng `# coolify: buildtime=false`), **bắt buộc** làm Bước 4. Đăng nhập bằng `admin` → màn hình **Người dùng** để tạo tài khoản, xem nhật ký. Chi tiết: `team_sharing.md`.
+- **Một mật khẩu chung:** **General → Security → Authentication** → **HTTP Basic Authentication** → điền Username, Password → Save, rồi thêm `APP_AUTH=proxy`.
 
 ## Bước 6. Deploy
 

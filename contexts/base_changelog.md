@@ -120,3 +120,14 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Session state mới: không có. Cấu hình cần có: không.
 - Tool **không** nhận thư mục `evals/` (bị bỏ khi tách / cập nhật khung, không có trong bản nén tải về).
 - Đã xác thực: `evals/run.py --selftest` — 4 lời giải mẫu đạt, 4 khung trống trượt.
+
+## [2026-12-22] Tin được kết quả, bác sĩ tool, chia sẻ cho nhóm, AI trong tool an toàn
+
+- **Tin được kết quả:** `scripts/expect.py` để viết `scripts/verify_<ten>.py` ngắn gọn; kết quả ghi vào `data/samples/ket_qua_kiem_tra.json` và tool hiện ở thanh bên "Đã kiểm tra kết quả: 5/5 đạt" (`src/utils/trust.py`). `check.py` cảnh báo khi có code trong `src/services/` mà chưa có script xác thực.
+- **Bác sĩ tool:** `scripts/doctor.py` (check.py, thư viện có bản mới, khung mới, model AI / API trong code, độ cũ của lần xác thực) + skill `maintaining-tool`; AI khám ở đầu phiên khi lần khám gần nhất quá 30 ngày (`contexts/features/health_log.md`). `check.yml` có job `health` mỗi tháng thử nâng thư viện.
+- **Chia sẻ cho nhóm:** `src/auth/` — `APP_AUTH=off|password|proxy`, mỗi người một tài khoản (mật khẩu băm PBKDF2), chặn 10 phút sau 5 lần sai, màn hình "Người dùng" cho quản trị viên (tạo / khoá / đặt lại mật khẩu / xoá, nhật ký + tải CSV), `require_role()`, `log_activity()`. `app.py` gọi `require_login()` + `admin_pages()`. Tool trên máy chủ chưa bật đăng nhập → thanh bên nhắc người quản lý.
+- **AI & dữ liệu:** `src/utils/ai_client.py` (`ask_ai()` cho mọi API kiểu OpenAI-compatible, kể cả Ollama trên máy), `ai_budget.py` (hạn mức `AI_DAILY_LIMIT_USD`, sổ chi phí), `privacy.py` (ẩn danh), `data_sources.py` (Google Sheets chia sẻ bằng link). Quy tắc mới: `contexts/rules/ai_in_tool.md`, `data_sources.md`, `team_sharing.md`.
+- File đã sửa: `app.py`, `config/.env.example` (`APP_AUTH`, các dòng `AI_*` để dạng ghi chú), `src/utils/ui.py` (`text(key, table)`), `scripts/check.py`, `.github/workflows/check.yml`, `AGENTS.md`, `contexts/rules/*.md`, skill `verifying-tool-results`.
+- Session state mới: `auth_user` (dict tên + quyền, do `src/auth/` quản lý).
+- Cấu hình mới: `APP_AUTH` (mặc định `off`), tuỳ chọn `APP_ADMIN_USER`, `APP_ADMIN_PASSWORD`, `AI_BASE_URL`, `AI_API_KEY`, `AI_DAILY_LIMIT_USD`.
+- Đã xác thực: AppTest toàn bộ luồng đăng nhập (sai mật khẩu, quản trị, tạo tài khoản, người dùng thường không thấy màn hình quản trị, khoá tài khoản, chặn sau 5 lần sai, đăng xuất, nhật ký); `ask_ai()` với máy chủ AI giả (hạn mức, lỗi 404, mất mạng, sổ chi phí); `read_google_sheet()` với sheet công khai thật; `expect.py` + thanh bên với một tool thử (có trường hợp cố ý sai); `doctor.py` với thư viện bị hạ bản.
