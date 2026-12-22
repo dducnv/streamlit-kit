@@ -103,3 +103,9 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `README.en.md` (mới): bản tiếng Anh đầy đủ. Thêm ngôn ngữ khác: `README.<mã>.md` + thêm vào dòng chuyển ngôn ngữ.
 - Gộp `LICENSE` (MIT, tạo trên GitHub ở nhánh `stable`) vào `main` để bước phát hành không bị từ chối.
 - Mô tả repo (song ngữ) và topics trên GitHub.
+
+## [2026-12-22] Python tối thiểu 3.11 (sửa Dependabot) + website hướng dẫn
+
+- Streamlit, pandas, watchdog bản mới bỏ Python 3.10 → Dependabot không khoá được thư viện. Nâng `requires-python` lên `>=3.11` (`pyproject.toml`, `uv.lock` gọn lại), cách cài dự phòng trong `run.bat` / `run.sh` và `check.py` cũng đòi ≥ 3.11.
+- Tool đang chạy: không cần làm gì (bản Python chính vẫn là 3.15 qua uv). Máy dùng cách cài dự phòng với Python 3.10 → cần cài Python 3.11 trở lên.
+- README trỏ tới website hướng dẫn song ngữ (nhánh `gh-pages`, https://dducnv.github.io/streamlit-kit/). Ảnh social preview ở `.github/social-preview/` (chỉ dùng ở repo khung).

@@ -141,8 +141,8 @@ def check_dependencies() -> None:
 
 
 def main() -> int:
-    if sys.version_info < (3, 10):
-        errors.append("Python quá cũ, cần >= 3.10 (khuyên dùng 3.12)")
+    if sys.version_info < (3, 11):
+        errors.append("Python quá cũ, cần >= 3.11 (khuyên dùng 3.12)")
     check_syntax()
     if not errors:
         check_rules()

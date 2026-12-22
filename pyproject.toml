@@ -7,8 +7,8 @@
 [project]
 name = "streamlit-tool"
 version = "0.1.0"
-# Cách cài dự phòng (máy không có uv) chấp nhận Python có sẵn từ 3.10 trở lên.
-requires-python = ">=3.10"
+# Cách cài dự phòng (máy không có uv) chấp nhận Python có sẵn từ 3.11 trở lên (streamlit, pandas bản mới đã bỏ 3.10).
+requires-python = ">=3.11"
 dependencies = [
     "streamlit>=1.60,<2",
     "pandas>=2.2,<4",

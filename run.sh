@@ -24,9 +24,9 @@ install_uv() {
 }
 
 find_python() {
-    for cmd in python3.15 python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
+    for cmd in python3.15 python3.14 python3.13 python3.12 python3.11 python3; do
         if command -v "$cmd" >/dev/null 2>&1 && \
-           "$cmd" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then
+           "$cmd" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
             echo "$cmd"; return 0
         fi
     done
@@ -57,7 +57,7 @@ else
     if [ ! -x "$VENV_PY" ]; then
         PY_CMD="$(find_python)"
         if [ -z "$PY_CMD" ]; then
-            echo "[!] Khong tai duoc uv va khong tim thay Python 3.10 tro len."
+            echo "[!] Khong tai duoc uv va khong tim thay Python 3.11 tro len."
             if [[ "$OSTYPE" == darwin* ]] && command -v brew >/dev/null 2>&1; then
                 read -r -p "Tu dong cai Python 3.12 bang Homebrew? [y/N] " ans
                 [[ "$ans" =~ ^[Yy]$ ]] && brew install python@3.12

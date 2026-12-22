@@ -55,7 +55,7 @@ if not defined PY_CMD if exist "%PY312%" set PY_CMD="%PY312%"
 if defined PY_CMD goto :make_venv
 
 echo.
-echo [!] Khong tai duoc uv va khong tim thay Python 3.10 tro len tren may.
+echo [!] Khong tai duoc uv va khong tim thay Python 3.11 tro len tren may.
 where winget >nul 2>nul
 if errorlevel 1 goto :python_manual
 choice /C YN /M "Tu dong cai Python 3.12 bang winget? (Y = co, N = khong)"
@@ -113,7 +113,7 @@ call :find_uv
 exit /b 0
 
 :try_python
-%~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+%~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>nul
 if not errorlevel 1 set "PY_CMD=%~1"
 exit /b 0
 

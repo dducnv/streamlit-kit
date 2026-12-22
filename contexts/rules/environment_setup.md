@@ -54,7 +54,7 @@ Cả hai chạy được → môi trường ổn. Lỗi → làm mục 2 (hoặc
 
 `run.bat` / `run.sh` tự chuyển sang cách này (ép dùng: đặt biến `TOOL_NO_UV=1`). AI tự làm tay:
 
-1. **Tìm Python ≥ 3.10:** Windows `py -0p` (liệt kê các bản đã cài; `py` không có thì `python --version` — mở Microsoft Store thì xem lỗi số 1). macOS / Linux `python3 --version`.
+1. **Tìm Python ≥ 3.11:** Windows `py -0p` (liệt kê các bản đã cài; `py` không có thì `python --version` — mở Microsoft Store thì xem lỗi số 1). macOS / Linux `python3 --version`.
 2. **Chưa có Python → hỏi người dùng rồi mới cài:**
    Windows `winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements`
    (terminal hiện tại chưa nhận PATH mới → gọi thẳng `"$LOCALAPPDATA/Programs/Python/Python312/python.exe"` trong Git Bash).
