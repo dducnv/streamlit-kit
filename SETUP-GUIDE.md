@@ -7,7 +7,11 @@
 
 **Tên thư mục:** chữ thường, không dấu, không khoảng trắng, nối bằng `-` — vd "Tool Báo Cáo" → `tool-bao-cao`. Tên có dấu hiển thị trên tool do AI đặt riêng.
 
-**Hoặc tự gõ lệnh** (thay `ten-du-an` bằng tên thư mục):
+**Hoặc dán một dòng lệnh** (không cần Git, lệnh tự hỏi tên tool):
+- **Windows** — mở **PowerShell**: `irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | iex`
+- **macOS** — mở **Terminal**: `curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash`
+
+**Hoặc tự gõ lệnh Git** (thay `ten-du-an` bằng tên thư mục):
 
 **Windows** — mở **PowerShell**, dán từng dòng:
 ```powershell

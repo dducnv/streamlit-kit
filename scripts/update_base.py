@@ -26,6 +26,8 @@ KIT_ONLY_FILES = (
     ".github/dependabot.yml",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "install.sh",
+    "install.ps1",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE/bao-loi.yml",
     ".github/ISSUE_TEMPLATE/y-tuong.yml",
@@ -174,8 +176,16 @@ def apply() -> int:
     return 0
 
 
+def has_git() -> bool:
+    """Máy có Git chạy được (không có lệnh git -> FileNotFoundError, macOS chưa cài -> mã lỗi)."""
+    try:
+        return subprocess.run(["git", "--version"], capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def main() -> int:
-    if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
+    if not has_git():
         print("[BỎ QUA] Máy chưa có Git -> tool không tự nhận cập nhật khung")
         return 0
     arg = sys.argv[1] if len(sys.argv) > 1 else ""

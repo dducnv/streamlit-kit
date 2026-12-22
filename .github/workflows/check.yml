@@ -58,8 +58,58 @@ jobs:
           if [ "${{ matrix.installer }}" = "pip" ]; then export TOOL_NO_UV=1; fi
           ./run.sh && ./run.sh
 
+  # Bộ cài một dòng lệnh (install.sh / install.ps1): tải khung từ nhánh stable bằng Git hoặc bản nén.
+  # Tên có dấu phải ra đúng tên thư mục; bản nén phải giữ cả thư mục ẩn (.claude, .agents...).
+  installer:
+    if: github.repository == 'dducnv/streamlit-kit'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        mode: [git, zip]
+    runs-on: ${{ matrix.os }}
+    env:
+      STREAMLIT_KIT_NO_RUN: "1"
+      STREAMLIT_KIT_NO_GIT: ${{ matrix.mode == 'zip' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: install.ps1 (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        env:
+          STREAMLIT_KIT_DIR: ${{ runner.temp }}\kit51
+          STREAMLIT_KIT_NAME: "Tool Báo Cáo"
+        run: |
+          Get-Content -Raw -Encoding UTF8 install.ps1 | Invoke-Expression
+          $t = Join-Path $env:STREAMLIT_KIT_DIR 'tool-bao-cao'
+          foreach ($f in 'app.py', 'run.bat', '.claude\settings.json', '.agents') {
+            if (-not (Test-Path (Join-Path $t $f))) { Write-Error "Thieu $f"; exit 1 }
+          }
+          if ("${{ matrix.mode }}" -eq "git") { git -C $t rev-parse HEAD; if ($LASTEXITCODE) { exit 1 } }
+      - name: install.ps1 (PowerShell 7)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          STREAMLIT_KIT_DIR: ${{ runner.temp }}\kit7
+          STREAMLIT_KIT_NAME: "Kế toán Đối chiếu"
+        run: |
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          $t = Join-Path $env:STREAMLIT_KIT_DIR 'ke-toan-doi-chieu'
+          if (-not (Test-Path (Join-Path $t 'app.py'))) { Write-Error 'Thieu app.py'; exit 1 }
+      - name: install.sh (macOS / Linux)
+        if: runner.os != 'Windows'
+        env:
+          STREAMLIT_KIT_DIR: ${{ runner.temp }}/kit
+        run: |
+          bash install.sh "Tool Báo Cáo Đơn Hàng" < /dev/null
+          t="$STREAMLIT_KIT_DIR/tool-bao-cao-don-hang"
+          test -f "$t/app.py" && test -x "$t/run.sh" && test -f "$t/.claude/settings.json"
+          if [ "${{ matrix.mode }}" = git ]; then git -C "$t" rev-parse HEAD; fi
+          # Thư mục đã có -> phải báo lỗi, không ghi đè
+          if bash install.sh "tool-bao-cao-don-hang" < /dev/null; then exit 1; fi
+
   release:
-    needs: [check, launcher]
+    needs: [check, launcher, installer]
     if: github.event_name == 'push' && github.repository == 'dducnv/streamlit-kit'
     runs-on: ubuntu-latest
     permissions:

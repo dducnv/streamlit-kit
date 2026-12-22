@@ -66,9 +66,21 @@ git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 git clone https://github.com/dducnv/streamlit-kit.git ten-du-an
 ```
 
+**Cách 3 — một dòng lệnh, không cần Git.** Dán vào cửa sổ lệnh, lệnh hỏi tên tool rồi tải khung về `C:\Projects\<tên>` (macOS / Linux: `~/Projects/<tên>`) và hỏi có mở tool luôn không. Máy có Git thì tải bằng Git (tool tự nhận cập nhật khung); không có thì tải bản nén.
+
+**Windows — PowerShell:**
+```powershell
+irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | iex
+```
+
+**macOS / Linux — Terminal:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash
+```
+
 Ghi chú:
 - Muốn lưu tool lên GitHub riêng: tạo repo trống rồi nhờ AI *"đưa tool lên repo <link> giúp tôi"*.
-- Máy chưa có Git? Vào trang repo trên GitHub, bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. (Không có Git thì tool không tự nhận bản cập nhật khung.)
+- Máy chưa có Git? Dùng **Cách 3**, hoặc trên GitHub bấm **Code → Download ZIP**, giải nén và đổi tên thư mục thành `ten-du-an`. Không có Git thì tool chưa tự lưu phiên bản / nhận cập nhật khung — cài Git sau rồi nhờ AI *"liên kết tool với khung gốc"*.
 - **Windows:** đặt thư mục ở đường dẫn ngắn, **không nằm trong OneDrive** (như `C:\Projects\ten-du-an\` ở trên). Desktop và Documents thường bị OneDrive đồng bộ, dễ làm lỗi cài đặt.
 
 ## 2. CHẠY TOOL (1-CLICK)

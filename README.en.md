@@ -59,9 +59,21 @@ git clone https://github.com/dducnv/streamlit-kit.git my-tool
 git clone https://github.com/dducnv/streamlit-kit.git my-tool
 ```
 
+**Option 3 — one command, no Git required.** Paste it into a terminal: it asks for the tool name, downloads the kit into `C:\Projects\<name>` (macOS / Linux: `~/Projects/<name>`) and offers to open the tool. With Git installed it uses Git (so the tool receives kit updates); otherwise it downloads an archive.
+
+**Windows — PowerShell:**
+```powershell
+irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | iex
+```
+
+**macOS / Linux — Terminal:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash
+```
+
 Notes:
 - Want to keep your tool on your own GitHub? Create an empty repository, then ask the AI: *"push my tool to <link>"*.
-- No Git on your machine? On the GitHub page click **Code → Download ZIP**, unzip it and rename the folder to `my-tool`. (Without Git the tool won't receive kit updates.)
+- No Git on your machine? Use **Option 3**, or click **Code → Download ZIP** on GitHub, unzip it and rename the folder to `my-tool`. Without Git the tool can't save versions or receive kit updates — install Git later and ask the AI to *"link the tool to the base kit"*.
 - **Windows:** use a short path that is **not inside OneDrive** (like `C:\Projects\my-tool\` above). Desktop and Documents are often synced by OneDrive, which breaks installs.
 
 ## 2. RUN THE TOOL (ONE CLICK)

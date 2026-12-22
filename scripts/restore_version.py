@@ -97,8 +97,16 @@ def restore(ref: str) -> int:
     return 0
 
 
+def has_git() -> bool:
+    """Máy có Git chạy được (không có lệnh git -> FileNotFoundError, macOS chưa cài -> mã lỗi)."""
+    try:
+        return subprocess.run(["git", "--version"], capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def main() -> int:
-    if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
+    if not has_git():
         print("[LỖI] Máy chưa có Git -> không có bản cũ để quay lại")
         return 1
     return restore(sys.argv[1]) if len(sys.argv) > 1 else list_versions()
