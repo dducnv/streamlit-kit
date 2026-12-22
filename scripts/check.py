@@ -132,6 +132,18 @@ def run_verify_scripts() -> None:
             errors.append(f"{name}: KHÔNG ĐẠT\n      " + "\n      ".join(tail))
 
 
+def check_kit_only_files() -> None:
+    """File chỉ dùng ở repo khung phải có export-ignore, để bản nén tải về không kèm chúng."""
+    from scripts.update_base import KIT_ONLY_FILES
+
+    attributes = ROOT / ".gitattributes"
+    text = attributes.read_text(encoding="utf-8") if attributes.exists() else ""
+    ignored = {line.split()[0] for line in text.splitlines() if line.strip().endswith("export-ignore")}
+    missing = [name for name in KIT_ONLY_FILES if name not in ignored]
+    if missing:
+        errors.append(".gitattributes thiếu 'export-ignore' cho: " + ", ".join(missing))
+
+
 def check_dependencies() -> None:
     from scripts.uv_lock import check_lock, check_python_version
 
@@ -147,6 +159,7 @@ def main() -> int:
     if not errors:
         check_rules()
         check_dependencies()
+        check_kit_only_files()
         use_dummy_keys()
         check_pages()
         run_verify_scripts()

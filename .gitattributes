@@ -3,3 +3,18 @@
 *.bat text eol=crlf
 *.sh text eol=lf
 Dockerfile text eol=lf
+
+# File chỉ dùng ở repo khung: không đưa vào bản nén tải về (install.sh / install.ps1, nút Download ZIP).
+# Giữ khớp KIT_ONLY_FILES trong scripts/update_base.py (check.py kiểm tra).
+.github/dependabot.yml export-ignore
+SECURITY.md export-ignore
+CONTRIBUTING.md export-ignore
+install.sh export-ignore
+install.ps1 export-ignore
+.github/PULL_REQUEST_TEMPLATE.md export-ignore
+.github/ISSUE_TEMPLATE/bao-loi.yml export-ignore
+.github/ISSUE_TEMPLATE/y-tuong.yml export-ignore
+.github/ISSUE_TEMPLATE/config.yml export-ignore
+.github/workflows/pr-base.yml export-ignore
+.github/social-preview/social-preview.png export-ignore
+.github/social-preview/source.html export-ignore

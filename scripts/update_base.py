@@ -89,10 +89,12 @@ def identity() -> list[str]:
 
 
 def drop_kit_only_files() -> None:
-    present = [name for name in KIT_ONLY_FILES if (ROOT / name).exists()]
+    # Còn trong Git hoặc còn trên máy (tải bản nén thì file đã bị bỏ sẵn nhưng lịch sử khung vẫn có)
+    tracked = set(git("ls-files", "--", *KIT_ONLY_FILES).stdout.split())
+    present = [name for name in KIT_ONLY_FILES if name in tracked or (ROOT / name).exists()]
     if not present:
         return
-    git("rm", "-q", "--", *present)
+    git("rm", "-q", "-f", "--ignore-unmatch", "--", *present)
     git(*identity(), "commit", "-q", "-m", "Bỏ file chỉ dành cho repo khung", "--", *present)
     print(f"[OK] Đã bỏ file chỉ dành cho repo khung: {', '.join(present)}")
 
