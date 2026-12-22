@@ -57,7 +57,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
    - Làm **bản đơn giản trước**, cho người dùng xem rồi thêm dần — đừng hỏi hết mọi chi tiết từ đầu.
 3. Tool dùng API hoặc công thức / quy định chuyên môn → làm theo skill `researching-before-building` trước khi viết code.
 4. Ghi đè `contexts/features/project_overview.md` bằng thông tin thật.
-5. Đổi `APP_TITLE` (tên tool) và `APP_LANG` (`vi` / `en` theo ngôn ngữ người dùng) trong `config/.env.example` và `config/.env`. Ngôn ngữ khác → thêm bản dịch vào `TEXTS` trong `src/utils/ui.py`. Chữ trên tool viết bằng ngôn ngữ người dùng.
+5. Đổi `APP_TITLE` (tên tool) và `APP_LANG` (`vi` / `en` theo ngôn ngữ người dùng) trong `config/.env.example`, và ghi vào `config/.env` bằng `<python> scripts/save_key.py APP_TITLE "<tên>"` (tương tự `APP_LANG`). Ngôn ngữ khác → thêm bản dịch vào `TEXTS` trong `src/utils/ui.py`. Chữ trên tool viết bằng ngôn ngữ người dùng.
 
 **Khi tool cần API key / cấu hình bên ngoài:**
 - Không dừng lại chờ key. Service đọc key qua `get_config("TEN_KEY")`. Thêm dòng `TEN_KEY=` (**để trống giá trị**) vào **`config/.env.example`** (`scripts/check.py` / `run.bat` tự chép key mới sang `config/.env`).
@@ -68,7 +68,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 - Nói bằng lời thường: "khoá truy cập (API key) là mật khẩu riêng để tool dùng dịch vụ X". **Không** bảo người dùng tự mở / sửa file `.env`.
 - Chỉ rõ **lấy khoá ở đâu**: link trang tạo khoá + các bước bấm (đọc tài liệu của dịch vụ). Ghi các bước đó vào `help_text` của `require_config`.
 - Cách điền: "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".
-- Người dùng tự dán khoá vào khung chat → ghi vào `config/.env` giúp họ (sửa đúng dòng `TEN_KEY=`), **không nhắc lại khoá** trong câu trả lời, không ghi vào file nào khác. Không chủ động xin người dùng gửi khoá qua chat.
+- Người dùng tự dán khoá vào khung chat → lưu giúp họ bằng `<python> scripts/save_key.py TEN_KEY "<khoá>"`, **không nhắc lại khoá** trong câu trả lời, không ghi vào file nào khác. Không chủ động xin người dùng gửi khoá qua chat.
 - Nếu buộc phải viết theo API giả định (chưa có tài liệu), ghi rõ điều đó trong `project_overview.md`, `feature_log.md` và tin nhắn cuối — không báo "đã xong" như tool chạy được thật.
 
 ---
@@ -104,6 +104,7 @@ Khi `project_overview.md` vẫn là mẫu trống:
 
 **Bảo mật** (chi tiết: `contexts/rules/security_rules.md`)
 - Không viết API key/mật khẩu trong code; không in key ra màn hình hay log. Không tắt SSL (`verify=False`).
+- **Không mở / đọc `config/.env`** (chứa khoá thật; Claude Code đã chặn sẵn trong `.claude/settings.json`). Ghi khoá: `scripts/save_key.py`. Kiểm tra đã có khoá chưa: `get_config("TEN_KEY")` trong code, không in giá trị.
 - `file_uploader` luôn giới hạn `type=[...]`.
 
 **Dữ liệu cá nhân / nhạy cảm** (chi tiết: `security_rules.md` mục 5)
@@ -155,3 +156,15 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
    - Tóm tắt 2–3 dòng đã làm gì, và phần nào **chưa** kiểm tra được.
    - Cách mở tool: **Windows** nháy đúp `run.bat`; **macOS** chạy `./run.sh`.
    - Nếu tool cần khoá: lấy khoá ở đâu (link + các bước), rồi "mở tool, dán khoá vào ô hiện ra, bấm **Lưu**".
+
+---
+
+## 8. QUAY LẠI BẢN CŨ
+
+Người dùng nói "quay lại bản trước", "tool hỏng sau lần sửa vừa rồi", "trả lại như hôm qua"...
+1. `<python> scripts/restore_version.py` → danh sách bản đã lưu (mã, ngày giờ, tên). Kể 3–5 bản gần nhất bằng lời thường (ngày + tính năng). Rõ bản nào ("bản trước", "hôm qua") thì làm luôn; không rõ thì hỏi.
+2. `<python> scripts/restore_version.py <mã>` → tự lưu phần đang sửa dở, đưa **phần của tool** về bản đó (quy tắc / script của khung giữ nguyên), lưu thành bản mới. Lịch sử không mất: muốn bỏ lần quay lại thì chạy lại với mã của bản "Lưu trước khi quay lại bản cũ" hoặc bản ngay trước đó.
+3. Script báo `requirements.txt` đổi → `<python> -m pip install -r requirements.txt`. Chạy `scripts/check.py`.
+4. Báo: "Đã đưa tool về bản ngày X (tính năng Y). Muốn lấy lại bản vừa rồi cũng được."
+- **Không** dùng `git reset --hard`, `git checkout <mã>` (cả thư mục) hay xoá lịch sử để quay lại.
+- Chỉ muốn bỏ thay đổi **chưa lưu** của phiên này → vẫn dùng script với mã bản mới nhất (phần dở dang được lưu lại trước, không mất).

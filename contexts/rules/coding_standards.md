@@ -19,5 +19,5 @@ File này chỉ ghi **quy tắc riêng của kit**. Khi khác với skill → th
 - Key của widget: tiền tố theo màn hình (vd `key="report_file"`), **không** đưa vào `DEFAULTS` (mất chữ người dùng nhập khi chuyển màn hình); cần giữ giá trị → `persist_state="session"`.
 
 ## 4. Kiểm tra
-- Chạy `scripts/check.py` trước khi bàn giao: cú pháp, soát quy tắc (tự bắt `use_container_width`, `verify=False`, key viết thẳng, file dài, emoji), mở thử từng màn hình.
+- Chạy `scripts/check.py` trước khi bàn giao: cú pháp, soát quy tắc (tự bắt `use_container_width`, `verify=False`, key viết thẳng, `requests` thiếu `timeout`, `file_uploader` thiếu `type`, `st.title()` thay `page_header()`, hiện nguyên văn lỗi gốc, file dài, emoji), mở thử từng màn hình.
 - Không tự mở app khi không cần (bỏ qua bước "offer to run" của skill): `check.py` + `AppTest` là đủ.

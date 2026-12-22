@@ -26,7 +26,10 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── scripts/
 │   ├── bootstrap.py            --> Chuẩn bị máy sau khi cài thư viện
 │   ├── check.py                --> Kiểm tra cú pháp, soát quy tắc, mở thử mọi màn hình (bắt buộc trước khi bàn giao)
-│   └── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
+│   ├── update_base.py          --> Tách tool khỏi repo khung (--init), kiểm tra / gộp bản mới của khung (--apply)
+│   ├── restore_version.py      --> Liệt kê bản đã lưu / đưa phần của tool về bản cũ (AGENTS.md mục 8)
+│   ├── save_key.py             --> Ghi 1 khoá vào config/.env mà AI không cần mở file đó
+│   └── code_rules.py           --> Các luật soát code check.py dùng (thiếu timeout, file_uploader thiếu type...)
 ├── contexts/
 │   ├── rules/                  --> Quy chuẩn cố định (file này, coding, security, environment_setup, deploy_coolify)
 │   ├── features/               --> project_overview.md + feature_log.md (AI cập nhật cho tool)
@@ -35,6 +38,7 @@ Mỗi bản clone = **một tool**. Bản đồ này cho AI biết mỗi loại 
 ├── outputs/                    --> File tool sinh ra (KHÔNG lên Git)
 ├── .streamlit/config.toml      --> Tự reload khi lưu code, giới hạn upload, theme
 ├── .agents/skills/<ten>/SKILL.md --> Skill của khung (BẢN GỐC — sửa ở đây): researching-before-building, verifying-tool-results, updating-from-base
+├── .claude/settings.json       --> Quyền cho Claude Code: cho sẵn lệnh an toàn, hỏi trước khi push / xoá, chặn đọc config/.env
 ├── .claude/skills/<ten>/       --> Bản chép cho Claude Code, bootstrap.py tự chép đè từ .agents/skills (cùng lên Git)
 │                                   developing-with-streamlit ở cả 2 nơi do bootstrap.py chép từ thư viện (KHÔNG lên Git)
 └── .gitattributes              --> Giữ CRLF cho .bat, LF cho .sh

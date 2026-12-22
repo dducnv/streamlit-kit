@@ -8,7 +8,8 @@ File này quy định các tiêu chuẩn bảo mật cho tool. Mọi AI Agent v�
 - **File mẫu `config/.env.example`**: chỉ chứa TÊN biến, **để trống giá trị** (`TEN_KEY=`). Không ghi giá trị mẫu kiểu `YOUR_API_KEY_HERE`: giá trị mẫu bị chép sang `.env` và tool sẽ tưởng đã có key.
 - **Đọc key qua `get_config("TEN_KEY")`** trong `config/settings.py`. Màn hình cần key gọi `require_config("TEN_KEY", ...)` trong `src/utils/ui.py` trước khi dùng.
 - **Xác thực API**: Đọc tài liệu API để biết cách xác thực (Bearer Token, API key header...). Chỉ hỏi người dùng khi tài liệu không nói rõ.
-- Không in API key ra giao diện, log hay thông báo lỗi. Người dùng dán khoá vào khung chat → ghi vào `config/.env`, không nhắc lại khoá.
+- Không in API key ra giao diện, log hay thông báo lỗi. Người dùng dán khoá vào khung chat → lưu bằng `scripts/save_key.py TEN_KEY "<khoá>"`, không nhắc lại khoá.
+- **AI không đọc `config/.env`** (khoá sẽ lọt vào nội dung chat). `.claude/settings.json` chặn sẵn việc đọc file này và các file đăng nhập (`*.pem`, `credentials*.json`...) cho Claude Code; công cụ AI khác tự tuân thủ quy tắc này.
 
 ## 2. Kiểm tra dữ liệu đầu vào
 - Mọi dữ liệu do người dùng nhập qua `st.text_input`, `st.file_uploader` hoặc `st.text_area` đều phải được kiểm tra trước khi xử lý hoặc gửi tới API bên ngoài.

@@ -76,6 +76,10 @@ Mở thư mục tool bằng công cụ AI của bạn rồi mô tả tool muốn
 **Mẫu prompt sửa lỗi:**
 > *"Bấm nút Xử lý thì báo lỗi, kiểm tra và sửa giúp tôi."*
 
+**Quay lại bản cũ** (mỗi lần AI làm xong một tính năng đều tự lưu một phiên bản):
+> *"Tool đang lỗi sau lần sửa vừa rồi, quay lại bản trước giúp tôi."*  
+> *"Cho tôi xem các bản đã lưu, tôi muốn quay lại bản hôm qua."*
+
 ## 4. KHOÁ TRUY CẬP (API KEY), DỮ LIỆU & BẢO MẬT
 
 - Tool cần khoá truy cập (API key) thì tự hiện ô **"Cần khoá truy cập"**: dán khoá vào, bấm **Lưu** là xong. Không cần mở file nào. AI sẽ chỉ bạn lấy khoá ở đâu.
@@ -119,3 +123,4 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 - **Phát hành:** cứ đẩy lên `main`. GitHub Actions (`.github/workflows/check.yml`) chạy `check.py`; **đạt** thì tự đưa sang nhánh `stable` → các tool nhận ở phiên AI kế tiếp; **không đạt** thì dừng, tool không bị ảnh hưởng. `stable` là nhánh mặc định trên GitHub nên người mới clone cũng nhận bản đã kiểm tra.
 - Đổi địa chỉ repo khung (fork): sửa `BASE_URL` trong `scripts/update_base.py` (hoặc biến môi trường `BASE_REPO_URL`).
 - `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).
+- `.claude/settings.json` (lên Git): quyền cho Claude Code — cho sẵn các lệnh an toàn của khung (chạy `scripts/*.py` bằng Python của `.venv`, `pip install -r`, git đọc / add / commit), **hỏi** trước `git push` / `git reset --hard` / `rm -rf`, **chặn** đọc `config/.env` và file đăng nhập. Tool muốn thêm quyền riêng → `.claude/settings.local.json` (không lên Git) để không xung đột khi cập nhật khung.

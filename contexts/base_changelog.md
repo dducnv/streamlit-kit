@@ -78,3 +78,11 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - `scripts/check.py` tự chạy mọi `scripts/verify_*.py` của tool → sửa làm hỏng phép tính bị phát hiện ngay.
 - Skill `updating-from-base`: có thay đổi chưa lưu thì tự lưu rồi cập nhật (không hỏi); `scripts/verify_*.py` thuộc tool, không đè khi xung đột.
 - Skill `researching-before-building`: API trả phí phải hỏi trước khi gọi thử.
+
+## [2026-12-22] Quyền cho Claude Code, quay lại bản cũ, check.py bắt thêm lỗi
+
+- `.claude/settings.json` (mới): cho sẵn các lệnh an toàn của khung (chạy `scripts/*.py` bằng Python của `.venv`, `pip install -r requirements.txt`, git đọc / add / commit) để người dùng không bị hỏi liên tục; **hỏi** trước `git push`, `git reset --hard`, `git clean`, `rm -rf`; **chặn** đọc `config/.env` và file đăng nhập. Mặc định tự nhận sửa file (`acceptEdits`).
+- `scripts/save_key.py` (mới): ghi khoá vào `config/.env` khi người dùng dán khoá vào chat — AI không cần mở file đó.
+- `scripts/restore_version.py` (mới) + `AGENTS.md` mục 8: liệt kê bản đã lưu, đưa phần của tool về bản cũ (giữ khung bản mới), lưu thành bản mới — không mất lịch sử. `README.md`: câu mẫu "quay lại bản trước".
+- `scripts/code_rules.py` (mới), `scripts/check.py`: LỖI khi `requests` thiếu `timeout`, `file_uploader` thiếu `type`; CẢNH BÁO khi gọi `st.title()` thay `page_header()`, `st.exception()`, hoặc hiện nguyên văn lỗi gốc (`st.error(str(e))` khi bắt lỗi không phải `ValueError`).
+- Đã xác thực: `check.py` đạt trên khung; luật mới bắt đúng 5/5 chỗ sai trong file thử, không báo nhầm chỗ viết đúng; `restore_version.py` và `save_key.py` thử trên bản sao; luật chặn đọc `config/.env` có hiệu lực cả với lệnh Bash (`grep`).

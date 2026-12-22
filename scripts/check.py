@@ -8,10 +8,13 @@
    Key trong config/.env.example chưa điền sẽ được gán giá trị giả, để chạy qua đoạn "thiếu key -> st.stop()".
    Chỉ MỞ màn hình, không bấm nút — luồng chính cần tự chạy thử thêm.
 3. Soát quy tắc trong app.py, config/, src/: LỖI khi tắt SSL, dùng use_container_width, viết key thẳng
-   trong code; CẢNH BÁO khi file quá ~150 dòng hoặc có emoji.
+   trong code, gọi requests không có timeout, file_uploader không giới hạn type; CẢNH BÁO khi file quá
+   ~150 dòng, có emoji, gọi st.title() thay page_header(), hiện nguyên văn lỗi gốc cho người dùng
+   (luật đọc cấu trúc code nằm ở scripts/code_rules.py).
 4. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0).
 Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
 """
+import ast
 import logging
 import os
 import py_compile
@@ -96,15 +99,20 @@ def _lint_files():
 
 
 def check_rules() -> None:
+    from scripts.code_rules import check_tree
+
     for path in _lint_files():
         name = path.relative_to(ROOT).as_posix()
-        lines = path.read_text(encoding="utf-8").splitlines()
+        source = path.read_text(encoding="utf-8")
+        lines = source.splitlines()
         for no, line in enumerate(lines, 1):
             for pattern, message in FORBIDDEN:
                 if pattern.search(line):
                     errors.append(f"{name}:{no}: {message}")
             if EMOJI.search(line):
                 warnings.append(f"{name}:{no}: có emoji — dùng icon :material/ten_icon:")
+        for level, no, message in check_tree(ast.parse(source), name):
+            (errors if level == "error" else warnings).append(f"{name}:{no}: {message}")
         if len(lines) > MAX_LINES:
             warnings.append(f"{name}: dài {len(lines)} dòng (nên dưới ~{MAX_LINES}) — tách sang components/ hoặc services/")
 

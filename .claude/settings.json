@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(.venv/bin/python scripts/check.py)",
+      "Bash(.venv/bin/python scripts/bootstrap.py)",
+      "Bash(.venv/bin/python scripts/update_base.py *)",
+      "Bash(.venv/bin/python scripts/restore_version.py *)",
+      "Bash(.venv/bin/python scripts/save_key.py *)",
+      "Bash(.venv/bin/python scripts/verify_*)",
+      "Bash(.venv/bin/python -m pip install -r requirements.txt)",
+      "Bash(.venv/bin/python -m pip index versions *)",
+      "Bash(.venv/bin/python -m pip show *)",
+      "Bash(.venv/bin/python -m pip list *)",
+      "Bash(.venv/Scripts/python.exe scripts/check.py)",
+      "Bash(.venv/Scripts/python.exe scripts/bootstrap.py)",
+      "Bash(.venv/Scripts/python.exe scripts/update_base.py *)",
+      "Bash(.venv/Scripts/python.exe scripts/restore_version.py *)",
+      "Bash(.venv/Scripts/python.exe scripts/save_key.py *)",
+      "Bash(.venv/Scripts/python.exe scripts/verify_*)",
+      "Bash(.venv/Scripts/python.exe -m pip install -r requirements.txt)",
+      "Bash(.venv/Scripts/python.exe -m pip index versions *)",
+      "Bash(.venv/Scripts/python.exe -m pip show *)",
+      "Bash(.venv/Scripts/python.exe -m pip list *)",
+      "Bash(python3 -m venv .venv)",
+      "Bash(python -m venv .venv)",
+      "Bash(py -3.12 -m venv .venv)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git branch --show-current)",
+      "Bash(git remote -v)",
+      "Bash(git remote get-url *)",
+      "Bash(git config user.name *)",
+      "Bash(git config user.email *)",
+      "Bash(git merge --abort)",
+      "WebSearch"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(rm -rf *)"
+    ],
+    "deny": [
+      "Read(./config/.env)",
+      "Read(./.env)",
+      "Read(./.streamlit/secrets.toml)",
+      "Read(**/*service_account*.json)",
+      "Read(**/*service-account*.json)",
+      "Read(**/credentials*.json)",
+      "Read(**/client_secret*.json)",
+      "Read(**/token.json)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)"
+    ]
+  }
+}
