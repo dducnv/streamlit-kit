@@ -85,6 +85,7 @@ html[lang="en"] .say::before { content: "You tell the AI"; }
 
 .note { border-left: 4px solid var(--red); background: #fff4f4; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 18px 0; }
 .note p { margin: 0; }
+.note code.cmd { display: block; margin: 6px 0 12px; padding: 9px 12px; background: #fff; overflow-wrap: anywhere; user-select: all; }
 
 table { border-collapse: collapse; width: 100%; margin: 14px 0 6px; font-size: 16px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }

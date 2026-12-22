@@ -60,7 +60,11 @@
     <li><h3>Nhờ AI tạo tool mới</h3>
       <p>Dán nguyên câu này:</p>
       <div class="say">Tạo tool mới từ https://github.com/dducnv/streamlit-kit. Hỏi tôi tên tool trước, tải về thư mục mang tên đó rồi làm theo AGENTS.md bên trong.</div>
-      <p>AI hỏi tên tool, tải khung về thư mục riêng và cài đặt mọi thứ cần thiết. Nếu AI xin phép chạy lệnh, đọc qua rồi đồng ý.</p></li>
+      <p>AI hỏi tên tool, tải khung về thư mục riêng và cài đặt mọi thứ cần thiết. Nếu AI xin phép chạy lệnh, đọc qua rồi đồng ý.</p>
+      <div class="note"><p><strong>Hoặc tự tải bằng một dòng lệnh</strong> (không cần Git, lệnh hỏi tên tool rồi tải về <code>C:\Projects</code>):<br>
+      Windows — mở PowerShell, dán: <code class="cmd">irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | iex</code>
+      macOS — mở Terminal, dán: <code class="cmd">curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash</code>
+      Xong thì mở thư mục tool bằng công cụ AI và làm tiếp bước 4.</p></div></li>
     <li><h3>Mô tả tool bằng lời thường</h3>
       <p>AI chỉ cần biết 3 điều: <strong>tool giúp việc gì</strong>, <strong>dùng dữ liệu gì</strong> (gõ tay, file Excel, đường link...) và <strong>muốn ra kết quả gì</strong> (bảng, biểu đồ, file tải về...).</p>
       <div class="say">Tôi muốn tải lên file Excel danh sách đơn hàng, tool tính tổng tiền theo từng khách, vẽ biểu đồ 10 khách mua nhiều nhất và cho tôi tải file kết quả về.</div>

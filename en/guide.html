@@ -60,7 +60,11 @@
     <li><h3>Ask the AI to create a new tool</h3>
       <p>Paste this exactly:</p>
       <div class="say">Create a new tool from https://github.com/dducnv/streamlit-kit. Ask me for the tool name first, download it into a folder with that name, then follow AGENTS.md inside. Talk to me in English.</div>
-      <p>The AI asks for a name, downloads the kit into its own folder and sets everything up. If it asks permission to run a command, read it and approve.</p></li>
+      <p>The AI asks for a name, downloads the kit into its own folder and sets everything up. If it asks permission to run a command, read it and approve.</p>
+      <div class="note"><p><strong>Or download it with one command</strong> (no Git needed; it asks for the tool name):<br>
+      Windows — open PowerShell and paste: <code class="cmd">irm https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.ps1 | iex</code>
+      macOS — open Terminal and paste: <code class="cmd">curl -fsSL https://raw.githubusercontent.com/dducnv/streamlit-kit/stable/install.sh | bash</code>
+      Then open the tool folder in your AI tool and continue with step 4.</p></div></li>
     <li><h3>Describe the tool in plain words</h3>
       <p>The AI only needs three things: <strong>what the tool helps with</strong>, <strong>what data it uses</strong> (typed in, Excel files, links...) and <strong>what you want out</strong> (a table, a chart, a file to download...).</p>
       <div class="say">I want to upload an Excel list of orders; the tool totals the amount per customer, charts the top 10 customers and lets me download the result.</div>
