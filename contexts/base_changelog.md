@@ -110,3 +110,4 @@ Nhật ký của từng tool ghi ở `contexts/features/feature_log.md`.
 - Tool đang chạy: không cần làm gì (bản Python chính vẫn là 3.15 qua uv). Máy dùng cách cài dự phòng với Python 3.10 → cần cài Python 3.11 trở lên.
 - README trỏ tới website hướng dẫn song ngữ (nhánh `gh-pages`, https://dducnv.github.io/streamlit-kit/). Ảnh social preview ở `.github/social-preview/` (chỉ dùng ở repo khung).
 - Bảo mật repo khung: khoá nhánh `stable` / `main` (cấm xoá, cấm ghi đè lịch sử), bật cảnh báo thư viện có lỗ hổng, báo lỗ hổng riêng tư, quét mã CodeQL; người lạ gửi PR phải được duyệt mới chạy GitHub Actions. `SECURITY.md` (chỉ dùng ở repo khung).
+- Đón người đóng góp: `CONTRIBUTING.md`, mẫu báo lỗi / đề xuất ý tưởng, mẫu Pull Request, bot tự chuyển PR gửi nhầm vào `stable` sang `main` (`pr-base.yml`), bật Discussions. Tất cả chỉ dùng ở repo khung.

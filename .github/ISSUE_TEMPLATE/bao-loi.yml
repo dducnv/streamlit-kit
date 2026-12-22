@@ -1,0 +1,40 @@
+name: Báo lỗi / Bug report
+description: Khung hoặc tool chạy sai, cài không được, AI làm sai quy tắc. Something broke.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã báo lỗi! Không cần biết code — cứ kể lại bằng lời thường.
+        **Đừng dán khoá truy cập (API key), mật khẩu hay dữ liệu cá nhân** vào đây.
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra? / What happened?
+      description: Bạn đang làm gì, thấy gì, mong đợi điều gì.
+      placeholder: "Nháy đúp run.bat thì cửa sổ đen hiện lỗi rồi tắt..."
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Thông báo lỗi / Error message
+      description: Copy nguyên văn thông báo lỗi (trong cửa sổ đen, trên tool hoặc từ AI). Có ảnh chụp thì kéo thả vào đây.
+      render: text
+  - type: dropdown
+    id: os
+    attributes:
+      label: Máy tính / OS
+      options: [Windows, macOS, Linux, Máy chủ (Docker / Coolify)]
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Công cụ AI / AI agent
+      options: [Claude Code, Cursor, Codex, Khác / Other, Không dùng AI]
+  - type: input
+    id: step
+    attributes:
+      label: Đang ở bước nào? / Which step?
+      placeholder: "Tải khung / chạy run.bat lần đầu / AI đang làm tool / cập nhật khung..."

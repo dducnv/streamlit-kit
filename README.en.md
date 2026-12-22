@@ -144,3 +144,7 @@ Details for the AI: `contexts/rules/architecture_map.md`.
 - Every kit change is logged in **`contexts/base_changelog.md`**.
 - Forking the kit: change `BASE_URL` in `scripts/update_base.py` (or set `BASE_REPO_URL`).
 - `.claude/settings.json`: Claude Code permissions — safe kit commands pre-approved, asks before `git push` / `git reset --hard` / `rm -rf`, blocks reading `config/.env` and credential files.
+
+## Contributing
+
+Bug reports, ideas, showing off the tool you built and pull requests are all welcome — even if you don't code. See [CONTRIBUTING.md](CONTRIBUTING.md) and [Discussions](https://github.com/dducnv/streamlit-kit/discussions).

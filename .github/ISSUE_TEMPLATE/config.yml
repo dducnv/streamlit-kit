@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hỏi đáp / Questions
+    url: https://github.com/dducnv/streamlit-kit/discussions/categories/q-a
+    about: Hỏi cách dùng, nhờ gợi ý tool — hỏi ở Discussions để mọi người cùng xem.
+  - name: Khoe tool bạn làm / Show and tell
+    url: https://github.com/dducnv/streamlit-kit/discussions/categories/show-and-tell
+    about: Chia sẻ tool bạn đã làm bằng khung.
+  - name: Báo lỗ hổng bảo mật / Security vulnerability
+    url: https://github.com/dducnv/streamlit-kit/security/advisories/new
+    about: Báo riêng, không mở issue công khai.

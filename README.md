@@ -153,3 +153,7 @@ Chi tiết cho AI: `contexts/rules/architecture_map.md`.
 - Đổi địa chỉ repo khung (fork): sửa `BASE_URL` trong `scripts/update_base.py` (hoặc biến môi trường `BASE_REPO_URL`).
 - `.gitattributes` giữ CRLF cho `run.bat` (thiếu CRLF thì `.bat` chạy sai).
 - `.claude/settings.json` (lên Git): quyền cho Claude Code — cho sẵn các lệnh an toàn của khung (chạy `scripts/*.py` bằng Python của `.venv`, `uv sync` / `add` / `remove` / `lock`, git đọc / add / commit), **hỏi** trước `git push` / `git reset --hard` / `rm -rf`, **chặn** đọc `config/.env` và file đăng nhập. Tool muốn thêm quyền riêng → `.claude/settings.local.json` (không lên Git) để không xung đột khi cập nhật khung.
+
+## ĐÓNG GÓP
+
+Báo lỗi, góp ý, khoe tool bạn làm hay gửi Pull Request đều được chào đón — kể cả khi bạn không biết code. Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [Discussions](https://github.com/dducnv/streamlit-kit/discussions).

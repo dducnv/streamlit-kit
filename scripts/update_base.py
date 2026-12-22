@@ -25,6 +25,12 @@ BASE_REF = f"{BASE_REMOTE}/{BASE_BRANCH}"
 KIT_ONLY_FILES = (
     ".github/dependabot.yml",
     "SECURITY.md",
+    "CONTRIBUTING.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/ISSUE_TEMPLATE/bao-loi.yml",
+    ".github/ISSUE_TEMPLATE/y-tuong.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/workflows/pr-base.yml",
     ".github/social-preview/social-preview.png",
     ".github/social-preview/source.html",
 )

@@ -1,0 +1,26 @@
+name: Đề xuất ý tưởng / Idea
+description: Tính năng mới cho khung, ví dụ tool, cải thiện hướng dẫn. Suggest an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bạn gặp khó khăn gì? / What problem?
+      description: Kể việc bạn muốn làm mà khung / hướng dẫn hiện chưa giúp được.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Bạn muốn nó thế nào? / What would help?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Phần nào? / Area
+      options: [Quy tắc cho AI (AGENTS.md / skill), Cài đặt / chạy tool, Website / hướng dẫn, Ví dụ tool theo nghề, Bản dịch, Khác / Other]
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Đóng góp / Contribute
+      options:
+        - label: Tôi muốn tự làm phần này (gửi Pull Request) / I'd like to work on this
