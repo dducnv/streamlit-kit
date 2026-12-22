@@ -17,13 +17,12 @@ Người dùng chỉ mô tả bằng lời; bạn làm toàn bộ phần kỹ th
 1. Đọc `contexts/features/project_overview.md` và `contexts/features/feature_log.md` để biết tool đang làm gì.
 2. Kiểm tra môi trường (mục 2). Chưa có `.venv` thì tự thiết lập trước khi viết code.
 3. Tool có remote `base` → kiểm tra và tự cập nhật khung theo skill `updating-from-base`.
-   Tool đã có tính năng mà lần khám gần nhất (dòng cuối `contexts/features/health_log.md`) cũ hơn 30 ngày hoặc chưa có → khám theo skill `maintaining-tool`.
 4. Dùng các skill trong `.agents/skills/<ten>/SKILL.md` (Claude Code nạp bản chép ở `.claude/skills/`; công cụ AI không tự nạp skill thì **đọc thẳng file SKILL.md**). Sửa skill thì sửa ở `.agents/skills/` rồi chạy `scripts/bootstrap.py`:
    - `developing-with-streamlit` — khi viết code Streamlit (có sau khi thiết lập môi trường).
    - `researching-before-building` — **trước** khi viết code gọi API / thư viện mới, hoặc dùng công thức, ngưỡng, quy định chuyên môn.
    - `verifying-tool-results` — sau khi viết / sửa luồng chính, **trước** khi báo xong.
    - `updating-from-base` — khi tạo tool mới, đầu mỗi phiên, hoặc khi người dùng muốn cập nhật khung.
-   - `maintaining-tool` — "bác sĩ tool": tool lỗi / lâu không dùng / khám định kỳ (`scripts/doctor.py`).
+   - `maintaining-tool` — "bác sĩ tool" khi người dùng đồng ý khám tool (mục 4, bảng tính năng có sẵn).
 5. Đọc `contexts/rules/` khi cần chi tiết (chuẩn code, bảo mật, môi trường).
 
 ---
@@ -91,12 +90,20 @@ Khi `project_overview.md` vẫn là mẫu trống:
 | Đọc cấu hình / API key | `get_config()` trong `config/settings.py` | Màn hình cần key: `require_config()` trong `src/utils/ui.py` |
 | File tool sinh ra (video, ảnh, CSV) | `output_dir("ten_muc")` trong `config/settings.py` | Thư mục `outputs/` không lên Git |
 | Dữ liệu mẫu / dữ liệu tĩnh | `data/` | Mẫu có đáp án để xác thực: `data/samples/` |
-| Kiểm tra kết quả với dữ liệu mẫu | `scripts/verify_<ten>.py` dùng `scripts/expect.py` | Tool tự hiện "đã kiểm tra: 5/5 đạt" ở thanh bên |
-| Tính năng AI trong tool | `ask_ai()` trong `src/utils/ai_client.py` | Có hạn mức chi phí; xem `contexts/rules/ai_in_tool.md` |
-| Đọc Google Sheets, kết nối dữ liệu khác | `src/utils/data_sources.py` | Xem `contexts/rules/data_sources.md` |
-| Đăng nhập, phân quyền, nhật ký sử dụng | `src/auth/` (khung có sẵn, **không viết lại**) | Bật bằng `APP_AUTH`; xem `contexts/rules/team_sharing.md` |
+| Kiểm tra kết quả với dữ liệu mẫu | `scripts/verify_<ten>.py` dùng `scripts/expect.py` | |
 
 - `app.py` chỉ cấu hình trang + danh sách `PAGES`. Không viết tính năng trong `app.py`.
+
+**Tính năng có sẵn — CHỈ ĐỀ XUẤT, không tự thêm.** Người dùng nhắc tới việc liên quan → hỏi 1 câu: có muốn không + lợi ích (1 dòng). Đồng ý mới làm theo tài liệu; không hỏi lại điều họ đã từ chối.
+
+| Người dùng nhắc tới | Đề xuất (lợi ích) | Làm theo |
+|---|---|---|
+| Nhiều người cùng dùng, chia sẻ cho nhóm, ai đã làm gì | Đăng nhập mỗi người một tài khoản + nhật ký (chặn người lạ, biết ai làm gì) | `contexts/rules/team_sharing.md` |
+| Tính năng AI trong tool, lo tốn tiền | Hạn mức tiền AI mỗi ngày (không lo hoá đơn bất ngờ) | `contexts/rules/ai_in_tool.md` mục 1 |
+| Gửi dữ liệu về con người cho AI / dịch vụ ngoài | Ẩn danh trước khi gửi, hoặc AI chạy ngay trên máy (dữ liệu không rời máy) | `contexts/rules/ai_in_tool.md` mục 2 |
+| Dữ liệu nằm ở Google Sheets, cơ sở dữ liệu, phần mềm khác | Đọc thẳng từ nguồn (khỏi tải file mỗi lần) | `contexts/rules/data_sources.md` |
+| "Số có đúng không", đưa tool cho người khác dùng | Hiện "Đã kiểm tra kết quả: 5/5 đạt" trên tool (người dùng yên tâm) | Thêm `show_verification()` (`src/utils/trust.py`) vào `app.py` |
+| Tool lỗi, chạy sai, lâu không dùng | Khám tool (bắt thư viện / model AI sắp hỏng trước khi lỗi) | Skill `maintaining-tool` |
 - Mỗi file dưới ~150 dòng; dài hơn thì tách sang `components/` hoặc `services/`.
 
 ---
@@ -130,10 +137,6 @@ Khi `project_overview.md` vẫn là mẫu trống:
 **Thu thập dữ liệu từ web** (chi tiết: `security_rules.md` mục 6)
 - Ưu tiên API chính thức; có `timeout`, nghỉ giữa các lần gọi, giới hạn số trang. Không vượt đăng nhập / captcha, không thu thập thông tin cá nhân nếu không cần.
 
-**AI bên trong tool** (chi tiết: `contexts/rules/ai_in_tool.md`)
-- Gọi qua `ask_ai()` (hạn mức `AI_DAILY_LIMIT_USD`, sổ chi phí, lỗi dễ hiểu); tên model + giá tra tài liệu chính thức, ghi nguồn.
-- Dữ liệu về con người: hỏi đồng ý + ẩn danh (`src/utils/privacy.py`); quá nhạy cảm → đề xuất AI chạy trên máy (Ollama, hỏi trước khi cài).
-
 **Gọi API & xử lý lỗi**
 - Dùng `requests`, luôn có `timeout`. Lỗi trong service → `raise ValueError("lời nhắn dễ hiểu")`; màn hình bắt lỗi và hiện `st.error(...)`.
 - Lỗi gốc của thư viện (pandas, requests... thường tiếng Anh, khó hiểu) → bọc lại trong service (`except Exception as exc: raise ValueError("...") from exc`), **không** hiện nguyên văn cho người dùng.
@@ -157,7 +160,6 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
 - File cần giữ lâu dài **chỉ** ghi vào `outputs/` qua `output_dir()` (trên máy chủ thư mục này được gắn Persistent Storage). Ghi chỗ khác sẽ mất khi deploy lại.
 - Nhiều người dùng chung 1 tool trên máy chủ: đặt tên file kết quả theo job id / thời gian để không ghi đè nhau; không lưu dữ liệu người dùng vào biến toàn cục.
 - Key mới khi tool **đã** chạy trên máy chủ: nhắc người dùng thêm key đó vào **Environment Variables** trên Coolify.
-- **Nhiều người dùng** → bật đăng nhập `APP_AUTH=password` (mỗi người một tài khoản, quản trị viên xem nhật ký) theo `contexts/rules/team_sharing.md`; gọi `log_activity(...)` ở các thao tác chính.
 - **Push** (đẩy lên mạng) chỉ làm khi người dùng đồng ý. **Commit trên máy** thì tự làm khi bàn giao (mục 7) và khi cập nhật khung.
 
 ---
@@ -165,7 +167,7 @@ Dù chưa deploy, vẫn viết code sao cho chạy được cả trên máy lẫ
 ## 7. TRƯỚC KHI BÀN GIAO (BẮT BUỘC)
 
 1. Chạy `<python của .venv> scripts/check.py` và sửa đến khi đạt (sửa cả mục CẢNH BÁO nếu được). Script soát quy tắc + mở từng màn hình, không bấm nút.
-2. Xác thực luồng chính với dữ liệu mẫu theo skill `verifying-tool-results` — lưu thành `scripts/verify_<ten>.py` (dùng `scripts/expect.py`) để `check.py` chạy lại mỗi lần và người dùng thấy kết quả kiểm tra trên tool.
+2. Xác thực luồng chính với dữ liệu mẫu theo skill `verifying-tool-results` — lưu thành `scripts/verify_<ten>.py` (dùng `scripts/expect.py`) để `check.py` chạy lại mỗi lần.
 3. Thêm 1 mục vào `contexts/features/feature_log.md`: ngày, tính năng, file đã sửa (đường dẫn tương đối), key session state mới, API key cần có, đã xác thực thế nào.
 4. **Lưu phiên bản**: `git add -A` + `git commit -m "<tính năng>"` (chỉ trên máy, không push) — để quay lại bản cũ được và để cập nhật khung không bị dừng. Báo người dùng bằng lời thường: "đã lưu phiên bản". Git báo chưa có tên người dùng (`Author identity unknown`) → đặt riêng cho thư mục này: `git config user.name "<tên tool>"` + `git config user.email "tool@localhost"`.
 5. Kết thúc câu trả lời bằng:

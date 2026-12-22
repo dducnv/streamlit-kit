@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Khám định kỳ (job health): ngày 1 hằng tháng thử nâng thư viện lên bản mới nhất. Bấm "Run workflow" để chạy ngay.
+  # Khám định kỳ (job health, tuỳ chọn): ngày 1 hằng tháng thử nâng thư viện lên bản mới nhất.
   schedule:
     - cron: "0 3 1 * *"
   workflow_dispatch:
@@ -115,9 +115,10 @@ jobs:
 
   # "Bác sĩ tool" trên GitHub: thử nâng mọi thư viện (không lưu gì vào repo) rồi chạy check.py + script xác thực.
   # Thất bại = bản mới của thư viện sẽ làm hỏng tool -> GitHub gửi email; mở tool, nhờ AI "khám tool" (skill maintaining-tool).
-  # Repo không có hoạt động 60 ngày thì GitHub tự tắt lịch này; đẩy code lên lại là chạy tiếp.
+  # Tool chỉ chạy khi người dùng đồng ý bật: biến repo HEALTH_CHECK=on (gh variable set HEALTH_CHECK --body on,
+  # hoặc Settings → Secrets and variables → Actions → Variables). Repo không hoạt động 60 ngày thì GitHub tắt lịch.
   health:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && (github.repository == 'dducnv/streamlit-kit' || vars.HEALTH_CHECK == 'on')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

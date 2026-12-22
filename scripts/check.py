@@ -13,7 +13,7 @@
    (luật đọc cấu trúc code nằm ở scripts/code_rules.py).
 4. Thư viện & Python (scripts/uv_lock.py): uv.lock khớp pyproject.toml, requirements.txt khớp uv.lock
    (trên máy: tự sửa; trên GitHub: báo lỗi), Dockerfile dùng cùng bản Python với .python-version.
-5. Mở thử màn hình đăng nhập + màn hình "Người dùng" của quản trị viên (src/auth/, khi APP_AUTH=password).
+5. Tool đã bật đăng nhập (app.py gọi require_login()): mở thử màn hình đăng nhập + màn hình "Người dùng".
 6. Chạy các script xác thực của tool: scripts/verify_*.py (lỗi nếu script thoát mã khác 0); có code trong
    src/services/ mà chưa có script nào -> CẢNH BÁO (skill verifying-tool-results).
 Thoát với mã 1 nếu có lỗi (cảnh báo không làm hỏng kết quả).
@@ -201,7 +201,7 @@ def main() -> int:
         check_kit_only_files()
         use_dummy_keys()
         check_pages()
-        if (ROOT / "src" / "auth" / "admin_page.py").exists():
+        if "require_login(" in (ROOT / "app.py").read_text(encoding="utf-8"):  # tool đã bật đăng nhập
             check_auth_pages()
         run_verify_scripts()
     if warnings:

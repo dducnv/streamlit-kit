@@ -1,6 +1,6 @@
 ---
 name: maintaining-tool
-description: "Bác sĩ tool: khám và bảo trì tool đã làm xong. Dùng khi người dùng nói tool bị lỗi / chạy sai / lâu không dùng / muốn kiểm tra sức khoẻ tool, và ở đầu phiên khi lần khám gần nhất (dòng cuối contexts/features/health_log.md) cũ hơn 30 ngày hoặc chưa có mà tool đã có tính năng. Chạy scripts/doctor.py, cập nhật thư viện và tên model AI an toàn (có kiểm tra, hỏng thì quay lại), báo bằng lời thường. Use to health-check and maintain an existing tool."
+description: "Bác sĩ tool: khám và bảo trì tool đã làm xong. Dùng khi người dùng nói tool bị lỗi / chạy sai / lâu không dùng / muốn kiểm tra sức khoẻ tool — hỏi 1 câu có muốn khám không (lợi ích: bắt lỗi trước khi hỏng), đồng ý mới chạy. Chạy scripts/doctor.py, cập nhật thư viện và tên model AI an toàn (có kiểm tra, hỏng thì quay lại), báo bằng lời thường. Use to health-check and maintain an existing tool."
 ---
 
 # BÁC SĨ TOOL — KHÁM & BẢO TRÌ
@@ -33,5 +33,5 @@ Ngắn, lời thường, không dán kết quả script:
 
 ## 4. Khám tự động (tuỳ chọn)
 
-- Tool đã đưa lên GitHub: `.github/workflows/check.yml` tự thử nâng thư viện mỗi tháng (job `health`). Thất bại → GitHub gửi email cho chủ repo; khi đó mở tool và nhờ AI "khám tool".
+- Tool đã đưa lên GitHub → có thể đề xuất: "GitHub tự khám mỗi tháng, hỏng thì gửi email cho bạn — bật không?". Đồng ý → `gh variable set HEALTH_CHECK --body on` (không có `gh` thì hướng dẫn: Settings → Secrets and variables → Actions → Variables → `HEALTH_CHECK` = `on`). Job `health` trong `check.yml` thử nâng thư viện ngày 1 hằng tháng; thất bại → mở tool, nhờ AI "khám tool".
 - Không tự đặt lịch chạy trên máy người dùng (Task Scheduler, cron) — đó là đổi cấu hình hệ thống, phải hỏi trước.

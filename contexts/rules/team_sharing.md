@@ -1,7 +1,15 @@
 # CHIA SẺ TOOL CHO CẢ NHÓM — ĐĂNG NHẬP, PHÂN QUYỀN, NHẬT KÝ (DÀNH CHO AI)
 
-Đọc khi người dùng muốn **nhiều người cùng dùng** tool ("cho phòng tôi dùng", "mỗi người một tài khoản",
-"xem ai đã làm gì"). Đưa tool lên máy chủ: `deploy_coolify.md`. Khung đã có sẵn phần đăng nhập (`src/auth/`), **không viết lại**.
+Chỉ làm khi người dùng **đã đồng ý** (AGENTS.md mục 4). Đưa tool lên máy chủ: `deploy_coolify.md`.
+Khung đã có sẵn phần đăng nhập (`src/auth/`), **không viết lại**. Bật trong `app.py` (sau `init_session_state()`):
+
+```python
+from src.auth import admin_pages, require_login
+require_login()                     # trước PAGES
+pages = PAGES + admin_pages()       # màn hình "Người dùng" cho quản trị viên
+st.navigation(pages, position="sidebar" if len(pages) > 1 else "hidden").run()
+```
+Thêm `APP_AUTH="off"` vào `config/.env.example` (máy cá nhân không hỏi đăng nhập; bật thật theo mục 2). `check.py` tự mở thử màn hình đăng nhập khi `app.py` có `require_login()`.
 
 ## 1. Chọn kiểu đăng nhập — `APP_AUTH`
 

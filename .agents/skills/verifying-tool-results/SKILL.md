@@ -35,7 +35,7 @@ description: "Dùng sau khi viết xong hoặc sửa luồng chính của tool (
        Case("File thiếu cột Đơn giá phải báo lỗi", lambda: summarize("data/samples/thieu_cot.xlsx"), raises=ValueError),
    ], sample="data/samples/mau.xlsx")
    ```
-   `check.py` tự chạy mọi `scripts/verify_*.py` → lần sửa sau làm hỏng phép tính sẽ bị phát hiện ngay. Kết quả được ghi vào `data/samples/ket_qua_kiem_tra.json` (lên Git) và tool **hiện cho người dùng** ở thanh bên ("Đã kiểm tra kết quả: 5/5 đạt", mở ra xem từng phép thử) — nên đặt tên trường hợp bằng lời người dùng hiểu.
+   `check.py` tự chạy mọi `scripts/verify_*.py` → lần sửa sau làm hỏng phép tính sẽ bị phát hiện ngay. Kết quả được ghi vào `data/samples/ket_qua_kiem_tra.json` (lên Git); nếu người dùng đồng ý bật, tool hiện ở thanh bên "Đã kiểm tra kết quả: 5/5 đạt" (AGENTS.md mục 4) — nên đặt tên trường hợp bằng lời người dùng hiểu.
 
 ## 3. Báo cho người dùng
 

@@ -1,6 +1,7 @@
 # KẾT NỐI DỮ LIỆU (DÀNH CHO AI)
 
-Người dùng thường đã có dữ liệu ở đâu đó. Chọn cách **đơn giản nhất mà vẫn an toàn**, theo thứ tự:
+Người dùng thường đã có dữ liệu ở đâu đó. Mặc định dùng tải file lên; cách khác là **đề xuất** khi họ nhắc tới nguồn đó
+(AGENTS.md mục 4). Chọn cách **đơn giản nhất mà vẫn an toàn**:
 
 | Dữ liệu ở đâu | Cách làm | Lưu ý |
 |---|---|---|

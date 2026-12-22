@@ -1,14 +1,14 @@
 # TÍNH NĂNG AI BÊN TRONG TOOL (DÀNH CHO AI)
 
 Đọc khi tool cần AI làm việc **bên trong** (tóm tắt, phân loại, viết nội dung, trích thông tin...).
-Không áp dụng cho việc bạn (AI viết code) dùng AI để làm tool.
+Hạn mức chi phí, ẩn danh, AI trên máy là **đề xuất** (AGENTS.md mục 4): hỏi 1 câu kèm lợi ích, đồng ý mới làm.
 
 ## 1. Gọi AI qua `ask_ai()` — không gọi thẳng API
 
 ```python
 from src.utils.ai_client import ask_ai
 PRICE = (0.15, 0.60)  # USD / 1 triệu token vào, ra — nguồn: <link trang giá>, tra ngày <YYYY-MM-DD>
-answer = ask_ai(prompt, system="...", model="<tên model>", price_per_million=PRICE, user=current_user_name())
+answer = ask_ai(prompt, system="...", model="<tên model>", price_per_million=PRICE)  # bật đăng nhập: thêm user=current_user_name()
 ```
 
 `ask_ai()` lo sẵn: **hạn mức chi phí mỗi ngày** (`AI_DAILY_LIMIT_USD`, mặc định 2 USD, cộng cả tool), sổ chi tiêu
@@ -16,7 +16,7 @@ answer = ask_ai(prompt, system="...", model="<tên model>", price_per_million=PR
 - Gọi trong `src/services/`, màn hình bắt `ValueError` → `st.error(...)`. Đặt `ai_usage_caption()` (trong `src/utils/ai_budget.py`) dưới nút gọi AI.
 - **Tên model và giá**: tra tài liệu chính thức (skill `researching-before-building`), ghi nguồn + ngày cạnh hằng số. Không đoán.
 - Dịch vụ dùng API kiểu "OpenAI-compatible" (`POST /chat/completions`): đặt `AI_BASE_URL` theo tài liệu dịch vụ. Dịch vụ không hỗ trợ kiểu này → viết service riêng, nhưng **vẫn** gọi `check_budget()` trước và `record_usage()` sau (`src/utils/ai_budget.py`).
-- Cấu hình: bỏ dấu `#` ở các dòng `AI_*` trong `config/.env.example`. Màn hình gọi `require_config("AI_API_KEY", labels=..., help_text=...)` (AI trên máy thì không cần khoá).
+- Cấu hình: thêm vào `config/.env.example` `AI_BASE_URL=`, `AI_API_KEY=` (để trống), `AI_DAILY_LIMIT_USD=2` (0 = không giới hạn). Màn hình gọi `require_config("AI_API_KEY", labels=..., help_text=...)` (AI trên máy thì không cần khoá).
 - Chỉ gọi AI khi người dùng **bấm nút**. Kết quả tốn tiền → lưu vào session state / `outputs/` để không gọi lại khi trang tải lại.
 - Cần kết quả có cấu trúc (bảng, nhãn) → yêu cầu AI trả JSON, đọc bằng `json.loads` trong `try`, sai dạng thì báo lỗi dễ hiểu.
 - Một lần gọi có thể vượt hạn mức một chút (hạn mức được kiểm tra **trước** mỗi lần gọi).
