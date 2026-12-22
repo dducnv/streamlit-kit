@@ -31,7 +31,7 @@ Tool giữ remote `base` (= repo khung, chỉ tải về, không đẩy lên đ�
 | `AGENTS.md`, `CLAUDE.md`, `contexts/rules/`, `contexts/base_changelog.md`, `.agents/skills/`, `.claude/skills/`, `.claude/settings.json`, `.python-version`, `scripts/` (trừ `scripts/verify_*.py`), `src/utils/ui.py`, `config/settings.py`, `run.bat`, `run.sh`, `.github/`, `Dockerfile`, `.dockerignore`, `.gitignore`, `README.md`, `README.en.md`, `LICENSE`, `SETUP-GUIDE.md` | **Khung** — rồi thêm lại phần riêng của tool nếu có (gói `apt-get` trong Dockerfile, dòng `.gitignore`, hàm hoặc bản dịch `TEXTS` tự thêm vào `ui.py`, quyền tự thêm vào `.claude/settings.json`...) |
 | `app.py`, `scripts/verify_*.py`, `src/pages/`, `src/components/`, `src/services/`, `src/utils/state_manager.py`, `contexts/features/`, `data/`, `pyproject.toml`, `config/.env.example`, `.streamlit/config.toml` | **Tool** — rồi thêm phần mới của khung (thư viện mới / khoảng phiên bản mới trong `pyproject.toml`, key mới, ô mới trong mẫu `project_overview.md`...) |
 | `uv.lock`, `requirements.txt` | **Tạo lại**: `git checkout --ours uv.lock requirements.txt`, sửa xong `pyproject.toml` thì `uv lock` + `uv sync`; `scripts/check.py` tự tạo lại `requirements.txt` |
-| `.github/dependabot.yml`, `.github/social-preview/` | **Xoá** (`git rm`) — chỉ dùng ở repo khung |
+| `.github/dependabot.yml`, `.github/social-preview/`, `SECURITY.md` | **Xoá** (`git rm`) — chỉ dùng ở repo khung |
 
 ## 4. Tool tạo theo cách cũ (`[CẬP NHẬT THỦ CÔNG]`: lịch sử không nối với khung)
 1. `git checkout base/stable -- <các file "Khung" trong bảng>`; xem `git diff --cached`, thêm lại phần riêng của tool.
